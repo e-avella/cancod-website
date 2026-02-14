@@ -3,11 +3,9 @@ import { ImageProps, LinkProps, SectionProps } from '@/src/common-types';
 import { Container } from '@/src/components/container';
 import { CustomLink } from '@/src/components/custom-link';
 import { cn } from '@/src/utils/shadcn';
-import Image from 'next/image';
 import { BrandLogo } from 'src/layout/brand-logo';
 import { FaEnvelope, FaPhone } from 'react-icons/fa6';
 import { FaMapMarkerAlt } from 'react-icons/fa';
-import { FaCalendarDays } from 'react-icons/fa6';
 import { ClassValue } from 'clsx';
 
 interface RecentBlog {
@@ -71,7 +69,6 @@ export function Footer({ className, footerTopClassName }: Props) {
     socialLinks,
     columnOne,
     columnTwo,
-    columnThree,
     columnFour,
     footerBottom,
   } = footerSectionData;
@@ -113,7 +110,7 @@ export function Footer({ className, footerTopClassName }: Props) {
 
         {/* Footer middle  */}
         <div className="border-y border-accent-800 border-opacity-30 py-[60px] dark:border-accent-100 dark:border-opacity-30">
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
             {/* Column one  */}
             <div data-aos="fade-up" data-aos-delay="200">
               <h3 className={titleClasses}>{columnOne.title}</h3>
@@ -164,49 +161,8 @@ export function Footer({ className, footerTopClassName }: Props) {
               )}
             </div>
 
-            {/* Column three  */}
+            {/* Column Three (Address)  */}
             <div data-aos="fade-up" data-aos-delay="600">
-              <h3 className={titleClasses}>{columnThree.title}</h3>
-              {columnThree.blogs && columnThree.blogs.length > 0 && (
-                <div className="grid gap-6">
-                  {columnThree.blogs.map((blog, index) => (
-                    <article
-                      key={index}
-                      className="group flex items-center gap-4 text-accent-800  dark:text-body"
-                    >
-                      <div className="flex-none overflow-hidden rounded-5">
-                        <Image
-                          {...blog.image}
-                          alt={blog.image.alt}
-                          width={80}
-                          height={80}
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                      </div>
-                      <div>
-                        <h4 className="font-primary text-base font-normal leading-[1.87]">
-                          <CustomLink
-                            href={blog.slug}
-                            className="transition-colors duration-300 hover:text-primary"
-                          >
-                            {blog.title}
-                          </CustomLink>
-                        </h4>
-                        <p className="flex items-center gap-2.5">
-                          <span className="text-primary">
-                            <FaCalendarDays />
-                          </span>
-                          <span>{blog.date}</span>
-                        </p>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Column Four  */}
-            <div data-aos="fade-up" data-aos-delay="800">
               <h3 className={titleClasses}>{columnFour.title}</h3>
               <ul aria-label="addresses" className="grid gap-5">
                 <li className={addressItemClasses}>
