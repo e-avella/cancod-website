@@ -4,7 +4,7 @@ import { FaFacebookF, FaTwitter, FaInstagram } from 'react-icons/fa6';
 export const footerSectionData: FooterSectionProps = {
   about: {
     description:
-      'Lorem Ipsum is simply is dumi omy is text Loremo Ipsum is simply is out no our o dummy text.',
+      'We build and scale Shopify stores, custom themes, and apps. Your full-stack Shopify development partner. Connect with us and let\'s make your vision a reality.',
     socialLinks: [
       {
         icon: <FaFacebookF />,
@@ -21,45 +21,40 @@ export const footerSectionData: FooterSectionProps = {
     ],
   },
   columnOne: {
-    title: 'Get Free Link',
+    title: 'Quick Links',
     links: [
       {
-        label: 'Software Development',
+        label: 'Home',
         href: '/',
         openNewTab: false,
       },
       {
-        label: 'Data Analytics',
-        href: '/',
+        label: 'About',
+        href: '/about',
         openNewTab: false,
       },
       {
-        label: 'IT Consulting',
-        href: '/',
+        label: 'Services',
+        href: '/services',
         openNewTab: false,
       },
       {
-        label: 'UI/UX Design',
-        href: '/',
+        label: 'Projects',
+        href: '/project',
         openNewTab: false,
       },
       {
-        label: 'Network Solutions',
-        href: '/',
-        openNewTab: false,
-      },
-      {
-        label: 'Others',
-        href: '/',
+        label: 'Contact',
+        href: '/contact',
         openNewTab: false,
       },
     ],
   },
   columnTwo: {
-    title: 'Address',
-    location: '2972 Westheimer Rd. Santa Ana, Illinois 85486 ',
-    mails: ['debbie.baker@example.com', 'nevaeh.simm@example.com'],
-    phoneNumbers: ['(405) 555-0128', '(629) 555-0129'],
+    title: 'Contact Us',
+    location: 'Your City, Your Country',
+    mails: ['hello@techlab.dev'],
+    phoneNumbers: ['+1 (555) 123-4567'],
   },
   columnThree: {
     title: 'Recent Blog',
@@ -67,39 +62,39 @@ export const footerSectionData: FooterSectionProps = {
       {
         image: {
           src: '/assets/images/blog/blog-sm-1.jpg',
-          alt: 'We provide a range of IT solutions',
+          alt: 'Blog',
         },
-        title: 'We provide a range of IT solutions',
-        date: 'january 11, 2024',
-        slug: './blog-details',
+        title: 'Blog post',
+        date: 'January 11, 2024',
+        slug: '/blog',
       },
       {
         image: {
           src: '/assets/images/blog/blog-sm-2.jpg',
-          alt: 'IT solutions enhance efficiency',
+          alt: 'Blog',
         },
-        title: 'IT solutions enhance efficiency',
-        date: 'january 11, 2024',
-        slug: './blog-details',
+        title: 'Blog post',
+        date: 'January 11, 2024',
+        slug: '/blog',
       },
     ],
   },
   footerBottom: {
-    copyrightText: '© Yoursitename  2024 | All Rights Reserved',
+    copyrightText: '© Techlab 2025 | Shopify Development. All Rights Reserved.',
     links: [
       {
-        label: 'Trams & Condition',
-        href: '/',
+        label: 'Terms & Conditions',
+        href: '/terms',
         openNewTab: false,
       },
       {
         label: 'Privacy Policy',
-        href: '/',
+        href: '/privacy',
         openNewTab: false,
       },
       {
         label: 'Contact Us',
-        href: '/',
+        href: '/contact',
         openNewTab: false,
       },
     ],

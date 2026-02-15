@@ -8,8 +8,8 @@ import {
 
 export const teamSectionData: TeamSectionProps = {
   sectionHeading: {
-    subtitle: 'our active members',
-    title: 'Transforming Challenges into Seamless Solutions',
+    subtitle: 'Our team',
+    title: 'Shopify Experts Who Build With You',
   },
   cards: [
     {

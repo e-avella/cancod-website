@@ -4,7 +4,7 @@ import { menuItemsProps } from '../menu';
 export const headerData: HeaderProps = {
   menuItems: menuItemsProps,
   contactInfo: {
-    title: 'Need help?',
-    phone: '(307) 555-0133',
+    title: 'Ready to build or scale your Shopify store?',
+    phone: '(555) 123-4567',
   },
 };

@@ -6,8 +6,8 @@ import { ProjectSection } from '@/src/sections/project/v1';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | Project',
-  description: 'Techlab - IT Solutions and Services React Nextjs Template',
+  title: 'Techlab | Projects',
+  description: 'Shopify stores and apps we’ve built. Our portfolio and case studies.',
 };
 
 export default function Page() {

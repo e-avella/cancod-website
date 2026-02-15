@@ -48,24 +48,24 @@ export const serviceSectionData: ServiceSectionProps = {
   services: [
     {
       icon: <Icon1 />,
-      title: 'Net Connect Plus',
+      title: 'Shopify Theme Development',
       description:
-        'It is a long established fact that a reader will be distracted by the readable content of a page layout long established',
-      slug: '/services/single',
+        'Custom Liquid themes and Dawn-based storefronts. Responsive, fast, and tailored to your brand and conversion goals.',
+      slug: '/services/theme-development',
     },
     {
       icon: <Icon2 />,
-      title: 'Data Guard Sentinel',
+      title: 'Shopify App Development',
       description:
-        'It is a long established fact that a reader will be distracted by the readable content of a page layout long established',
-      slug: '/services/single',
+        'Private and public apps: checkout extensions, admin apps, and API integrations. Built for Shopify’s ecosystem.',
+      slug: '/services/app-development',
     },
     {
       icon: <Icon3 />,
-      title: 'App Swift DevOps',
+      title: 'Store Setup & Migration',
       description:
-        'It is a long established fact that a reader will be distracted by the readable content of a page layout long established',
-      slug: '/services/single',
+        'New store build-out, platform migration to Shopify, and launch support. We handle the technical heavy lifting.',
+      slug: '/services/store-setup-migration',
     },
   ],
 };

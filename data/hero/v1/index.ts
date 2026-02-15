@@ -5,34 +5,34 @@ export const heroData: HeroProps = {
     {
       image: {
         src: '/assets/images/hero/hero-1.jpg',
-        alt: 'hero 1',
+        alt: 'Shopify development',
       },
-      title: 'Empowering Your Digital Future',
+      title: 'Shopify Stores That Scale',
       button: {
-        label: 'Discover More',
-        href: '/',
+        label: 'Get Started',
+        href: '/contact',
       },
     },
     {
       image: {
         src: '/assets/images/hero/hero-11.jpeg',
-        alt: 'hero 1',
+        alt: 'Shopify development',
       },
-      title: 'Empowering Your Digital Future',
+      title: 'Custom Themes & Apps Built for You',
       button: {
-        label: 'Discover More',
-        href: '/',
+        label: 'Our Services',
+        href: '/services',
       },
     },
     {
       image: {
         src: '/assets/images/hero/hero-12.jpeg',
-        alt: 'hero 1',
+        alt: 'Shopify development',
       },
-      title: 'Empowering Your Digital Future',
+      title: 'Full-Stack Shopify Development',
       button: {
-        label: 'Discover More',
-        href: '/',
+        label: 'Contact Us',
+        href: '/contact',
       },
     },
   ],

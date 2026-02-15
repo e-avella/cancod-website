@@ -46,9 +46,6 @@ export interface FooterSectionProps {
   };
 }
 
-const socialIconClasses = cn(
-  'text-base/[1] transition-all duration-350 hover:-translate-y-1 w-30px h-30px rounded-5 grid place-items-center dark:bg-accent-800/10 dark:hover:bg-primary dark:text-white dark:hover-text-white hover:text-white text-primary bg-primary/10 hover:bg-primary'
-);
 const titleClasses = cn(
   'text-gray-900 dark:text-white  text-md font-bold  leading-[1.25] md:text-lg mb-5 md:mb-[1.875rem]'
 );
@@ -65,13 +62,7 @@ interface Props extends SectionProps {
 }
 
 export function Footer({ className, footerTopClassName }: Props) {
-  const {
-    socialLinks,
-    columnOne,
-    columnTwo,
-    columnFour,
-    footerBottom,
-  } = footerSectionData;
+  const { columnOne, columnTwo, columnFour, footerBottom } = footerSectionData;
   return (
     <footer
       className={cn(
@@ -88,24 +79,6 @@ export function Footer({ className, footerTopClassName }: Props) {
           )}
         >
           <BrandLogo />
-          {socialLinks && socialLinks.length > 0 && (
-            <nav aria-label="social links">
-              <ul className="inline-flex items-center gap-2.5">
-                {socialLinks.map((socialLink, index) => (
-                  <li key={index}>
-                    <CustomLink
-                      aria-label={socialLink.href}
-                      className={socialIconClasses}
-                      href={socialLink.href}
-                      openNewTab
-                    >
-                      <span>{socialLink.icon}</span>
-                    </CustomLink>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )}
         </div>
 
         {/* Footer middle  */}

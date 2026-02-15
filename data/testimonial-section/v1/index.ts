@@ -2,8 +2,8 @@ import { TestimonialSectionProps } from '@/src/sections/testimonial/v1';
 
 export const testimonialSectionData: TestimonialSectionProps = {
   sectionHeading: {
-    subtitle: 'Clients testimonial',
-    title: 'Your IT Partner for a Dynamic Future',
+    subtitle: 'What clients say',
+    title: 'Trusted by Brands Building on Shopify',
   },
   cards: [
     {
@@ -13,11 +13,11 @@ export const testimonialSectionData: TestimonialSectionProps = {
           alt: 'Jane Cooper',
         },
         name: 'Jane Cooper',
-        about: 'Team Leader',
+        about: 'E‑commerce Director',
       },
       speech:
-        'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout',
-      rating: 4,
+        'Techlab built our Shopify Plus store and custom checkout app. Launch was smooth and sales grew from day one.',
+      rating: 5,
     },
     {
       person: {
@@ -26,10 +26,10 @@ export const testimonialSectionData: TestimonialSectionProps = {
           alt: 'Robert Fox',
         },
         name: 'Robert Fox',
-        about: 'Software Development Manager',
+        about: 'Founder, DTC Brand',
       },
       speech:
-        'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout',
+        'We migrated from WooCommerce to Shopify with their team. Theme and integrations were done on time and on budget.',
       rating: 5,
     },
     {
@@ -39,11 +39,11 @@ export const testimonialSectionData: TestimonialSectionProps = {
           alt: 'April Cabrera',
         },
         name: 'April Cabrera',
-        about: 'Team Leader',
+        about: 'Head of Digital',
       },
       speech:
-        'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout',
-      rating: 4,
+        'Their Shopify app solved our subscription flow. Clean code, great docs, and they still help with updates.',
+      rating: 5,
     },
     {
       person: {
@@ -52,10 +52,10 @@ export const testimonialSectionData: TestimonialSectionProps = {
           alt: 'Kevin Martin',
         },
         name: 'Kevin Martin',
-        about: 'Software Development Manager',
+        about: 'Operations Manager',
       },
       speech:
-        'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout',
+        'From theme customization to API integrations, Techlab delivered. Our store runs faster and converts better.',
       rating: 5,
     },
     {
@@ -65,11 +65,11 @@ export const testimonialSectionData: TestimonialSectionProps = {
           alt: 'Jada Christian',
         },
         name: 'Jada Christian',
-        about: 'Team Leader',
+        about: 'Brand Owner',
       },
       speech:
-        'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout',
-      rating: 4,
+        'We needed a custom Shopify theme that felt unique. They nailed the design and made it easy for us to manage.',
+      rating: 5,
     },
     {
       person: {
@@ -78,10 +78,10 @@ export const testimonialSectionData: TestimonialSectionProps = {
           alt: 'Kevin Deen',
         },
         name: 'Kevin Deen',
-        about: 'Software Development Manager',
+        about: 'E‑commerce Lead',
       },
       speech:
-        'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout',
+        'Professional, responsive, and really know Shopify. We’ve hired them for multiple projects and will again.',
       rating: 5,
     },
   ],

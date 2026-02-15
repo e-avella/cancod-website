@@ -6,8 +6,8 @@ import { TestimonialSection } from '@/src/sections/testimonial/grid';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | Testimonial',
-  description: 'Techlab - IT Solutions and Services React Nextjs Template',
+  title: 'Techlab | Testimonials',
+  description: 'What our Shopify clients say about working with Techlab.',
 };
 
 export default function Page() {

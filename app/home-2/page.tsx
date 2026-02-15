@@ -16,8 +16,8 @@ import { WorkprocessSection } from '@/src/sections/work-process/v1';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | Home verion two',
-  description: 'Techlab - IT Solutions and Services React Nextjs Template',
+  title: 'Techlab | Home',
+  description: 'Shopify full-stack development: stores, themes, and apps.',
 };
 
 export default function Page() {

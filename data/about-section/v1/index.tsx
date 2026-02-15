@@ -60,20 +60,20 @@ export const aboutSectionData: AboutSectionProps = {
   },
   sectionHeading: {
     subtitle: 'About us',
-    title: 'Empowering Your Digital Tomorrow',
+    title: 'Your Shopify Full-Stack Partner',
     description:
-      'It is a long established fact that a reader will be distracted by the readablejk content of a page when looking at its layout. Lorem Ipsum is simply dum text of the printing and typesetting industry loren ipsum',
+      'We build, migrate, and optimize Shopify stores and apps. From custom themes and apps to headless and Plus projects, we focus on e‑commerce that converts and scales.',
   },
   keyPoints: [
     {
       icon: <Icon1 />,
-      title: 'Cloud Migrate Pro',
+      title: 'Theme & Storefront',
     },
     {
       icon: <Icon2 />,
-      title: 'AI Forge Labs',
+      title: 'Apps & Integrations',
     },
   ],
   description:
-    'It is a long established fact that a reader will be distracted by the readablejk content of a page when looking at its layout.',
+    'We specialize in Shopify store development, custom apps, and integrations so you can focus on growing your business.',
 };

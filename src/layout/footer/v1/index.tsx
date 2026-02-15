@@ -48,9 +48,6 @@ export interface FooterSectionProps {
   };
 }
 
-const socialIconClasses = cn(
-  'text-base/[1.75] transition-transform duration-350 hover:-translate-y-1 block px-4'
-);
 const titleClasses = cn(
   'text-gray-900 dark:text-white  text-md font-bold  leading-[1.25] md:text-lg mb-5 md:mb-[1.875rem]'
 );
@@ -77,25 +74,7 @@ export function Footer({ className }: SectionProps) {
             {/* About  */}
             <div data-aos="fade-up" data-aos-delay="200">
               <BrandLogo />
-              <p className="mb-7 mt-3">{about.description}</p>
-              {about.socialLinks && about.socialLinks.length > 0 && (
-                <nav aria-label="social links">
-                  <ul className="inline-flex min-h-[50px] items-center divide-x rounded-5 bg-primary  text-white">
-                    {about.socialLinks.map((socialLink, index) => (
-                      <li key={index}>
-                        <CustomLink
-                          aria-label={socialLink.href}
-                          className={socialIconClasses}
-                          href={socialLink.href}
-                          openNewTab
-                        >
-                          <span>{socialLink.icon}</span>
-                        </CustomLink>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )}
+              <p className="mb-7 mt-3 pr-10">{about.description}</p>
             </div>
 
             {/* Column one  */}

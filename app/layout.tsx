@@ -13,8 +13,9 @@ interface Props {
 }
 
 export const metadata: Metadata = {
-  title: 'Techlab',
-  description: 'Techlab - IT Solutions and Services React Nextjs Template',
+  title: 'Techlab | Shopify Full-Stack Development',
+  description:
+    'Techlab – Shopify store development, custom themes, apps & integrations. Your full-stack Shopify development partner.',
 };
 
 export default async function RootLayout({ children }: Props) {

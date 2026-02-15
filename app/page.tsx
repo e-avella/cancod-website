@@ -16,8 +16,9 @@ import { TestimonialSection } from '@/src/sections/testimonial/v1';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | Home',
-  description: 'Techlab - IT Solutions and Services React Nextjs Template',
+  title: 'Techlab | Shopify Development Company',
+  description:
+    'Build and scale your e‑commerce with custom Shopify stores, themes, and apps. Full-stack Shopify development experts.',
 };
 
 export default function Page() {

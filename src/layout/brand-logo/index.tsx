@@ -14,7 +14,7 @@ export function BrandLogo() {
         height={logoLight.height}
         placeholder="blur"
         blurDataURL={logoLight.blurDataURL}
-        alt={`${process.env.NEXT_PUBLIC_SITE_NAME} brand logo`}
+        alt={`${process.env.NEXT_PUBLIC_SITE_NAME ?? 'Techlab'} brand logo`}
         sizes="100vw"
         priority
       />
@@ -25,7 +25,7 @@ export function BrandLogo() {
         height={logoDark.height}
         placeholder="blur"
         blurDataURL={logoDark.blurDataURL}
-        alt={`${process.env.NEXT_PUBLIC_SITE_NAME} brand logo`}
+        alt={`${process.env.NEXT_PUBLIC_SITE_NAME ?? 'Techlab'} brand logo`}
         sizes="100vw"
         priority
       />

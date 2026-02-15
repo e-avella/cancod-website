@@ -34,6 +34,10 @@ module.exports = {
           light: '#DF2A19',
           DEFAULT: '#B91202',
         },
+        shopify: {
+          DEFAULT: '#008060',
+          light: '#96cc30',
+        },
         accent: {
           100: '#F5F4FA',
           200: '#E3E3E3',

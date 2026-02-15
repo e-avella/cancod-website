@@ -5,8 +5,8 @@ import { HeroSection } from '@/src/sections/hero/v3';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | Faq',
-  description: 'Techlab - IT Solutions and Services React Nextjs Template',
+  title: 'Techlab | FAQ',
+  description: 'Frequently asked questions about our Shopify development services.',
 };
 
 export default function Page() {

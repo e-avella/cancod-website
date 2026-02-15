@@ -3,13 +3,13 @@ import { menuItemsProps } from '../menu';
 
 export const headerData: HeaderProps = {
   contactInfo: {
-    phone: '(629) 555-0129',
-    mail: 'info@example.com',
-    address: '6391 Elgin St. Celina, 10299',
+    phone: '(555) 123-4567',
+    mail: 'hello@techlab.dev',
+    address: 'Your City, Your Country',
   },
   ctaBtn: {
     href: '/contact',
-    label: 'Get  A Quote',
+    label: 'Get a Quote',
     openNewTab: false,
   },
   menuItems: menuItemsProps,

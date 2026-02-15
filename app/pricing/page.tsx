@@ -7,7 +7,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Techlab | Pricing',
-  description: 'Techlab - IT Solutions and Services React Nextjs Template',
+  description: 'Shopify development packages and pricing. Transparent quotes.',
 };
 
 export default function Page() {

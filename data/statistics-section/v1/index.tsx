@@ -140,27 +140,27 @@ export const statisticsSectionData: StatisticsSectionProps = {
   statistics: [
     {
       icon: <Icon1 />,
-      value: 250,
+      value: 50,
       counterSuffix: '+',
-      title: 'Team Member',
+      title: 'Stores Launched',
     },
     {
       icon: <Icon2 />,
-      value: 850,
+      value: 120,
       counterSuffix: '+',
-      title: 'Project Done',
+      title: 'Projects Delivered',
     },
     {
       icon: <Icon3 />,
-      value: 850,
+      value: 80,
       counterSuffix: '+',
       title: 'Happy Clients',
     },
     {
       icon: <Icon4 />,
-      value: 160,
+      value: 8,
       counterSuffix: '+',
-      title: 'Winning Award',
+      title: 'Years on Shopify',
     },
   ],
 };

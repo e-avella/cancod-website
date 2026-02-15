@@ -1,32 +1,9 @@
-import { Footer } from '@/src/layout/footer/v2';
-import { MainHeader } from '@/src/layout/header';
-import { HeroSection } from '@/src/sections/hero/v3';
-import { ServiceDetailsSection } from '@/src/sections/service-details/v1';
-import { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 
-export const metadata: Metadata = {
-  title: 'Techlab | Service details',
-  description: 'Techlab - IT Solutions and Services React Nextjs Template',
-};
-
-export default function Page() {
-  return (
-    <>
-      <MainHeader version="1" />
-      <HeroSection
-        title="Service Details"
-        breadcrumbItems={[
-          {
-            label: 'Home',
-            href: '/',
-          },
-          {
-            label: 'Service Details',
-          },
-        ]}
-      />
-      <ServiceDetailsSection />
-      <Footer />
-    </>
-  );
+/**
+ * Legacy route: redirect to first Shopify service (theme-development).
+ * Each service now has its own page at /services/[slug].
+ */
+export default function LegacyServiceSinglePage() {
+  redirect('/services/theme-development');
 }
