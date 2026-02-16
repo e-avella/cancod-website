@@ -31,7 +31,7 @@ export default function Page() {
       <CtaSection />
       <ProjectSection {...projectSectionData} />
       <StatisticsSection />
-      <TestimonialSection />
+      {/* <TestimonialSection /> */}
       {/* <PricingSection /> */}
       <TeamSection />
       {/* <ContactSection /> */}

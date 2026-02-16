@@ -71,7 +71,7 @@ export function ServiceDetailsSection({
               className={cn(
                 'relative grid  min-h-[410px] place-items-center overflow-hidden rounded-5 bg-accent-100 p-10 dark:bg-accent-700',
                 'after:absolute after:inset-0 after:z-1 after:bg-accent-700/95',
-                'before:absolute before:inset-0 before:z-[2] before:[background:linear-gradient(180deg,rgba(185,18,2,0.00)_0%,rgba(185,18,2,0.22)_100%)]'
+                'before:absolute before:inset-0 before:z-[2] before:[background:linear-gradient(180deg,rgba(0,176,112,0)_0%,rgba(0,176,112,0.22)_100%)]'
               )}
             >
               <Image

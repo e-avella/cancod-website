@@ -31,17 +31,17 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          light: '#DF2A19',
-          DEFAULT: '#B91202',
+          light: '#00C896',
+          DEFAULT: '#00B070',
         },
         shopify: {
-          DEFAULT: '#008060',
-          light: '#96cc30',
+          DEFAULT: '#00B070',
+          light: '#00C896',
         },
         accent: {
-          100: '#F5F4FA',
-          200: '#E3E3E3',
-          300: '#FBF3F2',
+          100: '#F0F7F5',
+          200: '#E3EBE8',
+          300: '#F0F7F5',
           700: '#1A1A1C',
           800: '#616670',
           900: '#141416',
@@ -144,10 +144,10 @@ module.exports = {
         },
         ripple: {
           '70%': {
-            boxShadow: '0 0 0 40px rgba(10, 165, 205, 0)',
+            boxShadow: '0 0 0 40px rgba(0, 176, 112, 0)',
           },
           '100%': {
-            boxShadow: '0 0 0 0 rgba(10, 165, 205, 0)',
+            boxShadow: '0 0 0 0 rgba(0, 176, 112, 0)',
           },
         },
         'top-bottom-from-top': {

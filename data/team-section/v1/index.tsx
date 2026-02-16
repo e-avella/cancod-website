@@ -1,10 +1,5 @@
 import { TeamSectionProps } from '@/src/sections/team/v1';
-import {
-  FaFacebookF,
-  FaLinkedinIn,
-  FaPinterest,
-  FaTwitter,
-} from 'react-icons/fa6';
+import { FaLinkedinIn } from 'react-icons/fa6';
 
 export const teamSectionData: TeamSectionProps = {
   sectionHeading: {
@@ -14,165 +9,53 @@ export const teamSectionData: TeamSectionProps = {
   cards: [
     {
       slug: '#',
-      image: {
-        src: '/assets/images/team/people-1.png',
-        alt: 'Brooklyn Simmons',
-      },
+      name: 'Lucas',
+      about: 'Lead Shopify Developer',
+      description:
+        'Specializes in custom theme development, Liquid templating, and performance optimization for high-traffic stores.',
       socials: [
-        {
-          href: 'https://www.facebook.com/',
-          icon: <FaFacebookF />,
-        },
-        {
-          href: 'https://twitter.com/',
-          icon: <FaTwitter />,
-        },
-        {
-          href: 'https://www.linkedin.com/',
-          icon: <FaLinkedinIn />,
-        },
-        {
-          href: 'https://www.pinterest.com/',
-          icon: <FaPinterest />,
-        },
+        { href: 'https://www.linkedin.com/', icon: <FaLinkedinIn /> },
       ],
-      name: 'Brooklyn Simmons',
-      about: 'President of Sales',
     },
     {
       slug: '#',
-      image: {
-        src: '/assets/images/team/people-2.png',
-        alt: 'Ralph Edwards',
-      },
+      name: 'Jordan Taylor',
+      about: 'Solutions Architect',
+      description:
+        'Designs scalable Shopify Plus solutions, headless architectures, and integrations with third-party systems.',
       socials: [
-        {
-          href: 'https://www.facebook.com/',
-          icon: <FaFacebookF />,
-        },
-        {
-          href: 'https://twitter.com/',
-          icon: <FaTwitter />,
-        },
-        {
-          href: 'https://www.linkedin.com/',
-          icon: <FaLinkedinIn />,
-        },
-        {
-          href: 'https://www.pinterest.com/',
-          icon: <FaPinterest />,
-        },
+        { href: 'https://www.linkedin.com/', icon: <FaLinkedinIn /> },
       ],
-      name: 'Ralph Edwards',
-      about: 'Medical Assistant',
     },
     {
       slug: '#',
-      image: {
-        src: '/assets/images/team/people-3.png',
-        alt: 'Jenny Wilson',
-      },
+      name: 'Sam Rivera',
+      about: 'Head of Project Delivery',
+      description:
+        'Manages complex Shopify migrations, multi-store rollouts, and ensures on-time delivery of enterprise projects.',
       socials: [
-        {
-          href: 'https://www.facebook.com/',
-          icon: <FaFacebookF />,
-        },
-        {
-          href: 'https://twitter.com/',
-          icon: <FaTwitter />,
-        },
-        {
-          href: 'https://www.linkedin.com/',
-          icon: <FaLinkedinIn />,
-        },
-        {
-          href: 'https://www.pinterest.com/',
-          icon: <FaPinterest />,
-        },
+        { href: 'https://www.linkedin.com/', icon: <FaLinkedinIn /> },
       ],
-      name: 'Jenny Wilson',
-      about: 'Dog Trainer',
     },
     {
       slug: '#',
-      image: {
-        src: '/assets/images/team/people-1.png',
-        alt: 'Brooklyn Simmons',
-      },
+      name: 'Morgan Lee',
+      about: 'Senior Shopify Developer',
+      description:
+        'Expert in app development, checkout extensions, and custom functionality using Shopify APIs and webhooks.',
       socials: [
-        {
-          href: 'https://www.facebook.com/',
-          icon: <FaFacebookF />,
-        },
-        {
-          href: 'https://twitter.com/',
-          icon: <FaTwitter />,
-        },
-        {
-          href: 'https://www.linkedin.com/',
-          icon: <FaLinkedinIn />,
-        },
-        {
-          href: 'https://www.pinterest.com/',
-          icon: <FaPinterest />,
-        },
+        { href: 'https://www.linkedin.com/', icon: <FaLinkedinIn /> },
       ],
-      name: 'Brooklyn Simmons',
-      about: 'President of Sales',
     },
     {
       slug: '#',
-      image: {
-        src: '/assets/images/team/people-2.png',
-        alt: 'Ralph Edwards',
-      },
+      name: 'Howard Johnson',
+      about: 'QA Engineer',
+      description:
+        'Ensures quality across themes, apps, and integrations through automated testing and cross-browser compatibility checks.',
       socials: [
-        {
-          href: 'https://www.facebook.com/',
-          icon: <FaFacebookF />,
-        },
-        {
-          href: 'https://twitter.com/',
-          icon: <FaTwitter />,
-        },
-        {
-          href: 'https://www.linkedin.com/',
-          icon: <FaLinkedinIn />,
-        },
-        {
-          href: 'https://www.pinterest.com/',
-          icon: <FaPinterest />,
-        },
+        { href: 'https://www.linkedin.com/', icon: <FaLinkedinIn /> },
       ],
-      name: 'Ralph Edwards',
-      about: 'Medical Assistant',
-    },
-    {
-      slug: '#',
-      image: {
-        src: '/assets/images/team/people-3.png',
-        alt: 'Jenny Wilson',
-      },
-      socials: [
-        {
-          href: 'https://www.facebook.com/',
-          icon: <FaFacebookF />,
-        },
-        {
-          href: 'https://twitter.com/',
-          icon: <FaTwitter />,
-        },
-        {
-          href: 'https://www.linkedin.com/',
-          icon: <FaLinkedinIn />,
-        },
-        {
-          href: 'https://www.pinterest.com/',
-          icon: <FaPinterest />,
-        },
-      ],
-      name: 'Jenny Wilson',
-      about: 'Dog Trainer',
     },
   ],
 };

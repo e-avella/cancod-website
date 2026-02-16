@@ -107,7 +107,7 @@ export function AboutSection() {
                 <div className="ml-auto flex max-w-[250px] justify-end overflow-hidden">
                   <Image
                     src={images.image3.src}
-                    alt={images.image4.alt}
+                    alt={images.image3.alt}
                     width={images.image3.width}
                     height={images.image3.height}
                     className="rounded-[50px_10px] object-cover"
