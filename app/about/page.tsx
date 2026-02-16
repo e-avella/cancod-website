@@ -32,9 +32,9 @@ export default function Page() {
       />
       <AboutSection />
       <CtaSection />
-      <TestimonialSection />
+      {/* <TestimonialSection /> */}
       <StatisticsSection />
-      <AboutSectionTwo />
+      {/* <AboutSectionTwo /> */}
       <WorkprocessSection />
       <Footer />
     </>

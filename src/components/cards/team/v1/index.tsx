@@ -37,7 +37,7 @@ export function TeamCard({
       {hasImage ? (
         <div
           className={cn(
-            'relative z-1 mr-30px overflow-hidden rounded-5',
+            'relative z-1 overflow-hidden rounded-5',
             'after:pointer-events-none after:absolute after:left-0 after:top-0 after:z-1 after:h-0 after:w-full after:bg-white/30 after:opacity-100',
             'group-hover:transition-all group-hover:after:h-full group-hover:after:opacity-0 group-hover:after:duration-400 group-hover:after:ease-linear'
           )}
@@ -98,7 +98,7 @@ export function TeamCard({
           )}
         </div>
       ) : (
-        <div className="relative z-1 mr-30px flex min-h-[120px] flex-col items-center justify-center overflow-hidden rounded-5 border border-accent-200/60 bg-accent-50 py-8 dark:border-accent-600/60 dark:bg-accent-800/50">
+        <div className="relative z-1 flex min-h-[140px] flex-col items-center justify-center overflow-hidden rounded-5 border border-accent-200/40 bg-gradient-to-b from-accent-50 to-white py-10 shadow-sm transition-shadow hover:shadow-md dark:border-accent-600/40 dark:from-accent-800/50 dark:to-accent-900">
           {socials && socials.length > 0 && (
             <ul
               aria-label={`${name} social-links`}
@@ -110,7 +110,7 @@ export function TeamCard({
                     aria-label={`${name}'s social link ${social.href}`}
                     href={social.href}
                     openNewTab
-                    className="inline-grid h-10 w-10 place-items-center rounded-5 bg-white text-accent-700 shadow-sm transition-colors hover:bg-primary hover:text-white dark:bg-accent-700 dark:text-white dark:hover:bg-primary"
+                    className="inline-grid h-11 w-11 place-items-center rounded-5 bg-white text-accent-700 shadow-sm transition-all hover:scale-110 hover:bg-primary hover:text-white hover:shadow-md dark:bg-accent-700 dark:text-white dark:hover:bg-primary"
                   >
                     {social.icon}
                   </CustomLink>
@@ -122,21 +122,20 @@ export function TeamCard({
       )}
       <div
         className={cn(
-          hasImage ? 'mt-[-70px] rounded-5 bg-white p-5 pr-[50px] pt-[93PX] text-center dark:bg-accent-900' : 'mt-0 rounded-5 bg-white p-6 text-center dark:bg-accent-900',
+          hasImage
+            ? 'mt-[-70px] rounded-5 bg-white p-5 pr-[50px] pt-[93PX] text-center shadow-lg dark:bg-accent-900'
+            : 'mt-0 rounded-5 bg-white p-6 text-center shadow-md transition-shadow hover:shadow-lg dark:bg-accent-900',
           contentWrapperClassName
         )}
       >
-        <h3 className="h3">
-          <CustomLink
-            href={slug}
-            className="text-accent-900 transition-colors duration-300 hover:text-primary dark:text-white dark:hover:text-primary"
-          >
-            {name}
-          </CustomLink>
+        <h3 className="h3 mb-2">
+          <span className="text-accent-900 dark:text-white">{name}</span>
         </h3>
-        <p className="text-accent-700 dark:text-body font-medium">{about}</p>
+        <p className="mb-3 font-semibold text-primary dark:text-primary-light">
+          {about}
+        </p>
         {description && (
-          <p className="mt-2 text-sm text-accent-600 dark:text-body/80 leading-relaxed">
+          <p className="mt-2 text-sm leading-relaxed text-accent-600 dark:text-body/80">
             {description}
           </p>
         )}

@@ -59,7 +59,7 @@ export function Header() {
         className={cn(
           'left-0 right-0 top-0 z-99 mx-auto hidden w-full lg:block',
           isSticky
-            ? 'sticky-header fixed left-0 top-0 w-full animate-fadeInDown bg-white [box-shadow:0px_0px_15px_10px_rgba(223,42,25,.1)] dark:bg-accent-700'
+            ? 'sticky-header fixed left-0 top-0 w-full animate-fadeInDown bg-white [box-shadow:0px_0px_15px_10px_rgba(0,176,112,.1)] dark:bg-accent-700'
             : 'absolute pt-30px'
         )}
       >

@@ -10,8 +10,8 @@ export const headerWrapperClasses = cn(
   // Background
   'bg-white',
 
-  // Shadow
-  'shadow-1'
+  // Shadow (primary green tint to match project)
+  '[box-shadow:0px_0px_15px_10px_rgba(0,176,112,.08)]'
 );
 
 export function MobileHeader() {
