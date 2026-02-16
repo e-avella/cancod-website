@@ -31,7 +31,7 @@ export function ProjectSection({
           </div>
         </div>
         {works && works.length > 0 && (
-          <div className="mx-auto grid max-w-5xl gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mx-auto grid max-w-7xl gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {works.map((work, index) => (
               <div
                 key={index}

@@ -20,7 +20,7 @@ export function ProjectCard({
   return (
     <CustomLink
       href={slug}
-      className="group/portfolio relative z-1 block aspect-[4/5] overflow-hidden rounded-5 p-4 sm:p-5 md:p-5"
+      className="group/portfolio relative z-1 block aspect-[3/4] overflow-hidden rounded-5 p-6 md:p-7"
     >
       <span
         className={cn(
