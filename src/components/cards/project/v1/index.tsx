@@ -20,7 +20,7 @@ export function ProjectCard({
   return (
     <CustomLink
       href={slug}
-      className="group/portfolio relative z-1 block aspect-[640/916] overflow-hidden rounded-5 p-6 md:p-[1.875rem]"
+      className="group/portfolio relative z-1 block aspect-[4/5] overflow-hidden rounded-5 p-4 sm:p-5 md:p-5"
     >
       <span
         className={cn(
@@ -36,7 +36,8 @@ export function ProjectCard({
         fill
         sizes={`
           (min-width:${BREAKPOINTS.md}) 50vw, 
-          (min-width:${BREAKPOINTS.lg}) 25vw,
+          (min-width:${BREAKPOINTS.lg}) 33vw,
+          (min-width:${BREAKPOINTS.xl}) 25vw,
           100vw
           `}
         className="pointer-events-none [transform:scale(1.05)] [transition:.9s_ease] group-hover/portfolio:[transform:scale(1)]"

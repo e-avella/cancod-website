@@ -1,32 +1,9 @@
-import { Footer } from '@/src/layout/footer/v2';
-import { MainHeader } from '@/src/layout/header';
-import { HeroSection } from '@/src/sections/hero/v3';
-import { ProjectDetailsSection } from '@/src/sections/project-details/v1';
-import { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'Techlab | Project details',
-  description: 'Shopify project case study and details.',
-};
+import { getProjects } from '@/data/projects';
+import { redirect } from 'next/navigation';
 
 export default function Page() {
-  return (
-    <>
-      <MainHeader version="1" />
-      <HeroSection
-        title="Project Details"
-        breadcrumbItems={[
-          {
-            label: 'Home',
-            href: '/',
-          },
-          {
-            label: 'Project Details',
-          },
-        ]}
-      />
-      <ProjectDetailsSection />
-      <Footer />
-    </>
-  );
+  const projects = getProjects();
+  const first = projects[0];
+  if (first) redirect(`/project/${first.slug}`);
+  redirect('/project');
 }
