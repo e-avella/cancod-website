@@ -2,45 +2,45 @@ import { WorkprocessSectionProps } from '@/src/sections/work-process/v1';
 
 export const workprocessSectionData: WorkprocessSectionProps = {
   texts: [
-    'Work process',
-    'IT Sloution',
-    'Work process',
-    'agency',
-    'Work process',
-    'Tech',
+    'Our Process',
+    'Shopify Development',
+    'Our Process',
+    'E-commerce Solutions',
+    'Our Process',
+    'Shopify Experts',
   ],
   cards: [
     {
       icon: <Icon1 />,
-      title: 'Cyber Scape Defend',
+      title: 'Discovery & Planning',
       description:
-        'Corporate restructuring refers to the design process of reorganizing a man company won as out Corporate',
+        'We start by understanding your business goals, target audience, and technical requirements. We create a detailed project plan and timeline.',
       count: '01',
-      link: '',
+      link: '#',
     },
     {
       icon: <Icon2 />,
-      title: 'SmartTech Integrations',
+      title: 'Design & Development',
       description:
-        'Corporate restructuring refers to the design process of reorganizing a man company won as out Corporate',
+        'Our team builds your Shopify store, theme, or app using best practices. We focus on performance, accessibility, and conversion optimization.',
       count: '02',
-      link: '',
+      link: '#',
     },
     {
       icon: <Icon3 />,
-      title: 'Data Vista Analytics',
+      title: 'Testing & Quality Assurance',
       description:
-        'Corporate restructuring refers to the design process of reorganizing a man company won as out Corporate',
+        'We thoroughly test across devices and browsers, check functionality, and ensure everything meets Shopify standards before launch.',
       count: '03',
-      link: '',
+      link: '#',
     },
     {
       icon: <Icon4 />,
-      title: 'Data Vista Analytics',
+      title: 'Launch & Support',
       description:
-        'Corporate restructuring refers to the design process of reorganizing a man company won as out Corporate',
+        'We handle deployment, provide training, and offer ongoing support. Your store is ready to scale with monitoring and optimization.',
       count: '04',
-      link: '',
+      link: '#',
     },
   ],
 };
