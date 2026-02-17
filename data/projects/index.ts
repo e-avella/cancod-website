@@ -41,15 +41,15 @@ export interface Project {
 
 const PROJECTS: Project[] = [
   {
-    slug: 'custom-fashion-store',
-    title: 'Custom Fashion Store',
+    slug: 'humancentric',
+    title: 'HUMANCENTRIC',
     shortDescription: 'Theme development & checkout UX',
     cardImage: {
       src: '/assets/images/project/1.png',
-      alt: 'Custom Fashion Store',
+      alt: 'HUMANCENTRIC Store',
     },
     overview: [
-      { subHeading: 'Client', heading: 'Fashion Brand' },
+      { subHeading: 'Client', heading: 'HUMANCENTRIC' },
       { subHeading: 'Category', heading: 'Theme, Checkout UX' },
       { subHeading: 'Date', heading: '2024' },
     ],
@@ -75,72 +75,30 @@ const PROJECTS: Project[] = [
       },
     ],
     images: [
-      { src: '/assets/images/project-details/image-1.png', alt: 'Custom Fashion Store' },
-      { src: '/assets/images/project-details/image-2.png', alt: 'Custom Fashion Store' },
-      { src: '/assets/images/project-details/image-3.png', alt: 'Custom Fashion Store' },
+      { src: '/assets/images/project-details/1/image-1.png', alt: 'Custom Fashion Store' },
+      { src: '/assets/images/project-details/1/image-2.png', alt: 'Custom Fashion Store' },
+      { src: '/assets/images/project-details/1/image-3.png', alt: 'Custom Fashion Store' },
     ],
     links: [
-      { label: 'View live site', href: '#', openNewTab: true },
+      { label: 'View live site', href: 'https://www.humancentric.com/', openNewTab: true },
     ],
   },
   {
-    slug: 'subscription-app',
-    title: 'Subscription App',
-    shortDescription: 'Shopify app for recurring orders',
-    cardImage: {
-      src: '/assets/images/project/2.png',
-      alt: 'Subscription App',
-    },
-    overview: [
-      { subHeading: 'Client', heading: 'DTC Brand' },
-      { subHeading: 'Category', heading: 'App development' },
-      { subHeading: 'Date', heading: '2024' },
-    ],
-    intro: [
-      'Private Shopify app that powers subscription and recurring orders. Merchants can offer subscribe-and-save and manage recurring billing from the admin.',
-      'The app uses the Admin API, webhooks, and a checkout extension so customers can choose a subscription at checkout.',
-    ],
-    highlights: [
-      {
-        title: 'Recurring orders',
-        description:
-          'Subscription plans, frequency, and billing handled inside Shopify.',
-      },
-      {
-        title: 'Checkout integration',
-        description:
-          'Checkout UI extension so customers can pick a subscription before paying.',
-      },
-      {
-        title: 'Admin dashboard',
-        description:
-          'Merchant-facing dashboard to manage plans, skip/delay, and cancellations.',
-      },
-    ],
-    images: [
-      { src: '/assets/images/project-details/image-1.png', alt: 'Subscription App' },
-      { src: '/assets/images/project-details/image-2.png', alt: 'Subscription App' },
-    ],
-    links: [
-      { label: 'App listing', href: '#', openNewTab: true },
-    ],
-  },
-  {
-    slug: 'b2b-shopify-plus',
-    title: 'B2B Shopify Plus',
-    shortDescription: 'Headless & custom catalog',
+    slug: 'kremmester',
+    title: 'Krem Mester',
+    shortDescription: 'Shopify theme for kremmester store',
     cardImage: {
       src: '/assets/images/project/3.png',
-      alt: 'B2B Shopify Plus',
+      alt: 'Krem Mester',
     },
     overview: [
-      { subHeading: 'Client', heading: 'B2B Wholesale' },
-      { subHeading: 'Category', heading: 'Shopify Plus, Headless' },
+      { subHeading: 'Client', heading: 'Krem Mester' },
+      { subHeading: 'Category', heading: 'Theme development' },
       { subHeading: 'Date', heading: '2024' },
     ],
     intro: [
-      'Shopify Plus storefront with headless front-end and custom B2B catalog and pricing. The brand needed separate experiences for retail and wholesale with the same backend.',
-      'We built a custom storefront using the Storefront API and integrated with their ERP for net terms and custom pricing by customer segment.',
+      'Shopify theme for kremmester store. We focused on speed, accessibility, and a checkout flow that reduced cart abandonment.',
+      'The store launched on Shopify Plus with custom Liquid sections, app blocks for reviews and sizing, and a streamlined checkout extension for gift options.',
     ],
     highlights: [
       {
@@ -160,29 +118,71 @@ const PROJECTS: Project[] = [
       },
     ],
     images: [
-      { src: '/assets/images/project-details/image-1.png', alt: 'B2B Shopify Plus' },
-      { src: '/assets/images/project-details/image-3.png', alt: 'B2B Shopify Plus' },
+      { src: '/assets/images/project-details/3/image-1.png', alt: 'B2B Shopify Plus' },
+      { src: '/assets/images/project-details/3/image-2.png', alt: 'B2B Shopify Plus' },
+      { src: '/assets/images/project-details/3/image-3.png', alt: 'B2B Shopify Plus' },
     ],
     links: [
-      { label: 'Case study', href: '#', openNewTab: false },
+      { label: 'View live site', href: 'https://kremmester.hu/', openNewTab: true },
     ],
   },
   {
-    slug: 'migration-redesign',
-    title: 'Migration & Redesign',
+    slug: 'safishing',
+    title: 'Safishing',
+    shortDescription: 'Shopify development for PDP Bundle functionality',
+    cardImage: {
+      src: '/assets/images/project/2.png',
+      alt: 'Safishing',
+    },
+    overview: [
+      { subHeading: 'Client', heading: 'Safishing' },
+      { subHeading: 'Category', heading: 'Theme development' },
+      { subHeading: 'Date', heading: '2024' },
+    ],
+    intro: [
+      'Shopify development for PDP Bundle functionality. We focused on adding a new product type to the store and adding a new functionality to the product page.',
+      'The development was done on Shopify Plus with custom Liquid sections, app blocks for reviews and sizing, and a streamlined checkout extension for gift options.',
+    ],
+    highlights: [
+      {
+        title: 'Recurring orders',
+        description:
+          'Subscription plans, frequency, and billing handled inside Shopify.',
+      },
+      {
+        title: 'Checkout integration',
+        description:
+          'Checkout UI extension so customers can pick a subscription before paying.',
+      },
+      {
+        title: 'Admin dashboard',
+        description:
+          'Merchant-facing dashboard to manage plans, skip/delay, and cancellations.',
+      },
+    ],
+    images: [
+      { src: '/assets/images/project-details/2/image-1.png', alt: 'Subscription App' },
+      { src: '/assets/images/project-details/2/image-2.png', alt: 'Subscription App' },
+    ],
+    links: [
+      { label: 'App listing', href: 'https://safishing.com/', openNewTab: true },
+    ],
+  },
+  {
+    slug: 'indeecollection',
+    title: 'Indee Collection',
     shortDescription: 'Platform move to Shopify',
     cardImage: {
       src: '/assets/images/project/4.png',
-      alt: 'Migration & Redesign',
+      alt: 'Indee Collection',
     },
     overview: [
       { subHeading: 'Client', heading: 'E‑commerce Brand' },
       { subHeading: 'Category', heading: 'Migration, Theme' },
-      { subHeading: 'Date', heading: '2024' },
+      { subHeading: 'Date', heading: '2025' },
     ],
     intro: [
-      'Full migration from a legacy platform to Shopify, including product and order data, redirects, and a new theme aligned with the brand’s refreshed identity.',
-      'We handled the data migration, 301 redirects for SEO, and a custom theme so the store could launch on a single weekend with minimal downtime.',
+      'Platform move to Shopify. We handled the data migration, 301 redirects for SEO, and a custom theme so the store could launch on a single weekend with minimal downtime.',
     ],
     highlights: [
       {
@@ -202,100 +202,119 @@ const PROJECTS: Project[] = [
       },
     ],
     images: [
-      { src: '/assets/images/project-details/image-2.png', alt: 'Migration & Redesign' },
-      { src: '/assets/images/project-details/image-3.png', alt: 'Migration & Redesign' },
+      { src: '/assets/images/project-details/4/image-1.png', alt: 'Migration & Redesign' },
+      { src: '/assets/images/project-details/4/image-2.png', alt: 'Migration & Redesign' },
     ],
     links: [
-      { label: 'Live store', href: '#', openNewTab: true },
+      { label: 'View live site', href: 'https://indeecollection.com/', openNewTab: true },
     ],
   },
   {
-    slug: 'inventory-dashboard',
-    title: 'Inventory Dashboard',
+    slug: 'shopsante',
+    title: 'Shopsante',
     shortDescription: 'Real-time stock and reporting',
-    cardImage: { src: '/assets/images/project/5.png', alt: 'Inventory Dashboard' },
+    cardImage: { src: '/assets/images/project/5.png', alt: 'Shopsante' },
     overview: [
-      { subHeading: 'Client', heading: 'Retailer' },
+      { subHeading: 'Client', heading: 'Shopsante' },
       { subHeading: 'Category', heading: 'App, Dashboard' },
-      { subHeading: 'Date', heading: '2024' },
+      { subHeading: 'Date', heading: '2025' },
     ],
     intro: [
-      'Private app for inventory and reporting. Merchants see real-time stock levels and low-stock alerts across locations.',
+      'Private app for inventory and reporting. We built a custom app for inventory and reporting so the store could launch on a single weekend with minimal downtime.',
     ],
     highlights: [
-      { title: 'Real-time sync', description: 'Stock levels and orders synced with Shopify and warehouses.' },
+      { title: 'Inventory management', description: 'Inventory management system for Shopify.' },
       { title: 'Reporting', description: 'Custom reports and exports for purchasing and forecasting.' },
     ],
     images: [
-      { src: '/assets/images/project-details/image-1.png', alt: 'Inventory Dashboard' },
+      { src: '/assets/images/project-details/5/image-1.png', alt: 'Shopsante' },
+      { src: '/assets/images/project-details/5/image-2.png', alt: 'Shopsante' },
+      { src: '/assets/images/project-details/5/image-3.png', alt: 'Shopsante' },
     ],
-    links: [],
+    links: [
+      { label: 'View live site', href: 'https://shopsante.ca/', openNewTab: true },
+    ],
   },
   {
-    slug: 'checkout-extensions',
-    title: 'Checkout Extensions',
-    shortDescription: 'Custom checkout UI & validation',
-    cardImage: { src: '/assets/images/project/6.png', alt: 'Checkout Extensions' },
+    slug: 'bio-barat',
+    title: 'Bio-Barát',
+    shortDescription: 'Custom theme development for Bio-Barát',
+    cardImage: { src: '/assets/images/project/6.png', alt: 'Bio-Barát' },
     overview: [
-      { subHeading: 'Client', heading: 'Multi-brand' },
-      { subHeading: 'Category', heading: 'Checkout, UX' },
-      { subHeading: 'Date', heading: '2024' },
+      { subHeading: 'Client', heading: 'Bio-Barát' },
+      { subHeading: 'Category', heading: 'Theme development' },
+      { subHeading: 'Date', heading: '2025' },
     ],
     intro: [
-      'Checkout UI and validation extensions for multiple brands: gift options, delivery rules, and custom validation.',
+      'Bio-Barát began when the founder’s family, unable to find the right ingredients for the paleo diet in Hungary, decided to create what was missing. Starting from a small corner in a family shop, they built a trusted source for quality, healthy foods. As demand grew, Bio-Barát continued to introduce innovative products and expanded to stores nationwide, always focused on offering real solutions, expert support, and authentic, trustworthy service.',
     ],
     highlights: [
-      { title: 'Checkout UI', description: 'Custom blocks for gift wrap, messages, and upsells.' },
-      { title: 'Validation', description: 'Cart and checkout validation functions for business rules.' },
+      { title: 'Theme development', description: 'Custom theme development for the brand.' },
+      { 
+        title: 'Discount logic', 
+        description: 'Implemented advanced discount logic allowing admins to define automatic and code-based discounts with custom rules (e.g., minimum cart amount, product-specific offers, customer eligibility). The logic dynamically applies relevant discounts at checkout and provides real-time display of applicable offers on product and cart pages.' 
+      },
     ],
     images: [
-      { src: '/assets/images/project-details/image-2.png', alt: 'Checkout Extensions' },
+      { src: '/assets/images/project-details/6/image-2.png', alt: 'Bio-Barát' },
+      { src: '/assets/images/project-details/6/image-1.png', alt: 'Bio-Barát' },
+      { src: '/assets/images/project-details/6/image-3.png', alt: 'Bio-Barát' },
     ],
-    links: [],
+    links: [
+      { label: 'View live site', href: 'https://bio-barat.hu/', openNewTab: true },
+    ],
   },
   {
-    slug: 'marketplace-integration',
-    title: 'Marketplace Integration',
+    slug: 'roquebrun',
+    title: 'ROQUEBRUN TAN',
     shortDescription: 'Multi-vendor and channel sync',
-    cardImage: { src: '/assets/images/project/7.png', alt: 'Marketplace Integration' },
+    cardImage: { src: '/assets/images/project/7.png', alt: 'ROQUEBRUN TAN' },
     overview: [
-      { subHeading: 'Client', heading: 'Marketplace' },
+      { subHeading: 'Client', heading: 'ROQUEBRUN TAN' },
       { subHeading: 'Category', heading: 'Integration' },
-      { subHeading: 'Date', heading: '2024' },
+      { subHeading: 'Date', heading: '2025' },
     ],
     intro: [
-      'Integration connecting Shopify with a marketplace and external vendors. Products and orders flow both ways with mapping and error handling.',
+      'ROQUEBRUN TAN is a brand that sells tanning products. We integrated the store with Shopify and a marketplace and external vendors. Products and orders flow both ways with mapping and error handling.',
     ],
     highlights: [
-      { title: 'Channel sync', description: 'Listings and inventory synced with the marketplace.' },
-      { title: 'Order routing', description: 'Orders routed to the right vendor and fulfillment.' },
+      { title: 'Channel sync', description: 'Listings and inventory synced with the marketplace and external vendors.' },
+      { title: 'Order routing', description: 'Orders routed to the right vendor and fulfillment center.' },
     ],
     images: [
-      { src: '/assets/images/project-details/image-3.png', alt: 'Marketplace Integration' },
+      { src: '/assets/images/project-details/7/image-3.png', alt: 'ROQUEBRUN TAN' },
+      { src: '/assets/images/project-details/7/image-1.png', alt: 'ROQUEBRUN TAN' },
+      { src: '/assets/images/project-details/7/image-2.png', alt: 'ROQUEBRUN TAN' },
     ],
-    links: [],
+    links: [
+      { label: 'View live site', href: 'https://roquebrun-tan.com/', openNewTab: true },
+    ],
   },
   {
-    slug: 'theme-audit',
-    title: 'Theme Audit & Optimization',
-    shortDescription: 'Speed and conversion improvements',
+    slug: 'snuzone',
+    title: 'SNUZONE',
+    shortDescription: 'Speed improvements and conversion rate optimization',
     cardImage: { src: '/assets/images/project/8.png', alt: 'Theme Audit & Optimization' },
     overview: [
-      { subHeading: 'Client', heading: 'E‑commerce Brand' },
-      { subHeading: 'Category', heading: 'Theme, Performance' },
-      { subHeading: 'Date', heading: '2024' },
+      { subHeading: 'Client', heading: 'SNUZONE' },
+      { subHeading: 'Category', heading: 'Performance, Conversion Rate Optimization' },
+      { subHeading: 'Date', heading: '2025' },
     ],
     intro: [
-      'Theme audit and optimization for an existing Shopify store. We improved Core Web Vitals, fixed accessibility issues, and refined key templates for conversion.',
+      'SNUZONE is a brand that sells tanning products. We improved the speed of the store and the conversion rate of the store.',
     ],
     highlights: [
       { title: 'Performance', description: 'LCP, CLS, and FID improvements; lazy loading and asset optimization.' },
-      { title: 'Conversion', description: 'Product and collection page tweaks to improve add-to-cart and checkout start.' },
+      { title: 'Conversion Rate Optimization', description: 'Product and collection page tweaks to improve add-to-cart and checkout start.' },
     ],
     images: [
-      { src: '/assets/images/project-details/image-1.png', alt: 'Theme Audit' },
+      { src: '/assets/images/project-details/8/image-1.png', alt: 'SNUZONE' },
+      { src: '/assets/images/project-details/8/image-2.png', alt: 'SNUZONE' },
+      { src: '/assets/images/project-details/8/image-3.png', alt: 'SNUZONE' },
     ],
-    links: [],
+    links: [
+      { label: 'View live site', href: 'https://snuzone.com/', openNewTab: true },
+    ],
   },
 ];
 

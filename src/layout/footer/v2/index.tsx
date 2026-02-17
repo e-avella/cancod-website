@@ -66,7 +66,7 @@ export function Footer({ className, footerTopClassName }: Props) {
   return (
     <footer
       className={cn(
-        'overflow-hidden bg-accent-100 text-accent-800 dark:bg-accent-700 dark:text-body',
+        'overflow-hidden text-accent-800 dark:bg-accent-700 dark:text-body',
         className
       )}
     >

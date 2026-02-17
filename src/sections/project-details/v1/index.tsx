@@ -11,7 +11,7 @@ import {
   FaRegFolderOpen,
 } from 'react-icons/fa6';
 
-const imageClasses = cn('rounded-5 object-cover object-center');
+const imageClasses = cn('rounded-5 object-cover object-top');
 
 interface ProjectDetailsSectionProps {
   project: Project;
