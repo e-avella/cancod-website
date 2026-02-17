@@ -64,7 +64,6 @@ export function ProjectDetailsSection({
 }: ProjectDetailsSectionProps) {
   const overview = project.overview ?? [];
   const hasOverview = overview.length > 0;
-  const hasImages = project.images.length > 0;
   const featuredImage = project.images[0];
   const galleryImages = project.images.slice(1);
   const hasLinks = project.links.length > 0;

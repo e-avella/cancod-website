@@ -22,7 +22,7 @@ export interface TeamCardProps {
 }
 
 export function TeamCard({
-  slug,
+  slug: _slug,
   image,
   name,
   about,
