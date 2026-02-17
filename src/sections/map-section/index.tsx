@@ -8,12 +8,12 @@ export function MapSection() {
   const { embedUrl } = mapSectionData;
   return (
     <div className="overflow-hidden">
-      <iframe
+      {/* <iframe
         className="min-h-[450px] w-full border-none"
         src={embedUrl}
         allowFullScreen
         loading="lazy"
-      />
+      /> */}
     </div>
   );
 }
