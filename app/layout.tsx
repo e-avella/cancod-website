@@ -13,9 +13,9 @@ interface Props {
 }
 
 export const metadata: Metadata = {
-  title: 'Techlab | Shopify Full-Stack Development',
+  title: 'CanCod | Shopify Full-Stack Development',
   description:
-    'Techlab – Shopify store development, custom themes, apps & integrations. Your full-stack Shopify development partner.',
+    'CanCod – Shopify store development, custom themes, apps & integrations. Your full-stack Shopify development partner.',
 };
 
 export default async function RootLayout({ children }: Props) {

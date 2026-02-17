@@ -5,8 +5,8 @@ import { HeroSection } from '@/src/sections/hero/v3';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | Blog details',
-  description: 'Techlab blog – Shopify and e‑commerce insights.',
+  title: 'CanCod | Blog details',
+  description: 'CanCod blog – Shopify and e‑commerce insights.',
 };
 
 export default function Page() {

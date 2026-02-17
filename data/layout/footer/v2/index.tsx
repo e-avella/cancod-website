@@ -116,7 +116,7 @@ export const footerSectionData: FooterSectionProps = {
     location: 'Your City, Your Country',
   },
   footerBottom: {
-    copyrightText: '© Techlab 2025 | Shopify Development. All Rights Reserved.',
+    copyrightText: '© CanCod 2025 | Shopify Development. All Rights Reserved.',
     links: [
       {
         label: 'Terms & Conditions',

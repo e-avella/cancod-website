@@ -16,7 +16,7 @@ export const testimonialSectionData: TestimonialSectionProps = {
         about: 'E‑commerce Director',
       },
       speech:
-        'Techlab built our Shopify Plus store and custom checkout app. Launch was smooth and sales grew from day one.',
+        'CanCod built our Shopify Plus store and custom checkout app. Launch was smooth and sales grew from day one.',
       rating: 5,
     },
     {
@@ -55,7 +55,7 @@ export const testimonialSectionData: TestimonialSectionProps = {
         about: 'Operations Manager',
       },
       speech:
-        'From theme customization to API integrations, Techlab delivered. Our store runs faster and converts better.',
+        'From theme customization to API integrations, CanCod delivered. Our store runs faster and converts better.',
       rating: 5,
     },
     {

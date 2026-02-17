@@ -5,8 +5,8 @@ import { TeamSection } from '@/src/sections/team/grid';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | Team',
-  description: 'Meet the Shopify developers and experts behind Techlab.',
+  title: 'CanCod | Team',
+  description: 'Meet the Shopify developers and experts behind CanCod.',
 };
 
 export default function Page() {

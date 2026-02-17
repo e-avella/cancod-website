@@ -6,8 +6,8 @@ import { TestimonialSection } from '@/src/sections/testimonial/grid';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | Testimonials',
-  description: 'What our Shopify clients say about working with Techlab.',
+  title: 'CanCod | Testimonials',
+  description: 'What our Shopify clients say about working with CanCod.',
 };
 
 export default function Page() {

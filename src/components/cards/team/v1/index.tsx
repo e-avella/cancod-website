@@ -24,7 +24,7 @@ export function TeamCard({
   name,
   about,
   description,
-  socials,
+  socials: _socials,
   contentWrapperClassName,
 }: TeamCardProps) {
   const hasImage = image?.src;

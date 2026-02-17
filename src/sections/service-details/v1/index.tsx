@@ -1,19 +1,16 @@
 import type { ShopifyService } from '@/data/services';
-import { blurDataUrl } from '@/src/common-types';
 import { Button } from '@/src/components/button';
 import { Container } from '@/src/components/container';
 import { CustomLink } from '@/src/components/custom-link';
 import { TextInput } from '@/src/components/inputs/text-input';
 import { cn } from '@/src/utils/shadcn';
 import Image from 'next/image';
-import { FaCircleCheck, FaPhone } from 'react-icons/fa6';
+import { FaCircleCheck } from 'react-icons/fa6';
 
 export interface ServiceDetailsSectionProps {
   service: ShopifyService;
   serviceList: { label: string; href: string }[];
 }
-
-const CONTACT_PHONE = '(555) 123-4567';
 
 export function ServiceDetailsSection({
   service,
@@ -117,7 +114,7 @@ export function ServiceDetailsSection({
             <div className="grid gap-30px">
               <div className="relative z-1 bg-accent-100 p-10 dark:bg-accent-700">
                 <p>
-                  Techlab delivered our Shopify theme on time and helped us
+                  CanCod delivered our Shopify theme on time and helped us
                   launch without a hitch. We’ve since hired them for app work
                   and ongoing support. Highly recommend.
                 </p>

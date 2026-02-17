@@ -8,7 +8,7 @@ import { WorkprocessSection } from '@/src/sections/work-process/v1';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | About',
+  title: 'CanCod | About',
   description: 'Your Shopify full-stack development partner. We build stores, themes, and apps.',
 };
 

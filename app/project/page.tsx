@@ -6,7 +6,7 @@ import { ProjectSection } from '@/src/sections/project/v1';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | Projects',
+  title: 'CanCod | Projects',
   description: 'Shopify stores and apps we’ve built. Our portfolio and case studies.',
 };
 

@@ -23,9 +23,9 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const service = getShopifyServiceBySlug(slug);
-  if (!service) return { title: 'Techlab | Service' };
+  if (!service) return { title: 'CanCod | Service' };
   return {
-    title: `Techlab | ${service.title}`,
+    title: `CanCod | ${service.title}`,
     description: service.shortDescription,
   };
 }

@@ -6,7 +6,7 @@ import { PricingSection } from '@/src/sections/pricing/version-2';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | Pricing',
+  title: 'CanCod | Pricing',
   description: 'Shopify development packages and pricing. Transparent quotes.',
 };
 

@@ -12,7 +12,7 @@ import { TeamSection } from '@/src/sections/team/v1';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | Shopify Development Company',
+  title: 'CanCod | Shopify Development Company',
   description:
     'Build and scale your e‑commerce with custom Shopify stores, themes, and apps. Full-stack Shopify development experts.',
 };

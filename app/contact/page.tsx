@@ -6,7 +6,7 @@ import { MapSection } from '@/src/sections/map-section';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | Contact',
+  title: 'CanCod | Contact',
   description: 'Get a quote for your Shopify store, theme, or app. We’d love to hear from you.',
 };
 

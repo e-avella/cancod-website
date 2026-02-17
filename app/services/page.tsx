@@ -6,7 +6,7 @@ import { ServiceSection } from '@/src/sections/service/v1';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Techlab | Services',
+  title: 'CanCod | Services',
   description: 'Shopify theme development, app development, store setup, and migration.',
 };
 

@@ -1,5 +1,5 @@
 {
-  "name": "techlab-react",
+  "name": "CanCod-react",
   "version": "2.0.2",
   "private": true,
   "scripts": {
@@ -68,5 +68,5 @@
     "typescript": "^5.1.6"
   },
   "readme": "ERROR: No README data found!",
-  "_id": "techlab-react@2.0.2"
+  "_id": "CanCod-react@2.0.2"
 }
