@@ -36,11 +36,11 @@ export const aboutSectionData: AboutSectionProps = {
     image1: {
       src: '/assets/images/about/about-1.webp',
       alt: 'about one',
-      width: 165,
+      width: 155,
       height: 132,
     },
     image2: {
-      src: '/assets/images/about/about-4.webp',
+      src: '/assets/images/about/about-4.jpg',
       alt: 'about two',
       width: 312,
       height: 304,
