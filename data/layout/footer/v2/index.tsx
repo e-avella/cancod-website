@@ -111,8 +111,8 @@ export const footerSectionData: FooterSectionProps = {
   },
   columnFour: {
     title: 'Contact Us',
-    phoneNumber: '+1 (555) 123-4567',
-    mail: 'hello@techlab.dev',
+    phoneNumber: '+1 (205) 900-3885',
+    mail: 'hello@cancod.io',
     location: 'Your City, Your Country',
   },
   footerBottom: {

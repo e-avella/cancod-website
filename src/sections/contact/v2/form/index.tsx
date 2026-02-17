@@ -31,8 +31,8 @@ const ContactUsSchema = Yup.object().shape({
     .max(50, validationMessages.tooLong)
     .required(validationMessages.required),
   message: Yup.string()
-    .min(2, validationMessages.tooShort)
-    .max(300, validationMessages.tooLong)
+    .min(10, validationMessages.tooShort)
+    .max(2000, validationMessages.tooLong)
     .required(validationMessages.required),
   phone: Yup.string().matches(
     /^[+\-()\s\d./]{1,15}$/,

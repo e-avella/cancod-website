@@ -18,18 +18,17 @@ export interface ContactSectionProps {
 
 export const contactSectionData: ContactSectionProps = {
   sectionHeading: {
-    title: 'Feel free to messege',
+    title: 'Feel free to message',
   },
   contactInfo: {
     sectionHeading: {
-      title: 'Get in touch ',
+      title: 'Get in touch',
       description:
-        'It is a long established fact that a reader will be distrol acted bioiiy desig the rea dablea contentIt is a long established fact that a reader will be ',
+        'Ready to build your Shopify store or app? Let\'s discuss your project and how we can help bring your e-commerce vision to life.',
     },
-    location: `Dhaka 102, utl 1216, road 45 house
-shantighar rahuta, 1213`,
-    mail: 'ijmnhhasan000@yourmail.com',
-    phone: '0000-0000-00-000',
+    location: `Oslo, Norway`,
+    mail: 'hello@cancod.io',
+    phone: '+1 (205) 900-3885',
   },
 };
 
@@ -63,7 +62,7 @@ export function ContactSection() {
                   <FaMapMarkerAlt />
                 </span>
                 <div>
-                  <h3 className={addressTitleClasses}>Address</h3>
+                  <h3 className={addressTitleClasses}>Location</h3>
                   <address className="not-italic">
                     {contactInfo.location}
                   </address>

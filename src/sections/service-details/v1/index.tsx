@@ -67,7 +67,7 @@ export function ServiceDetailsSection({
             </div>
 
             {/* CTA box  */}
-            <div
+            {/* <div
               className={cn(
                 'relative grid  min-h-[410px] place-items-center overflow-hidden rounded-5 bg-accent-100 p-10 dark:bg-accent-700',
                 'after:absolute after:inset-0 after:z-1 after:bg-accent-700/95',
@@ -93,7 +93,7 @@ export function ServiceDetailsSection({
                   {CONTACT_PHONE}
                 </a>
               </div>
-            </div>
+            </div> */}
 
             {/* Search box  */}
             <div className="bg-accent-100 p-10 dark:bg-accent-700">
@@ -136,7 +136,7 @@ export function ServiceDetailsSection({
                   </svg>
                 </span>
               </div>
-              <div className="flex items-center gap-5">
+              {/* <div className="flex items-center gap-5">
                 <Image
                   src="/assets/images/service-details/person-3.png"
                   width={66}
@@ -150,13 +150,13 @@ export function ServiceDetailsSection({
                   </h3>
                   <p>E‑commerce Director</p>
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
 
           {/* Main Content  */}
           <div className="grid gap-6">
-            <div className="relative mb-5 overflow-hidden rounded-5">
+            {/* <div className="relative mb-5 overflow-hidden rounded-5">
               <Image
                 src="/assets/images/service-details/main-image-1.png"
                 alt={service.title}
@@ -174,7 +174,7 @@ export function ServiceDetailsSection({
                   <path d="M27.0842 31.1C27.7477 31.641 28.1975 32.3058 28.307 33.1793C28.4015 33.938 28.1931 34.7033 27.7269 35.3093C27.2608 35.9153 26.5745 36.313 25.817 36.4163C25.2995 36.4684 24.779 36.4854 24.2591 36.4671C23.9541 36.4671 23.8211 36.5271 23.7546 36.8712C23.5856 37.7488 23.1171 38.5405 22.4293 39.1111C21.7415 39.6817 20.8769 39.9959 19.9832 40C19.0823 39.9969 18.2107 39.6798 17.5185 39.1032C16.8263 38.5266 16.3568 37.7267 16.1909 36.8413C16.1361 36.5518 16.0396 36.4606 15.7593 36.4684C15.2882 36.4886 14.8164 36.4808 14.3462 36.4449C13.0751 36.3237 12.1847 35.6562 11.7832 34.4425C11.3817 33.2288 11.7141 32.1716 12.6475 31.302C12.7062 31.246 12.7675 31.1951 12.8274 31.1391C12.8379 31.1264 12.8459 31.1118 12.8509 31.0961C10.8042 29.4495 11.4078 26.4212 13.9786 25.7172C14.0007 24.1528 13.4571 22.797 12.465 21.6094C11.7337 20.7386 10.9306 19.9212 10.2618 19.0021C4.95599 11.729 9.51225 1.22942 18.4462 0.0991535C20.0469 -0.108218 21.673 0.0104482 23.2267 0.447982C24.7804 0.885516 26.2294 1.63287 27.4867 2.64509C28.744 3.65731 29.7834 4.91347 30.5425 6.33793C31.3016 7.76239 31.7647 9.32571 31.9038 10.9338C32.2153 14.3859 31.1646 17.4064 28.8949 20.015C28.2979 20.7007 27.6838 21.376 27.1285 22.1009C26.3711 23.0825 26.0295 24.2284 25.9852 25.4604C25.9886 25.5317 26.0089 25.6011 26.0445 25.663C26.0801 25.7249 26.1299 25.7775 26.1899 25.8163C28.6733 26.9296 29.0631 29.1393 27.0842 31.1Z" />
                 </svg>
               </span>
-            </div>
+            </div> */}
 
             {service.intro.map((paragraph, i) => (
               <p key={i} className="text-accent-800 dark:text-body">

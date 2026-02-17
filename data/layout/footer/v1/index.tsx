@@ -52,9 +52,9 @@ export const footerSectionData: FooterSectionProps = {
   },
   columnTwo: {
     title: 'Contact Us',
-    location: 'Your City, Your Country',
-    mails: ['hello@techlab.dev'],
-    phoneNumbers: ['+1 (555) 123-4567'],
+    location: 'Oslo, Norway',
+    mails: ['hello@cancod.io'],
+    phoneNumbers: ['+1 (205) 900-3885'],
   },
   columnThree: {
     title: 'Recent Blog',

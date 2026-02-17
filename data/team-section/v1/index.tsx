@@ -1,5 +1,4 @@
 import { TeamSectionProps } from '@/src/sections/team/v1';
-import { FaLinkedinIn } from 'react-icons/fa6';
 
 export const teamSectionData: TeamSectionProps = {
   sectionHeading: {
@@ -9,53 +8,59 @@ export const teamSectionData: TeamSectionProps = {
   cards: [
     {
       slug: '#',
-      name: 'Lucas',
-      about: 'Lead Shopify Developer',
+      name: 'Lucas Sveen',
+      about: 'CTO & Head of Development',
       description:
-        'Specializes in custom theme development, Liquid templating, and performance optimization for high-traffic stores.',
-      socials: [
-        { href: 'https://www.linkedin.com/', icon: <FaLinkedinIn /> },
-      ],
+        'Leads technical strategy and development teams, ensuring scalable architecture and cutting-edge solutions for enterprise Shopify implementations.',
+      socials: [],
     },
     {
       slug: '#',
-      name: 'Jordan Taylor',
-      about: 'Solutions Architect',
+      name: 'Conor Lam',
+      about: 'Senior Project Manager & Client Success Lead',
       description:
-        'Designs scalable Shopify Plus solutions, headless architectures, and integrations with third-party systems.',
-      socials: [
-        { href: 'https://www.linkedin.com/', icon: <FaLinkedinIn /> },
-      ],
+        'Orchestrates complex projects from concept to launch, ensuring seamless delivery and exceptional client relationships throughout the journey.',
+      socials: [],
     },
     {
       slug: '#',
-      name: 'Sam Rivera',
-      about: 'Head of Project Delivery',
+      name: 'Noah Miller',
+      about: 'Solution Architecture & Technical Strategy',
       description:
-        'Manages complex Shopify migrations, multi-store rollouts, and ensures on-time delivery of enterprise projects.',
-      socials: [
-        { href: 'https://www.linkedin.com/', icon: <FaLinkedinIn /> },
-      ],
+        'Designs robust technical architectures and strategic roadmaps for complex Shopify Plus implementations and headless commerce solutions.',
+      socials: [],
     },
     {
       slug: '#',
-      name: 'Morgan Lee',
-      about: 'Senior Shopify Developer',
+      name: 'Rian Collines',
+      about: 'Senior Shopify Developer & Technical Lead',
       description:
-        'Expert in app development, checkout extensions, and custom functionality using Shopify APIs and webhooks.',
-      socials: [
-        { href: 'https://www.linkedin.com/', icon: <FaLinkedinIn /> },
-      ],
+        'Builds custom themes, apps, and integrations with expertise in Liquid, Shopify APIs, and performance optimization for high-traffic stores.',
+      socials: [],
     },
     {
       slug: '#',
       name: 'Howard Johnson',
-      about: 'QA Engineer',
+      about: 'QA Lead & Testing Specialist',
       description:
-        'Ensures quality across themes, apps, and integrations through automated testing and cross-browser compatibility checks.',
-      socials: [
-        { href: 'https://www.linkedin.com/', icon: <FaLinkedinIn /> },
-      ],
+        'Ensures flawless functionality across all devices and browsers through comprehensive testing strategies and quality assurance processes.',
+      socials: [],
+    },
+    {
+      slug: '#',
+      name: 'Heorh Mykhailiuk',
+      about: 'CRO Specialist & Growth Strategist',
+      description:
+        'Optimizes conversion rates and drives growth through data-driven strategies, A/B testing, and conversion-focused design improvements.',
+      socials: [],
+    },
+    {
+      slug: '#',
+      name: 'Yulia Tulupova',
+      about: 'Lead UX/UI Designer & Brand Strategist',
+      description:
+        'Creates compelling user experiences and brand identities that drive conversions, combining design excellence with e-commerce best practices.',
+      socials: [],
     },
   ],
 };
