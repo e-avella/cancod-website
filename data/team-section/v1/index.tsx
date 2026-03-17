@@ -32,7 +32,7 @@ export const teamSectionData: TeamSectionProps = {
     },
     {
       slug: '#',
-      name: 'Rian Collines',
+      name: 'Lucas Mateo Garcia',
       about: 'Senior Shopify Developer & Technical Lead',
       description:
         'Builds custom themes, apps, and integrations with expertise in Liquid, Shopify APIs, and performance optimization for high-traffic stores.',
