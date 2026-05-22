@@ -5,7 +5,7 @@ export const headerData: HeaderProps = {
   contactInfo: {
     phone: '(555) 123-4567',
     mail: 'hello@cancod.io',
-    address: 'Your City, Your Country',
+    address: 'Bogota, Colombia',
   },
   ctaBtn: {
     href: '/contact',

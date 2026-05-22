@@ -113,7 +113,7 @@ export const footerSectionData: FooterSectionProps = {
     title: 'Contact Us',
     phoneNumber: '+1 (205) 900-3885',
     mail: 'hello@cancod.io',
-    location: 'Your City, Your Country',
+    location: 'Bogota, Colombia',
   },
   footerBottom: {
     copyrightText: '© CanCod 2025 | Shopify Development. All Rights Reserved.',
