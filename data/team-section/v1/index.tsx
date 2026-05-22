@@ -8,7 +8,7 @@ export const teamSectionData: TeamSectionProps = {
   cards: [
     {
       slug: '#',
-      name: 'Lucas Sveen',
+      name: 'Eduard Ferney Suarez Avella',
       about: 'CTO & Head of Development',
       description:
         'Leads technical strategy and development teams, ensuring scalable architecture and cutting-edge solutions for enterprise Shopify implementations.',

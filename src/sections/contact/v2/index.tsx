@@ -26,7 +26,7 @@ export const contactSectionData: ContactSectionProps = {
       description:
         'Ready to build your Shopify store or app? Let\'s discuss your project and how we can help bring your e-commerce vision to life.',
     },
-    location: `Oslo, Norway`,
+    location: `Bogota, Colombia`,
     mail: 'hello@cancod.io',
     phone: '+1 (205) 900-3885',
   },

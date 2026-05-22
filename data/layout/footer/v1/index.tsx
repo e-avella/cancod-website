@@ -52,7 +52,7 @@ export const footerSectionData: FooterSectionProps = {
   },
   columnTwo: {
     title: 'Contact Us',
-    location: 'Oslo, Norway',
+    location: 'Bogota, Colombia',
     mails: ['hello@cancod.io'],
     phoneNumbers: ['+1 (205) 900-3885'],
   },
