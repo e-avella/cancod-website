@@ -1,32 +1,13 @@
 import { footerSectionData } from '@/data/layout/footer/v1';
-import { ImageProps, LinkProps, SectionProps } from '@/src/common-types';
-import { Container } from '@/src/components/container';
+import { LinkProps, SectionProps } from '@/src/common-types';
 import { CustomLink } from '@/src/components/custom-link';
 import { cn } from '@/src/utils/shadcn';
 import { BrandLogo } from 'src/layout/brand-logo';
-import {
-  FaChevronRight,
-  FaEnvelope,
-  FaPaperPlane,
-  FaPhone,
-} from 'react-icons/fa6';
-
-interface RecentBlog {
-  slug: string;
-  image: Omit<ImageProps, 'width' | 'height'>;
-  date: string;
-  title: string;
-}
-
-interface SocialLinkProps {
-  icon: React.ReactNode;
-  href: string;
-}
 
 export interface FooterSectionProps {
   about: {
     description: string;
-    socialLinks: SocialLinkProps[];
+    socialLinks: { icon: React.ReactNode; href: string }[];
   };
   columnOne: {
     title: string;
@@ -38,9 +19,14 @@ export interface FooterSectionProps {
     mails: string[];
     phoneNumbers: string[];
   };
-  columnThree: {
+  columnThree?: {
     title: string;
-    blogs: RecentBlog[];
+    blogs: {
+      slug: string;
+      image: Omit<import('@/src/common-types').ImageProps, 'width' | 'height'>;
+      date: string;
+      title: string;
+    }[];
   };
   footerBottom: {
     copyrightText: string;
@@ -48,130 +34,33 @@ export interface FooterSectionProps {
   };
 }
 
-const titleClasses = cn(
-  'text-gray-900 dark:text-white  text-md font-bold  leading-[1.25] md:text-lg mb-5 md:mb-[1.875rem]'
-);
-const addressIconParentClasses = cn(
-  'w-10 h-10 rounded-5 inline-grid place-items-center dark:bg-accent-700 border border-accent-800 dark:border-transparent text-primary flex-none'
-);
-const addressItemClasses = cn('flex items-center gap-5');
-const textColor = cn(
-  'transition-colors duration-300 hover:text-primary dark:hover:text-white'
-);
-
 export function Footer({ className }: SectionProps) {
   const { about, columnOne, columnTwo, footerBottom } = footerSectionData;
+
   return (
-    <footer
-      className={cn(
-        'overflow-hidden bg-accent-100 text-accent-800 dark:bg-accent-900 dark:text-body',
-        className
-      )}
-    >
-      <div className="py-16 md:py-20">
-        <Container>
-          <div className="grid gap-10 md:grid-cols-2  xl:grid-cols-3">
-            {/* About  */}
-            <div data-aos="fade-up" data-aos-delay="200">
-              <BrandLogo />
-              <p className="mb-7 mt-3 pr-10">{about.description}</p>
-            </div>
-
-            {/* Column one  */}
-            <div data-aos="fade-up" data-aos-delay="400">
-              <h3 className={titleClasses}>{columnOne.title}</h3>
-              {columnOne.links && columnOne.links.length > 0 && (
-                <nav aria-label="footer links navigation">
-                  <ul className="grid gap-2">
-                    {columnOne.links.map((link) => (
-                      <li
-                        key={link.label}
-                        className="flex items-center gap-2.5"
-                      >
-                        <span className="flex-none text-sm/[1] text-gray-900 dark:text-white">
-                          <FaChevronRight />
-                        </span>
-                        <CustomLink
-                          href={link.href}
-                          openNewTab={link.openNewTab}
-                          className={textColor}
-                        >
-                          {link.label}
-                        </CustomLink>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )}
-            </div>
-
-            {/* Column Two  */}
-            <div data-aos="fade-up" data-aos-delay="600">
-              <h3 className={titleClasses}>{columnTwo.title}</h3>
-              <ul aria-label="addresses" className="grid gap-5">
-                <li className={addressItemClasses}>
-                  <span className={addressIconParentClasses}>
-                    <FaPaperPlane />
-                  </span>
-                  <address className="not-italic">{columnTwo.location}</address>
-                </li>
-                <li className={addressItemClasses}>
-                  <span className={addressIconParentClasses}>
-                    <FaEnvelope />
-                  </span>
-                  {columnTwo.mails && columnTwo.mails.length > 0 && (
-                    <div className="grid gap-1">
-                      {columnTwo.mails.map((mail, index) => (
-                        <a
-                          key={index}
-                          href={`mailto:${mail}`}
-                          className={textColor}
-                        >
-                          {mail}
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </li>
-                <li className={addressItemClasses}>
-                  <span className={addressIconParentClasses}>
-                    <FaPhone />
-                  </span>
-                  {columnTwo.phoneNumbers &&
-                    columnTwo.phoneNumbers.length > 0 && (
-                      <div className="grid gap-1">
-                        {columnTwo.phoneNumbers.map((phoneNumber, index) => (
-                          <a
-                            key={index}
-                            href={`tel:${phoneNumber.split(' ').join('')}`}
-                            className={textColor}
-                          >
-                            {phoneNumber}
-                          </a>
-                        ))}
-                      </div>
-                    )}
-                </li>
-              </ul>
-            </div>
-
+    <footer className={cn('border-t border-rule px-7 pb-10 pt-14', className)}>
+      <div className="mx-auto max-w-[1180px]">
+        <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-3">
+          <div data-aos="fade-up" data-aos-delay="200">
+            <BrandLogo />
+            <p className="mt-4 max-w-[34ch] text-[15px] text-graphite">
+              {about.description}
+            </p>
           </div>
-        </Container>
-      </div>
-      <div className="flex min-h-[90px] items-center border-t border-accent-800 border-opacity-20 py-5 dark:border-body dark:border-opacity-20">
-        <Container>
-          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 md:gap-x-10">
-            <p>{footerBottom.copyrightText}</p>
-            {footerBottom.links && footerBottom.links.length > 0 && (
-              <nav aria-label="footer bottom navigation">
-                <ul className="flex flex-wrap items-center gap-x-4  md:gap-x-7">
-                  {footerBottom.links.map((link) => (
+
+          <div data-aos="fade-up" data-aos-delay="400">
+            <h3 className="mb-4 font-home-mono text-xs font-medium uppercase tracking-[0.1em] text-graphite">
+              {columnOne.title}
+            </h3>
+            {columnOne.links?.length > 0 && (
+              <nav aria-label="footer links navigation">
+                <ul className="space-y-2.5">
+                  {columnOne.links.map((link) => (
                     <li key={link.label}>
                       <CustomLink
-                        aria-label={`Go to page ${link.label}`}
                         href={link.href}
                         openNewTab={link.openNewTab}
-                        className={textColor}
+                        className="text-[15px] text-ink transition hover:text-brand-green"
                       >
                         {link.label}
                       </CustomLink>
@@ -181,7 +70,59 @@ export function Footer({ className }: SectionProps) {
               </nav>
             )}
           </div>
-        </Container>
+
+          <div data-aos="fade-up" data-aos-delay="600">
+            <h3 className="mb-4 font-home-mono text-xs font-medium uppercase tracking-[0.1em] text-graphite">
+              {columnTwo.title}
+            </h3>
+            <ul aria-label="addresses" className="space-y-2.5 text-sm text-graphite">
+              <li>{columnTwo.location}</li>
+              {columnTwo.mails?.map((mail) => (
+                <li key={mail}>
+                  <a
+                    href={`mailto:${mail}`}
+                    className="text-ink transition hover:text-brand-green"
+                  >
+                    {mail}
+                  </a>
+                </li>
+              ))}
+              {columnTwo.phoneNumbers?.map((phoneNumber) => (
+                <li key={phoneNumber}>
+                  <a
+                    href={`tel:${phoneNumber.split(' ').join('')}`}
+                    className="text-ink transition hover:text-brand-green"
+                  >
+                    {phoneNumber}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-6">
+          <span className="font-home-mono text-[12.5px] text-graphite">
+            {footerBottom.copyrightText}
+          </span>
+          {footerBottom.links?.length > 0 && (
+            <nav aria-label="footer bottom navigation">
+              <ul className="flex flex-wrap items-center gap-x-4 md:gap-x-7">
+                {footerBottom.links.map((link) => (
+                  <li key={link.label}>
+                    <CustomLink
+                      href={link.href}
+                      openNewTab={link.openNewTab}
+                      className="font-home-mono text-[12.5px] text-graphite transition hover:text-brand-green"
+                    >
+                      {link.label}
+                    </CustomLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </div>
       </div>
     </footer>
   );

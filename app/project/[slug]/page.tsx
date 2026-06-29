@@ -4,10 +4,10 @@ import {
   PROJECT_SLUGS,
 } from '@/data/projects';
 import { createPageMetadata } from '@/src/lib/seo/metadata';
-import { Footer } from '@/src/layout/footer/v2';
 import { MainHeader } from '@/src/layout/header';
+import { HomeFooter } from '@/src/sections/home/footer';
 import { HeroSection } from '@/src/sections/hero/v3';
-import { ProjectDetailsSection } from '@/src/sections/project-details/v1';
+import { ProjectDetailSection } from '@/src/sections/project-details/site';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -34,7 +34,7 @@ export default async function ProjectSlugPage({ params }: Props) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
-  const { prev, next } = getAdjacentProjects(slug);
+  const { next } = getAdjacentProjects(slug);
   const currentPath = `/project/${slug}`;
 
   return (
@@ -42,6 +42,7 @@ export default async function ProjectSlugPage({ params }: Props) {
       <MainHeader version="1" />
       <HeroSection
         title={project.title}
+        lede={project.cardResult}
         currentPath={currentPath}
         breadcrumbItems={[
           { label: 'Home', href: '/' },
@@ -49,8 +50,8 @@ export default async function ProjectSlugPage({ params }: Props) {
           { label: project.title },
         ]}
       />
-      <ProjectDetailsSection project={project} prev={prev} next={next} />
-      <Footer />
+      <ProjectDetailSection project={project} next={next} />
+      <HomeFooter />
     </>
   );
 }

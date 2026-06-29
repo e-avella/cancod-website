@@ -1,27 +1,12 @@
 import { footerSectionData } from '@/data/layout/footer/v2';
-import { ImageProps, LinkProps, SectionProps } from '@/src/common-types';
-import { Container } from '@/src/components/container';
+import { LinkProps, SectionProps } from '@/src/common-types';
 import { CustomLink } from '@/src/components/custom-link';
 import { cn } from '@/src/utils/shadcn';
 import { BrandLogo } from 'src/layout/brand-logo';
-import { FaEnvelope, FaPhone } from 'react-icons/fa6';
-import { FaMapMarkerAlt } from 'react-icons/fa';
 import { ClassValue } from 'clsx';
 
-interface RecentBlog {
-  slug: string;
-  image: Omit<ImageProps, 'width' | 'height'>;
-  date: string;
-  title: string;
-}
-
-interface SocialLinkProps {
-  icon: React.ReactNode;
-  href: string;
-}
-
 export interface FooterSectionProps {
-  socialLinks: SocialLinkProps[];
+  socialLinks?: { icon: React.ReactNode; href: string }[];
   columnOne: {
     title: string;
     links: LinkProps[];
@@ -30,9 +15,14 @@ export interface FooterSectionProps {
     title: string;
     links: LinkProps[];
   };
-  columnThree: {
+  columnThree?: {
     title: string;
-    blogs: RecentBlog[];
+    blogs: {
+      slug: string;
+      image: Omit<import('@/src/common-types').ImageProps, 'width' | 'height'>;
+      date: string;
+      title: string;
+    }[];
   };
   columnFour: {
     title: string;
@@ -46,156 +36,121 @@ export interface FooterSectionProps {
   };
 }
 
-const titleClasses = cn(
-  'text-gray-900 dark:text-white  text-md font-bold  leading-[1.25] md:text-lg mb-5 md:mb-[1.875rem]'
-);
-const addressIconParentClasses = cn(
-  ' text-primary flex-none leading-none self-start relative top-2'
-);
-const addressItemClasses = cn('flex gap-5');
-const textColor = cn(
-  'transition-colors duration-300 hover:text-primary dark:hover:text-white'
-);
-
 interface Props extends SectionProps {
   footerTopClassName?: ClassValue;
 }
 
 export function Footer({ className, footerTopClassName }: Props) {
   const { columnOne, columnTwo, columnFour, footerBottom } = footerSectionData;
+
   return (
-    <footer
-      className={cn(
-        'overflow-hidden text-accent-800 dark:bg-accent-700 dark:text-body',
-        className
-      )}
-    >
-      <Container>
-        {/* Footer top  */}
+    <footer className={cn('border-t border-rule px-7 pb-10 pt-14', className)}>
+      <div className="mx-auto max-w-[1180px]">
         <div
           className={cn(
-            'flex items-center justify-between gap-x-20 gap-y-4 pb-5 pt-[60px] lg:pt-20',
+            'mb-10 flex items-center justify-between',
             footerTopClassName
           )}
         >
           <BrandLogo />
         </div>
 
-        {/* Footer middle  */}
-        <div className="border-y border-accent-800 border-opacity-30 py-[60px] dark:border-accent-100 dark:border-opacity-30">
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-            {/* Column one  */}
-            <div data-aos="fade-up" data-aos-delay="200">
-              <h3 className={titleClasses}>{columnOne.title}</h3>
-              {columnOne.links && columnOne.links.length > 0 && (
-                <nav aria-label="footer links navigation">
-                  <ul className="grid gap-2">
-                    {columnOne.links.map((link) => (
-                      <li
-                        key={link.label}
-                        className="flex items-center gap-2.5"
+        <div className="grid gap-10 border-y border-rule py-14 md:grid-cols-2 lg:grid-cols-3">
+          <div data-aos="fade-up" data-aos-delay="200">
+            <h3 className="mb-4 font-home-mono text-xs font-medium uppercase tracking-[0.1em] text-graphite">
+              {columnOne.title}
+            </h3>
+            {columnOne.links?.length > 0 && (
+              <nav aria-label="footer links navigation">
+                <ul className="space-y-2.5">
+                  {columnOne.links.map((link) => (
+                    <li key={link.label}>
+                      <CustomLink
+                        href={link.href}
+                        openNewTab={link.openNewTab}
+                        className="text-[15px] text-ink transition hover:text-brand-green"
                       >
-                        <CustomLink
-                          href={link.href}
-                          openNewTab={link.openNewTab}
-                          className={textColor}
-                        >
-                          {link.label}
-                        </CustomLink>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )}
-            </div>
+                        {link.label}
+                      </CustomLink>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
 
-            {/* Column Two  */}
-            <div data-aos="fade-up" data-aos-delay="400">
-              <h3 className={titleClasses}>{columnTwo.title}</h3>
-              {columnTwo.links && columnTwo.links.length > 0 && (
-                <nav aria-label="footer links navigation">
-                  <ul className="grid gap-2">
-                    {columnTwo.links.map((link) => (
-                      <li
-                        key={link.label}
-                        className="flex items-center gap-2.5"
+          <div data-aos="fade-up" data-aos-delay="400">
+            <h3 className="mb-4 font-home-mono text-xs font-medium uppercase tracking-[0.1em] text-graphite">
+              {columnTwo.title}
+            </h3>
+            {columnTwo.links?.length > 0 && (
+              <nav aria-label="footer links navigation">
+                <ul className="space-y-2.5">
+                  {columnTwo.links.map((link) => (
+                    <li key={link.label}>
+                      <CustomLink
+                        href={link.href}
+                        openNewTab={link.openNewTab}
+                        className="text-[15px] text-ink transition hover:text-brand-green"
                       >
-                        <CustomLink
-                          href={link.href}
-                          openNewTab={link.openNewTab}
-                          className={textColor}
-                        >
-                          {link.label}
-                        </CustomLink>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )}
-            </div>
+                        {link.label}
+                      </CustomLink>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
 
-            {/* Column Three (Address)  */}
-            <div data-aos="fade-up" data-aos-delay="600">
-              <h3 className={titleClasses}>{columnFour.title}</h3>
-              <ul aria-label="addresses" className="grid gap-5">
-                <li className={addressItemClasses}>
-                  <span className={addressIconParentClasses}>
-                    <FaPhone />
-                  </span>
-                  <a
-                    href={`tel:${columnFour.phoneNumber.split(' ').join('')}`}
-                    className={textColor}
-                  >
-                    {columnFour.phoneNumber}
-                  </a>
-                </li>
-                <li className={addressItemClasses}>
-                  <span className={addressIconParentClasses}>
-                    <FaEnvelope />
-                  </span>
-                  <a href={`mailto:${columnFour.mail}`} className={textColor}>
-                    {columnFour.mail}
-                  </a>
-                </li>
-                <li className={addressItemClasses}>
-                  <span className={addressIconParentClasses}>
-                    <FaMapMarkerAlt />
-                  </span>
-                  <address className="not-italic">
-                    {columnFour.location}
-                  </address>
-                </li>
-              </ul>
-            </div>
+          <div data-aos="fade-up" data-aos-delay="600">
+            <h3 className="mb-4 font-home-mono text-xs font-medium uppercase tracking-[0.1em] text-graphite">
+              {columnFour.title}
+            </h3>
+            <ul aria-label="addresses" className="space-y-2.5 text-sm text-graphite">
+              <li>
+                <a
+                  href={`tel:${columnFour.phoneNumber.split(' ').join('')}`}
+                  className="text-ink transition hover:text-brand-green"
+                >
+                  {columnFour.phoneNumber}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${columnFour.mail}`}
+                  className="text-ink transition hover:text-brand-green"
+                >
+                  {columnFour.mail}
+                </a>
+              </li>
+              <li>{columnFour.location}</li>
+            </ul>
           </div>
         </div>
 
-        {/* Footer bottom  */}
-        <div className="flex min-h-[90px] items-center py-5">
-          <Container>
-            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 md:gap-x-10">
-              <p>{footerBottom.copyrightText}</p>
-              {footerBottom.links && footerBottom.links.length > 0 && (
-                <nav aria-label="footer bottom navigation">
-                  <ul className="flex flex-wrap items-center gap-x-4  md:gap-x-7">
-                    {footerBottom.links.map((link) => (
-                      <li key={link.label}>
-                        <CustomLink
-                          href={link.href}
-                          openNewTab={link.openNewTab}
-                          className={textColor}
-                        >
-                          {link.label}
-                        </CustomLink>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )}
-            </div>
-          </Container>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-6">
+          <span className="font-home-mono text-[12.5px] text-graphite">
+            {footerBottom.copyrightText}
+          </span>
+          {footerBottom.links?.length > 0 && (
+            <nav aria-label="footer bottom navigation">
+              <ul className="flex flex-wrap items-center gap-x-4 md:gap-x-7">
+                {footerBottom.links.map((link) => (
+                  <li key={link.label}>
+                    <CustomLink
+                      href={link.href}
+                      openNewTab={link.openNewTab}
+                      className="font-home-mono text-[12.5px] text-graphite transition hover:text-brand-green"
+                    >
+                      {link.label}
+                    </CustomLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
-      </Container>
+      </div>
     </footer>
   );
 }

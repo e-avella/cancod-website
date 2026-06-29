@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 
 import {
@@ -16,6 +17,11 @@ const activeClasses = cn('bg-primary text-white');
 
 export function ModeToggle() {
   const { setTheme, theme } = useTheme();
+  const pathname = usePathname();
+
+  if (pathname === '/') {
+    return null;
+  }
 
   return (
     <div className="fixed right-2 top-1/2 z-99">

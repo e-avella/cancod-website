@@ -16,6 +16,9 @@ module.exports = {
     fontFamily: {
       primary: ['var(--font-primary)', ...fontFamily.sans],
       secondary: ['var(--font-secondary)', ...fontFamily.sans],
+      'home-heading': ['var(--font-home-heading)', ...fontFamily.sans],
+      'home-body': ['var(--font-home-body)', ...fontFamily.sans],
+      'home-mono': ['var(--font-home-mono)', ...fontFamily.mono],
     },
     fontSize: {
       xs: '0.75rem', // 12px
@@ -30,21 +33,45 @@ module.exports = {
     },
     extend: {
       colors: {
+        paper: {
+          DEFAULT: '#F1F2EE',
+          2: '#E9EBE4',
+        },
+        ink: '#161814',
+        graphite: '#585B4F',
+        rule: '#D7D9CF',
+        brand: {
+          green: '#0E7A4F',
+          'green-deep': '#0A5E3C',
+          amber: '#C8551B',
+        },
+        code: {
+          bg: '#16180F',
+          surface: '#1E2117',
+          rule: '#2C3023',
+          dim: '#6B7060',
+          text: '#D7DBCB',
+          tag: '#E0786A',
+          attr: '#D8A657',
+          str: '#A9C77E',
+          key: '#84A7E0',
+          com: '#5E6552',
+        },
         primary: {
-          light: '#00C896',
-          DEFAULT: '#00B070',
+          light: '#0A5E3C',
+          DEFAULT: '#0E7A4F',
         },
         shopify: {
-          DEFAULT: '#00B070',
-          light: '#00C896',
+          DEFAULT: '#0E7A4F',
+          light: '#0A5E3C',
         },
         accent: {
-          100: '#F0F7F5',
-          200: '#E3EBE8',
-          300: '#F0F7F5',
-          700: '#1A1A1C',
-          800: '#616670',
-          900: '#141416',
+          100: '#F1F2EE',
+          200: '#E9EBE4',
+          300: '#D7D9CF',
+          700: '#585B4F',
+          800: '#585B4F',
+          900: '#161814',
         },
         body: '#BEBEBE',
       },
@@ -162,6 +189,10 @@ module.exports = {
             opacity: '1',
           },
         },
+        'cursor-blink': {
+          '0%, 49%': { opacity: '1' },
+          '50%, 100%': { opacity: '0' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -175,6 +206,7 @@ module.exports = {
         'float-bob-x': 'float-bob-x 2s linear infinite',
         ripple: 'ripple 3s infinite',
         'top-bottom-from-top': 'top-bottom-from-top 0.5s forwards',
+        'cursor-blink': 'cursor-blink 1.1s linear infinite',
       },
     },
   },

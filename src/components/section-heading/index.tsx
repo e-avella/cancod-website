@@ -1,12 +1,7 @@
 import { SectionHeadingProps } from './interface';
+import { Eyebrow } from '@/src/components/eyebrow';
 import { cn } from '@/src/utils/shadcn';
 
-/**
- * This component renders a text section with `subtitle`, `title`,
- * and `description`. It has styling options for alignment
- * @param SectionHeadingProps
- * @returns JSX.Element
- */
 export function SectionHeading({
   subtitle,
   title,
@@ -25,20 +20,14 @@ export function SectionHeading({
 
   return (
     <div className={wrapperClasses}>
-      {subtitle && (
-        <span
-          className={
-            'mb-[.625rem] block font-secondary text-base	 font-bold uppercase leading-[1.5] tracking-widest text-primary md:text-md'
-          }
-        >
-          {subtitle}
-        </span>
-      )}
-      <h2 className="font-secondary text-xl font-bold leading-[1.25] text-accent-900 dark:text-white md:text-2xl">
+      {subtitle && <Eyebrow className="mb-4">{subtitle}</Eyebrow>}
+      <h2 className="font-home-heading text-[clamp(24px,3vw,36px)] font-bold leading-[1.04] tracking-[-0.02em] text-ink">
         {title}
       </h2>
       {description && (
-        <p className={'mt-5 whitespace-pre-line'}>{description}</p>
+        <p className="mt-4 whitespace-pre-line text-lg text-graphite">
+          {description}
+        </p>
       )}
     </div>
   );

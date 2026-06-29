@@ -12,155 +12,90 @@ import { CustomLink } from '@/src/components/custom-link';
 import { X } from 'lucide-react';
 import { HeaderProps } from '../../desktop/v1';
 import { Navigation } from '../navigation';
-import { MdMenu } from 'react-icons/md';
-import {
-  FaFacebookF,
-  FaTwitter,
-  FaInstagram,
-  FaLinkedinIn,
-} from 'react-icons/fa6';
 import { BrandLogo } from '@/src/layout/brand-logo';
+import { headerData } from '@/data/layout/header/v1';
 
 const mainTitleClasses = cn(
-  'relative mb-30px pb-[0px] font-secondary text-[1.25rem] font-bold uppercase text-accent-700 dark:text-white',
-  'after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-[32px] after:bg-accent-700 dark:after:bg-white'
-);
-
-const socialIconClasses = cn(
-  'text-base/[1] transition-all duration-350 hover:-translate-y-1 w-[36px] h-[36px] rounded-full grid place-items-center bg-accent-700 hover:bg-primary text-white'
+  'relative mb-6 font-home-mono text-xs font-medium uppercase tracking-[0.1em] text-graphite'
 );
 
 const addressIconParentClasses = cn(
-  ' text-primary flex-none leading-none self-start relative top-2'
+  'flex-none self-start text-brand-green'
 );
-const addressItemClasses = cn('flex gap-5');
+const addressItemClasses = cn('flex gap-4');
 const textColor = cn(
-  'transition-colors text-accent-700 dark:text-white duration-300 hover:text-primary dark:hover:text-primary-light'
+  'text-ink transition-colors duration-300 hover:text-brand-green'
 );
-
-interface SocialLinkProps {
-  icon: React.ReactNode;
-  href: string;
-}
-
-interface IOffCanvas {
-  contactInfo: {
-    location: string;
-    phoneNumber: string;
-    mail: string;
-  };
-  socialLinks: SocialLinkProps[];
-}
-
-const offCanvasProps: IOffCanvas = {
-  contactInfo: {
-    location: ' 88 broklyn street, New York',
-    phoneNumber: '+1 (585) 282-6555',
-    mail: 'info@example.com',
-  },
-  socialLinks: [
-    {
-      icon: <FaFacebookF />,
-      href: 'https://www.facebook.com/',
-    },
-    {
-      icon: <FaLinkedinIn />,
-      href: 'https://www.linkedin.com/',
-    },
-    {
-      icon: <FaTwitter />,
-      href: 'https://twitter.com/',
-    },
-    {
-      icon: <FaInstagram />,
-      href: 'https://www.instagram.com/',
-    },
-  ],
-};
 
 export function OffCanvas({ menuItems }: Pick<HeaderProps, 'menuItems'>) {
-  const { contactInfo, socialLinks } = offCanvasProps;
+  const { contactInfo } = headerData;
+
   return (
     <Sheet>
       <SheetTrigger
-        aria-label="Mobile hamburger menu"
+        aria-label="Mobile menu"
         aria-controls="mobile-hamburger-menu"
-        className={cn(
-          'group text-[2rem]/[1] text-primary transition-colors duration-300 hover:text-primary-light'
-        )}
+        className="rounded-lg border border-rule p-2.5 text-ink"
       >
-        <MdMenu className="icon-menu" id="mobile-hamburger-menu" />
+        <span className="block h-0.5 w-[18px] bg-ink" />
+        <span className="my-[3px] block h-0.5 w-[18px] bg-ink" />
+        <span className="block h-0.5 w-[18px] bg-ink" />
       </SheetTrigger>
       <SheetContent
-        side={'left'}
-        className="z-444 !max-w-[300px] border-none bg-white p-0 dark:bg-black"
+        side="left"
+        className="z-444 !max-w-[300px] border-r border-rule bg-paper p-0"
       >
-        <ScrollArea
-          viewportClassName={cn('h-[100vh]')}
-          scrollBarClassName="w-0"
-        >
+        <ScrollArea viewportClassName="h-[100vh]" scrollBarClassName="w-0">
           <div className="grid gap-8">
-            {/* Logo area  */}
-            <div className="sticky top-0 z-10 flex items-center justify-between bg-white/90 px-5 py-3 shadow-sm backdrop-blur-sm dark:bg-black/90">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-rule bg-paper/90 px-5 py-4 backdrop-blur-sm">
               <BrandLogo />
-              <SheetClose className="data-[state=open]:bg-secondary rounded-sm text-accent-900 ring-offset-0 transition-colors hover:text-primary focus:outline-none  focus:ring-0 focus:ring-offset-0 disabled:pointer-events-none  dark:text-white dark:hover:text-primary">
-                <X className="h-8 w-8" />
+              <SheetClose className="rounded-sm text-ink transition-colors hover:text-brand-green focus:outline-none focus:ring-0">
+                <X className="h-6 w-6" />
                 <span className="sr-only">Close</span>
               </SheetClose>
             </div>
 
             <Navigation menuItems={menuItems} />
 
-            {/* Contact info  */}
-            <div className="px-5">
-              <h3 className={mainTitleClasses}>CONTACT INFO</h3>
-              <ul aria-label="addresses" className="grid gap-2">
+            <div className="px-5 pb-10">
+              <h3 className={mainTitleClasses}>Contact</h3>
+              <ul aria-label="addresses" className="grid gap-3">
                 <li className={addressItemClasses}>
                   <span className={addressIconParentClasses}>
                     <FaPhone />
                   </span>
                   <a
-                    href={`tel:${contactInfo.phoneNumber.split(' ').join('')}`}
+                    href={`tel:${contactInfo.phone.split(' ').join('')}`}
                     className={textColor}
                   >
-                    {contactInfo.phoneNumber}
+                    {contactInfo.phone}
                   </a>
                 </li>
-                <li className={addressItemClasses}>
-                  <span className={addressIconParentClasses}>
-                    <FaEnvelope />
-                  </span>
-                  <a href={`mailto:${contactInfo.mail}`} className={textColor}>
-                    {contactInfo.mail}
-                  </a>
-                </li>
+                {contactInfo.mail && (
+                  <li className={addressItemClasses}>
+                    <span className={addressIconParentClasses}>
+                      <FaEnvelope />
+                    </span>
+                    <a href={`mailto:${contactInfo.mail}`} className={textColor}>
+                      {contactInfo.mail}
+                    </a>
+                  </li>
+                )}
                 <li className={addressItemClasses}>
                   <span className={addressIconParentClasses}>
                     <FaMapMarkerAlt />
                   </span>
                   <address className={cn(textColor, 'not-italic')}>
-                    {contactInfo.location}
+                    Bogotá, Colombia
                   </address>
                 </li>
               </ul>
-              {socialLinks && socialLinks.length > 0 && (
-                <nav aria-label="social links">
-                  <ul className="mt-8 inline-flex items-center gap-2.5 pb-10">
-                    {socialLinks.map((socialLink, index) => (
-                      <li key={index}>
-                        <CustomLink
-                          aria-label={socialLink.href}
-                          className={socialIconClasses}
-                          href={socialLink.href}
-                          openNewTab
-                        >
-                          <span>{socialLink.icon}</span>
-                        </CustomLink>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )}
+              <CustomLink
+                href="/contact"
+                className="mt-8 inline-flex w-full items-center justify-center rounded-[10px] border border-brand-green bg-brand-green px-[22px] py-3.5 font-home-mono text-sm font-medium text-[#F4FAF6]"
+              >
+                Book a consultation
+              </CustomLink>
             </div>
           </div>
         </ScrollArea>

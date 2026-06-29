@@ -17,8 +17,8 @@ export function ScrollToTopButton() {
     <button
       aria-label="Scroll to top"
       className={cn(
-        'group fixed bottom-[-10%] right-[50px] z-444 grid h-[50px] w-[50px] place-items-center rounded-5 bg-primary text-[18px] text-white [transition:1s_ease] hover:bg-primary-light focus-visible:outline-0',
-        isSticky ? '!bottom-30px opacity-100' : 'opacity-0'
+        'group fixed bottom-[-10%] right-7 z-444 grid h-12 w-12 place-items-center rounded-[10px] border border-brand-green bg-brand-green font-home-mono text-sm text-[#F4FAF6] [transition:1s_ease] hover:bg-brand-green-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green md:right-[50px]',
+        isSticky ? '!bottom-8 opacity-100' : 'opacity-0'
       )}
       onClick={scrollToTop}
     >

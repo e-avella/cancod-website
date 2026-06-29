@@ -1,9 +1,10 @@
-import { projectSectionData } from '@/data/project-section/v1/list-page';
 import { createPageMetadata } from '@/src/lib/seo/metadata';
-import { Footer } from '@/src/layout/footer/v2';
 import { MainHeader } from '@/src/layout/header';
+import { HomeFooter } from '@/src/sections/home/footer';
 import { HeroSection } from '@/src/sections/hero/v3';
-import { ProjectSection } from '@/src/sections/project/v1';
+import { PageSection } from '@/src/components/site/page-section';
+import { WorkCards } from '@/src/components/site/work-cards';
+import { FinalCta } from '@/src/components/site/final-cta';
 
 export const metadata = createPageMetadata({
   title: 'CanCod | Projects',
@@ -17,20 +18,23 @@ export default function Page() {
     <>
       <MainHeader version="1" />
       <HeroSection
-        title="Projects"
+        title="Shopify stores & apps we've shipped."
+        lede="A selection of recent work. Each case study covers the problem, what we built, and the result."
         currentPath="/project"
         breadcrumbItems={[
-          {
-            label: 'Home',
-            href: '/',
-          },
-          {
-            label: 'Projects',
-          },
+          { label: 'Home', href: '/' },
+          { label: 'Projects' },
         ]}
       />
-      <ProjectSection {...projectSectionData} />
-      <Footer />
+      <PageSection className="pt-[92px]">
+        <WorkCards showCta />
+      </PageSection>
+      <FinalCta
+        title="Ready to become our next case study?"
+        description="Tell us what you're building and we'll recommend scope and next steps."
+        showEmail={false}
+      />
+      <HomeFooter />
     </>
   );
 }

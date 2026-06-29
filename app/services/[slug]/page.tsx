@@ -6,10 +6,10 @@ import {
 import { JsonLd } from '@/src/components/seo/json-ld';
 import { createPageMetadata } from '@/src/lib/seo/metadata';
 import { buildServiceSchema } from '@/src/lib/seo/schema';
-import { Footer } from '@/src/layout/footer/v1';
 import { MainHeader } from '@/src/layout/header';
+import { HomeFooter } from '@/src/sections/home/footer';
 import { HeroSection } from '@/src/sections/hero/v3';
-import { ServiceDetailsSection } from '@/src/sections/service-details/v1';
+import { ServiceDetailSection } from '@/src/sections/service-details/site';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -50,6 +50,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       <MainHeader version="1" />
       <HeroSection
         title={service.title}
+        lede={service.shortDescription}
         currentPath={currentPath}
         breadcrumbItems={[
           { label: 'Home', href: '/' },
@@ -57,8 +58,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           { label: service.title },
         ]}
       />
-      <ServiceDetailsSection service={service} serviceList={serviceList} />
-      <Footer />
+      <ServiceDetailSection service={service} serviceList={serviceList} />
+      <HomeFooter />
     </>
   );
 }

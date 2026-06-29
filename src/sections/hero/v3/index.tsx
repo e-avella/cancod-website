@@ -1,11 +1,8 @@
-import { Container } from '@/src/components/container';
 import { CustomLink } from '@/src/components/custom-link';
+import { SiteWrap } from '@/src/components/site/site-wrap';
 import { JsonLd } from '@/src/components/seo/json-ld';
 import { buildBreadcrumbSchema } from '@/src/lib/seo/schema';
-import { cn } from '@/src/utils/shadcn';
-import Image from 'next/image';
 import React from 'react';
-import bannerImage from 'public/assets/images/hero/hero-3.webp';
 
 interface BreadcrumbItem {
   href?: string;
@@ -13,13 +10,15 @@ interface BreadcrumbItem {
 }
 
 export interface HeroSectionProps {
-  title: string;
+  title: React.ReactNode;
+  lede?: string;
   breadcrumbItems: BreadcrumbItem[];
   currentPath?: string;
 }
 
 export function HeroSection({
   title,
+  lede,
   breadcrumbItems,
   currentPath,
 }: HeroSectionProps) {
@@ -29,65 +28,54 @@ export function HeroSection({
       : null;
 
   return (
-    <section className="section-padding-primary relative flex min-h-[450px] items-center">
+    <section className="relative border-b border-rule bg-paper-2 py-[52px] pb-11">
       {breadcrumbSchema && <JsonLd data={breadcrumbSchema} />}
-      <Image
-        priority
-        fetchPriority="high"
-        quality={80}
-        src={bannerImage.src}
-        alt={`${process.env.NEXT_PUBLIC_SITE_NAME ?? 'CanCod'} Shopify development agency banner`}
-        fill
-        sizes="100vw"
-        className="pointer-events-none object-cover"
+      <div
+        className="pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_70%_60%_at_70%_30%,#000_0%,transparent_75%)]"
+        style={{
+          backgroundImage:
+            'linear-gradient(#D7D9CF 1px, transparent 1px), linear-gradient(90deg, #D7D9CF 1px, transparent 1px)',
+          backgroundSize: '46px 46px',
+        }}
+        aria-hidden="true"
       />
 
-      {/* Overlay  */}
-      <span className="absolute inset-0 bg-gradient-1 from-white/0 to-white dark:from-accent-900/0 dark:to-accent-900"></span>
+      <SiteWrap className="relative z-[1]">
+        <nav aria-label="breadcrumb">
+          <ol className="mb-[18px] flex flex-wrap items-center gap-2 font-home-mono text-[12.5px] text-graphite">
+            {breadcrumbItems.map((item, index) => (
+              <React.Fragment key={index}>
+                {item.href ? (
+                  <>
+                    <li>
+                      <CustomLink
+                        href={item.href}
+                        className="transition-colors hover:text-brand-green"
+                      >
+                        {item.label}
+                      </CustomLink>
+                    </li>
+                    <li className="opacity-50" aria-hidden="true">
+                      /
+                    </li>
+                  </>
+                ) : (
+                  <li className="text-ink" aria-current="page">
+                    {item.label}
+                  </li>
+                )}
+              </React.Fragment>
+            ))}
+          </ol>
+        </nav>
 
-      <Container>
-        <div className="relative z-[4] flex flex-wrap items-center justify-between gap-x-20 gap-y-8 text-accent-900 dark:text-white lg:pt-[137px]">
-          <h1 className="font-secondary text-xl font-bold lg:w-1/2">{title}</h1>
-          {breadcrumbItems && breadcrumbItems.length > 0 && (
-            <Breadcrumb breadcrumbItems={breadcrumbItems} />
-          )}
-        </div>
-      </Container>
+        <h1 className="font-home-heading text-[clamp(32px,4.4vw,52px)] font-bold leading-[1.04] tracking-[-0.02em] text-ink">
+          {title}
+        </h1>
+        {lede && (
+          <p className="mt-4 max-w-[56ch] text-lg text-graphite">{lede}</p>
+        )}
+      </SiteWrap>
     </section>
   );
-}
-
-const breadcrumbItemClasses = cn('h3 font-secondary');
-
-function Breadcrumb({
-  breadcrumbItems,
-}: Pick<HeroSectionProps, 'breadcrumbItems'>) {
-  if (breadcrumbItems && breadcrumbItems.length > 0) {
-    return (
-      <nav aria-label="breadcrumb">
-        <ol className="inline-flex items-center gap-3 md:gap-5">
-          {breadcrumbItems.map((menuItem, index) => (
-            <React.Fragment key={index}>
-              {menuItem.href ? (
-                <li className={breadcrumbItemClasses}>
-                  <CustomLink
-                    href={menuItem.href}
-                    className="transition-colors hover:text-primary"
-                  >
-                    {menuItem.label}
-                  </CustomLink>
-                  <span className="ml-3 md:ml-5">/</span>
-                </li>
-              ) : (
-                <li className={breadcrumbItemClasses} aria-current="page">
-                  {menuItem.label}
-                </li>
-              )}
-            </React.Fragment>
-          ))}
-        </ol>
-      </nav>
-    );
-  }
-  return <></>;
 }

@@ -5,13 +5,12 @@ import {
   buildOrganizationSchema,
   buildWebSiteSchema,
 } from '@/src/lib/seo/schema';
-import { primary, secondary } from '@/fonts';
+import { homeFontVariables } from '@/fonts/home';
 import { AOSInit } from '@/src/utils/aos';
 import { ScrollToTopButton } from '@/src/components/scroll-to-top';
 import { cn } from '@/src/utils/shadcn';
 import { Toaster } from 'sonner';
 import { ThemeProvider } from '@/src/components/theme-provider';
-import { ModeToggle } from '@/src/components/mode-toggle';
 
 interface Props {
   children: React.ReactNode;
@@ -24,29 +23,24 @@ export default async function RootLayout({ children }: Props) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn(
-        'dark',
-        primary.variable,
-        secondary.variable,
-        'text-base leading-[1.875] text-accent-800 [&.dark]:text-body'
-      )}
+      className={cn(homeFontVariables, 'scroll-smooth antialiased')}
     >
       <AOSInit />
       <body>
         <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <div
             className={cn(
-              'bg-white text-accent-800 dark:bg-accent-900 dark:text-body'
+              'min-h-screen bg-paper font-home-body text-[17px] leading-[1.6] text-ink'
             )}
           >
             <main>{children}</main>
-            <ModeToggle />
+            <ScrollToTopButton />
           </div>
         </ThemeProvider>
         <Toaster
@@ -55,7 +49,6 @@ export default async function RootLayout({ children }: Props) {
           closeButton
           visibleToasts={9}
         />
-        <ScrollToTopButton />
       </body>
     </html>
   );
