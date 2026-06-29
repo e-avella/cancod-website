@@ -6,7 +6,7 @@ import logoDark from 'public/assets/images/brand/logo-dark.png';
 
 export function BrandLogo() {
   return (
-    <CustomLink href="/">
+    <CustomLink href="/" aria-label="CanCod home">
       <Image
         className="logo-light dark:hidden"
         src={logoLight.src}
@@ -15,8 +15,8 @@ export function BrandLogo() {
         placeholder="blur"
         blurDataURL={logoLight.blurDataURL}
         alt={`${process.env.NEXT_PUBLIC_SITE_NAME ?? 'CanCod'} brand logo`}
-        sizes="100vw"
-        priority
+        sizes="160px"
+        loading="lazy"
       />
       <Image
         className="logo-dark hidden dark:block"
@@ -26,7 +26,7 @@ export function BrandLogo() {
         placeholder="blur"
         blurDataURL={logoDark.blurDataURL}
         alt={`${process.env.NEXT_PUBLIC_SITE_NAME ?? 'CanCod'} brand logo`}
-        sizes="100vw"
+        sizes="160px"
         priority
       />
     </CustomLink>

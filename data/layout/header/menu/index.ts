@@ -10,11 +10,11 @@ export const menuItemsProps: HeaderProps['menuItems'] = [
     href: '/about',
   },
   {
-    label: 'Service',
+    label: 'Services',
     href: '/services',
   },
   {
-    label: 'Project',
+    label: 'Projects',
     href: '/project',
   },
   {

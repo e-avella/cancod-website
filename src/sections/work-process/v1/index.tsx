@@ -1,7 +1,18 @@
+import dynamic from 'next/dynamic';
 import { WorkprocessCardProps } from './card';
 import { TextSlider } from './text-slider';
 import { workprocessSectionData } from '@/data/work-process/v1';
-import { WorkCardsCaraousl } from './cards-carousel';
+
+const WorkCardsCaraousl = dynamic(
+  () =>
+    import('./cards-carousel').then((module) => ({
+      default: module.WorkCardsCaraousl,
+    })),
+  {
+    ssr: false,
+    loading: () => <div className="mt-[60px] min-h-[320px]" aria-hidden="true" />,
+  }
+);
 
 export interface WorkprocessSectionProps {
   texts: string[];

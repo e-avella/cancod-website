@@ -1,4 +1,6 @@
+import { FaLinkedinIn } from 'react-icons/fa6';
 import { ImageProps } from '@/src/common-types';
+import { CustomLink } from '@/src/components/custom-link';
 import { cn } from '@/src/utils/shadcn';
 import Image from 'next/image';
 import { ClassValue } from 'clsx';
@@ -14,6 +16,7 @@ export interface TeamCardProps {
   name: string;
   about: string;
   description?: string;
+  linkedIn?: string;
   socials: Social[];
   contentWrapperClassName?: ClassValue;
 }
@@ -24,6 +27,7 @@ export function TeamCard({
   name,
   about,
   description,
+  linkedIn,
   socials: _socials,
   contentWrapperClassName,
 }: TeamCardProps) {
@@ -41,7 +45,7 @@ export function TeamCard({
         >
           <Image
             src={image.src}
-            alt={image.alt}
+            alt={image.alt || `${name}, ${about} at CanCod`}
             width={640}
             height={712}
             sizes="
@@ -71,6 +75,19 @@ export function TeamCard({
           <p className="mt-2 text-sm leading-relaxed text-accent-600 dark:text-body/80">
             {description}
           </p>
+        )}
+        {linkedIn && (
+          <div className="mt-4">
+            <CustomLink
+              href={linkedIn}
+              openNewTab
+              aria-label={`${name} on LinkedIn`}
+              className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary-light dark:text-primary-light dark:hover:text-primary"
+            >
+              <FaLinkedinIn aria-hidden="true" />
+              <span>LinkedIn</span>
+            </CustomLink>
+          </div>
         )}
       </div>
     </div>

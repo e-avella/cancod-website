@@ -56,7 +56,7 @@ const offCanvasProps: IOffCanvas = {
     'Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old.',
   contactInfo: {
     location: ' 88 broklyn street, New York',
-    phoneNumber: '+1 555-9990-153',
+    phoneNumber: '+1 (585) 282-6555',
     mail: 'info@example.com',
   },
   socialLinks: [

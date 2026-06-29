@@ -1,9 +1,15 @@
 export interface ContactBoxProps {
   title: string;
   phone: string;
+  mail?: string;
 }
 
-export function ContactBox({ title, phone }: ContactBoxProps) {
+export function ContactBox({ title, phone, mail }: ContactBoxProps) {
+  const contactValue = mail ?? phone;
+  const contactHref = contactValue.includes('@')
+    ? `mailto:${contactValue}`
+    : `tel:${contactValue.split(' ').join('')}`;
+
   return (
     <div className="contact-box hidden flex-none items-center gap-4 text-accent-900 dark:text-white xl:flex">
       <svg
@@ -110,10 +116,10 @@ export function ContactBox({ title, phone }: ContactBoxProps) {
       <div>
         <p>{title}</p>
         <a
-          href={`tel:${phone.split(' ').join('')}`}
+          href={contactHref}
           className="block font-secondary text-lg font-bold leading-[1.3]"
         >
-          {phone}
+          {contactValue}
         </a>
       </div>
     </div>

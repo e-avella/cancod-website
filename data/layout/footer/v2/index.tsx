@@ -111,23 +111,13 @@ export const footerSectionData: FooterSectionProps = {
   },
   columnFour: {
     title: 'Contact Us',
-    phoneNumber: '+1 (205) 900-3885',
-    mail: 'hello@cancod.io',
+    phoneNumber: '+1 (585) 282-6555',
+    mail: 'eduard.avella@cancod.io',
     location: 'Bogota, Colombia',
   },
   footerBottom: {
     copyrightText: '© CanCod 2025 | Shopify Development. All Rights Reserved.',
     links: [
-      {
-        label: 'Terms & Conditions',
-        href: '/terms',
-        openNewTab: false,
-      },
-      {
-        label: 'Privacy Policy',
-        href: '/privacy',
-        openNewTab: false,
-      },
       {
         label: 'Contact Us',
         href: '/contact',

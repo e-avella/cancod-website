@@ -13,6 +13,10 @@ import {
 
 const imageClasses = cn('rounded-5 object-cover object-top');
 
+const sectionHeadingClasses = cn(
+  'mb-6 font-secondary text-xl font-bold text-accent-800 dark:text-white md:text-2xl'
+);
+
 interface ProjectDetailsSectionProps {
   project: Project;
   prev: { slug: string; title: string } | null;
@@ -43,6 +47,38 @@ function OverviewBlock({
   );
 }
 
+function CaseStudySection({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="mb-10">
+      <h2 className={sectionHeadingClasses}>{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <ul className="grid gap-3">
+      {items.map((item, index) => (
+        <li key={index} className="flex items-start gap-3">
+          <span className="mt-1 shrink-0 text-primary">
+            <FaCheckCircle aria-hidden="true" />
+          </span>
+          <span className="leading-relaxed text-accent-700 dark:text-body">
+            {item}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function GalleryImage({ src, alt }: ProjectImage) {
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-5 shadow-md">
@@ -51,6 +87,7 @@ function GalleryImage({ src, alt }: ProjectImage) {
         alt={alt}
         fill
         sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+        loading="lazy"
         className={imageClasses}
       />
     </div>
@@ -62,16 +99,22 @@ export function ProjectDetailsSection({
   prev,
   next,
 }: ProjectDetailsSectionProps) {
-  const overview = project.overview ?? [];
-  const hasOverview = overview.length > 0;
+  const { caseStudy } = project;
+  const { overview } = caseStudy;
   const featuredImage = project.images[0];
   const galleryImages = project.images.slice(1);
   const hasLinks = project.links.length > 0;
 
+  const overviewItems = [
+    { subHeading: 'Client', heading: overview.client },
+    { subHeading: 'Industry', heading: overview.industry },
+    { subHeading: 'Year', heading: overview.year },
+    { subHeading: 'Service category', heading: overview.serviceCategory },
+  ];
+
   return (
     <section className="section-padding-primary">
       <Container>
-        {/* Featured image */}
         {featuredImage && (
           <div className="relative mb-10 aspect-[21/9] w-full overflow-hidden rounded-5 md:mb-12">
             <Image
@@ -86,29 +129,26 @@ export function ProjectDetailsSection({
         )}
 
         <div className="grid gap-10 lg:grid-cols-[340px_1fr] lg:gap-12 xl:gap-16">
-          {/* Sidebar: overview + links */}
           <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
-            {hasOverview && (
-              <div className="rounded-5 border border-accent-200/50 bg-accent-50/50 px-6 py-6 dark:border-accent-600/50 dark:bg-accent-800/30">
-                <h3 className="mb-4 font-secondary text-lg font-bold text-accent-800 dark:text-white">
-                  Project overview
-                </h3>
-                <div className="space-y-0">
-                  {overview.map((item, index) => (
-                    <OverviewBlock
-                      key={index}
-                      subHeading={item.subHeading}
-                      heading={item.heading}
-                    />
-                  ))}
-                </div>
+            <div className="rounded-5 border border-accent-200/50 bg-accent-50/50 px-6 py-6 dark:border-accent-600/50 dark:bg-accent-800/30">
+              <h3 className="mb-4 font-secondary text-lg font-bold text-accent-800 dark:text-white">
+                Project overview
+              </h3>
+              <div className="space-y-0">
+                {overviewItems.map((item, index) => (
+                  <OverviewBlock
+                    key={index}
+                    subHeading={item.subHeading}
+                    heading={item.heading}
+                  />
+                ))}
               </div>
-            )}
+            </div>
 
             {hasLinks && (
               <div className="rounded-5 border border-accent-200/50 bg-accent-50/50 px-6 py-6 dark:border-accent-600/50 dark:bg-accent-800/30">
                 <h3 className="mb-4 font-secondary text-lg font-bold text-accent-800 dark:text-white">
-                  Links
+                  Live link
                 </h3>
                 <ul className="space-y-3">
                   {project.links.map((link: ProjectLink, i: number) => (
@@ -130,72 +170,60 @@ export function ProjectDetailsSection({
             )}
           </aside>
 
-          {/* Main content */}
           <div className="min-w-0">
-            {/* About / intro */}
-            {project.intro.length > 0 && (
-              <div className="mb-10">
-                <h2 className="mb-6 font-secondary text-xl font-bold text-accent-800 dark:text-white md:text-2xl">
-                  About this project
-                </h2>
-                <div className="space-y-4 text-accent-700 dark:text-body">
-                  {project.intro.map((paragraph, i) => (
-                    <p key={i} className="leading-relaxed">
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
+            <CaseStudySection title="The Challenge">
+              <div className="space-y-4 text-accent-700 dark:text-body">
+                {caseStudy.challenge.map((paragraph, i) => (
+                  <p key={i} className="leading-relaxed">
+                    {paragraph}
+                  </p>
+                ))}
               </div>
-            )}
+            </CaseStudySection>
 
-            {/* Highlights */}
-            {project.highlights.length > 0 && (
-              <div className="mb-10">
-                <h2 className="mb-6 font-secondary text-xl font-bold text-accent-800 dark:text-white md:text-2xl">
-                  Key highlights
-                </h2>
-                <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                  {project.highlights.map((h, i) => (
-                    <div
-                      key={i}
-                      className="rounded-5 border border-accent-200/50 bg-accent-50/30 p-5 dark:border-accent-600/50 dark:bg-accent-800/20"
-                    >
-                      <div className="flex items-start gap-3">
-                        <span className="mt-0.5 shrink-0 text-primary">
-                          <FaCheckCircle className="text-lg" />
-                        </span>
-                        <div>
-                          <h3 className="font-secondary text-base font-bold text-accent-800 dark:text-white">
-                            {h.title}
-                          </h3>
-                          <p className="mt-2 text-sm leading-relaxed text-accent-700 dark:text-body">
-                            {h.description}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+            <CaseStudySection title="Our Solution">
+              <div className="space-y-4 text-accent-700 dark:text-body">
+                {caseStudy.solution.map((paragraph, i) => (
+                  <p key={i} className="leading-relaxed">
+                    {paragraph}
+                  </p>
+                ))}
               </div>
-            )}
+            </CaseStudySection>
 
-            {/* Gallery (images 2+) */}
+            <CaseStudySection title="Technical Work">
+              <BulletList items={caseStudy.technicalWork} />
+            </CaseStudySection>
+
+            <CaseStudySection title="Result">
+              <BulletList items={caseStudy.results} />
+            </CaseStudySection>
+
+            <CaseStudySection title="Tech Stack">
+              <ul className="flex flex-wrap gap-3">
+                {caseStudy.techStack.map((tech, index) => (
+                  <li
+                    key={index}
+                    className="rounded-5 border border-primary/30 bg-primary/5 px-4 py-2 text-sm font-medium text-accent-800 dark:border-primary/40 dark:bg-primary/10 dark:text-white"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </CaseStudySection>
+
             {galleryImages.length > 0 && (
-              <div>
-                <h2 className="mb-6 font-secondary text-xl font-bold text-accent-800 dark:text-white md:text-2xl">
-                  Gallery
-                </h2>
+              <CaseStudySection title="Screenshots / Gallery">
                 <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                   {galleryImages.map((img, i) => (
                     <GalleryImage key={i} src={img.src} alt={img.alt} />
                   ))}
                 </div>
-              </div>
+              </CaseStudySection>
             )}
           </div>
         </div>
 
-        {/* Prev / Next */}
         {(prev || next) && (
           <nav
             className="mt-14 flex flex-col gap-6 border-t border-accent-200 pt-10 dark:border-accent-600 sm:flex-row sm:items-center sm:justify-between"

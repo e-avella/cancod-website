@@ -2,7 +2,7 @@
 
 import { Container } from '@/src/components/container';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import 'swiper/swiper-bundle.min.css';
+import 'swiper/css';
 
 import SwiperCore, { Autoplay } from 'swiper';
 import { useDomReady } from '@/src/hooks/dom-ready';
@@ -21,9 +21,9 @@ export function WorkCardsCaraousl({
       {isDomReady && (
         <Container>
           {cards && cards.length > 0 && (
-            <div className="mt-[60px]">
+            <div className="mt-[60px] min-h-[320px]">
               <Swiper
-                className="!overflow-visible"
+                className="!overflow-visible [&_.swiper-slide]:flex [&_.swiper-slide]:h-auto [&_.swiper-wrapper]:items-stretch"
                 speed={400}
                 loop
                 spaceBetween={30}
@@ -56,7 +56,7 @@ export function WorkCardsCaraousl({
                 }}
               >
                 {cards.map((card, i) => (
-                  <SwiperSlide key={i}>
+                  <SwiperSlide key={i} className="!h-auto">
                     <WorkprocessCard {...card} />
                   </SwiperSlide>
                 ))}

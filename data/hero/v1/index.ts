@@ -1,39 +1,24 @@
 import { HeroProps } from '@/src/sections/hero/v1';
 
 export const heroData: HeroProps = {
-  items: [
-    {
-      image: {
-        src: '/assets/images/hero/hero-1.jpg',
-        alt: 'Shopify development',
-      },
-      title: 'Shopify Stores That Scale',
-      button: {
-        label: 'Get Started',
-        href: '/contact',
-      },
-    },
-    {
-      image: {
-        src: '/assets/images/hero/hero-11.jpeg',
-        alt: 'Shopify development',
-      },
-      title: 'Custom Themes & Apps Built for You',
-      button: {
-        label: 'Our Services',
-        href: '/services',
-      },
-    },
-    {
-      image: {
-        src: '/assets/images/hero/hero-12.jpeg',
-        alt: 'Shopify development',
-      },
-      title: 'Full-Stack Shopify Development',
-      button: {
-        label: 'Contact Us',
-        href: '/contact',
-      },
-    },
+  title: 'Shopify Development Partner for Growing E-commerce Brands',
+  subtitle:
+    'CanCod builds, migrates, and optimizes Shopify stores, custom apps, checkout experiences, and integrations for brands that need reliable technical execution.',
+  primaryButton: {
+    label: 'Book a Shopify Consultation',
+    href: '/contact',
+  },
+  secondaryButton: {
+    label: 'View Our Work',
+    href: '/project',
+  },
+  trustPoints: [
+    'Shopify theme, app, and integration specialists',
+    'Experience with Shopify Plus and custom checkout solutions',
+    'Clear communication, reliable delivery, and ongoing support',
   ],
+  image: {
+    src: '/assets/images/hero/hero-1.webp',
+    alt: 'CanCod Shopify development agency',
+  },
 };

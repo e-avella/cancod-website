@@ -53,8 +53,8 @@ export const footerSectionData: FooterSectionProps = {
   columnTwo: {
     title: 'Contact Us',
     location: 'Bogota, Colombia',
-    mails: ['hello@cancod.io'],
-    phoneNumbers: ['+1 (205) 900-3885'],
+    mails: ['eduard.avella@cancod.io'],
+    phoneNumbers: ['+1 (585) 282-6555'],
   },
   columnThree: {
     title: 'Recent Blog',
@@ -82,16 +82,6 @@ export const footerSectionData: FooterSectionProps = {
   footerBottom: {
     copyrightText: '© CanCod 2025 | Shopify Development. All Rights Reserved.',
     links: [
-      {
-        label: 'Terms & Conditions',
-        href: '/terms',
-        openNewTab: false,
-      },
-      {
-        label: 'Privacy Policy',
-        href: '/privacy',
-        openNewTab: false,
-      },
       {
         label: 'Contact Us',
         href: '/contact',

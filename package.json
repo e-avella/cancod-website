@@ -11,6 +11,7 @@
     "tsc-watch": "npx tsc --w",
     "prettier": "prettier --check --ignore-path .gitignore .",
     "prettier:fix": "prettier --write --ignore-path .gitignore .",
+    "optimize-images": "node scripts/optimize-images.mjs",
     "prepare": "husky install"
   },
   "dependencies": {

@@ -26,6 +26,17 @@
   @apply py-[3.75rem] md:py-[6.25rem] xl:py-[7.5rem];
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 ::selection {
   text-shadow: none;
   @apply bg-primary text-white;

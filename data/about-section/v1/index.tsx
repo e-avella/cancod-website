@@ -35,25 +35,25 @@ export const aboutSectionData: AboutSectionProps = {
   images: {
     image1: {
       src: '/assets/images/about/about-1.webp',
-      alt: 'about one',
+      alt: 'CanCod team collaborating on a Shopify storefront project',
       width: 155,
       height: 132,
     },
     image2: {
       src: '/assets/images/about/about-4.jpg',
-      alt: 'about two',
+      alt: 'Shopify theme development workspace at CanCod',
       width: 312,
       height: 304,
     },
     image3: {
       src: '/assets/images/about/about-2.webp',
-      alt: 'about three',
+      alt: 'CanCod developer reviewing Shopify store performance',
       width: 250,
       height: 265,
     },
     image4: {
       src: '/assets/images/about/about-3.webp',
-      alt: 'about four',
+      alt: 'CanCod team planning a Shopify integration project',
       width: 250,
       height: 265,
     },

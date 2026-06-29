@@ -15,9 +15,13 @@ export function StatCard({ icon, title, value, counterSuffix }: StatCardProps) {
           {icon}
         </span>
       </span>
-      <h3 className="pr-20 font-secondary text-xl font-bold leading-[1.25] text-transparent [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_#1A1A1C] dark:[-webkit-text-stroke:1px_white] md:text-2xl">
-        <Counter end={value} suffix={counterSuffix} />
-        <span className="sr-only">Counter</span>
+      <h3
+        className="pr-20 font-secondary text-xl font-bold leading-[1.25] text-transparent [-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_#1A1A1C] dark:[-webkit-text-stroke:1px_white] md:text-2xl"
+        aria-label={`${value}${counterSuffix} ${title}`}
+      >
+        <span aria-hidden="true">
+          <Counter end={value} suffix={counterSuffix} />
+        </span>
       </h3>
       <p className="mt-5px">{title}</p>
     </div>

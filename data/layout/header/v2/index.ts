@@ -3,8 +3,8 @@ import { menuItemsProps } from '../menu';
 
 export const headerData: HeaderProps = {
   contactInfo: {
-    phone: '(555) 123-4567',
-    mail: 'hello@cancod.io',
+    phone: '+1 (585) 282-6555',
+    mail: 'eduard.avella@cancod.io',
     address: 'Bogota, Colombia',
   },
   ctaBtn: {

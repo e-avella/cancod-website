@@ -3,13 +3,38 @@
 import { ServerActionResponse } from '@/src/common-types';
 import nodemailer from 'nodemailer';
 import { ContactUsSchemaType } from '..';
+import { contactSectionData } from '@/data/contact-section/v2';
+
+function getOptionLabel(
+  options: { value: string; label: string }[],
+  value: string
+): string {
+  return options.find((option) => option.value === value)?.label ?? value;
+}
+
+function fieldBlock(label: string, value: string): string {
+  return `
+    <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+      <h3 style="margin: 0 0 8px 0; color: #333;">${label}:</h3>
+      <p style="margin: 0; color: #666;">${value}</p>
+    </div>
+  `;
+}
 
 export async function contactUsFormSubmit(
   values: ContactUsSchemaType
 ): Promise<ServerActionResponse<boolean>> {
-  const { name, email, subject, message, phone } = values;
+  const {
+    name,
+    email,
+    company,
+    websiteUrl,
+    projectType,
+    budgetRange,
+    timeline,
+    message,
+  } = values;
 
-  // Validate environment variables
   if (!process.env.CONTACT_MAIL_ADDRESS || !process.env.CONTACT_MAIL_PASSWORD) {
     console.error('Missing email configuration: CONTACT_MAIL_ADDRESS or CONTACT_MAIL_PASSWORD');
     return {
@@ -28,6 +53,11 @@ export async function contactUsFormSubmit(
     };
   }
 
+  const { formOptions } = contactSectionData;
+  const projectTypeLabel = getOptionLabel(formOptions.projectTypes, projectType);
+  const budgetRangeLabel = getOptionLabel(formOptions.budgetRanges, budgetRange);
+  const timelineLabel = getOptionLabel(formOptions.timelines, timeline);
+
   try {
     const transporter = nodemailer.createTransport({
       service: 'gmail',
@@ -41,37 +71,19 @@ export async function contactUsFormSubmit(
       from: `"${name}" <${process.env.CONTACT_MAIL_ADDRESS}>`,
       replyTo: email,
       to: process.env.CONTACT_RECIPIENT_EMAIL,
-      subject: `Contact Form: ${subject}`,
+      subject: `Consultation request: ${company} — ${projectTypeLabel}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #00B070; margin-bottom: 20px;">New Contact Form Submission</h2>
-          
-          <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-            <h3 style="margin: 0 0 8px 0; color: #333;">Name:</h3>
-            <p style="margin: 0; color: #666;">${name}</p>
-          </div>
+          <h2 style="color: #00B070; margin-bottom: 20px;">New Shopify Consultation Request</h2>
 
-          <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-            <h3 style="margin: 0 0 8px 0; color: #333;">Email:</h3>
-            <p style="margin: 0; color: #666;"><a href="mailto:${email}" style="color: #00B070;">${email}</a></p>
-          </div>
+          ${fieldBlock('Name', name)}
+          ${fieldBlock('Email', `<a href="mailto:${email}" style="color: #00B070;">${email}</a>`)}
+          ${fieldBlock('Company', company)}
+          ${fieldBlock('Website URL', `<a href="${websiteUrl}" style="color: #00B070;">${websiteUrl}</a>`)}
+          ${fieldBlock('Project type', projectTypeLabel)}
+          ${fieldBlock('Budget range', budgetRangeLabel)}
+          ${fieldBlock('Timeline', timelineLabel)}
 
-          ${
-            phone
-              ? `
-          <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-            <h3 style="margin: 0 0 8px 0; color: #333;">Phone:</h3>
-            <p style="margin: 0; color: #666;"><a href="tel:${phone.replace(/\s/g, '')}" style="color: #00B070;">${phone}</a></p>
-          </div>
-          `
-              : ''
-          }
-
-          <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-            <h3 style="margin: 0 0 8px 0; color: #333;">Subject:</h3>
-            <p style="margin: 0; color: #666;">${subject}</p>
-          </div>
-          
           <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px;">
             <h3 style="margin: 0 0 8px 0; color: #333;">Message:</h3>
             <p style="margin: 0; color: #666; white-space: pre-wrap;">${message}</p>
@@ -85,7 +97,8 @@ export async function contactUsFormSubmit(
     return {
       isSuccess: true,
       data: true,
-      message: 'Thanks for getting in touch! We\'ll respond soon.',
+      message:
+        'Thanks for your request. We’ll review your project and respond with next steps soon.',
     };
   } catch (error) {
     console.error('Email sending error:', error);

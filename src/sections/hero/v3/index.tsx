@@ -1,9 +1,11 @@
 import { Container } from '@/src/components/container';
 import { CustomLink } from '@/src/components/custom-link';
+import { JsonLd } from '@/src/components/seo/json-ld';
+import { buildBreadcrumbSchema } from '@/src/lib/seo/schema';
 import { cn } from '@/src/utils/shadcn';
 import Image from 'next/image';
 import React from 'react';
-import bannerImage from 'public/assets/images/hero/hero-3.jpg';
+import bannerImage from 'public/assets/images/hero/hero-3.webp';
 
 interface BreadcrumbItem {
   href?: string;
@@ -13,16 +15,28 @@ interface BreadcrumbItem {
 export interface HeroSectionProps {
   title: string;
   breadcrumbItems: BreadcrumbItem[];
+  currentPath?: string;
 }
 
-export function HeroSection({ title, breadcrumbItems }: HeroSectionProps) {
+export function HeroSection({
+  title,
+  breadcrumbItems,
+  currentPath,
+}: HeroSectionProps) {
+  const breadcrumbSchema =
+    breadcrumbItems.length > 0 && currentPath
+      ? buildBreadcrumbSchema(breadcrumbItems, currentPath)
+      : null;
+
   return (
     <section className="section-padding-primary relative flex min-h-[450px] items-center">
-      {/* Background image  */}
+      {breadcrumbSchema && <JsonLd data={breadcrumbSchema} />}
       <Image
         priority
+        fetchPriority="high"
+        quality={80}
         src={bannerImage.src}
-        alt={`${process.env.NEXT_PUBLIC_SITE_NAME} banner 3`}
+        alt={`${process.env.NEXT_PUBLIC_SITE_NAME ?? 'CanCod'} Shopify development agency banner`}
         fill
         sizes="100vw"
         className="pointer-events-none object-cover"

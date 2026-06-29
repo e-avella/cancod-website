@@ -1,6 +1,9 @@
+import { contactSectionData } from '@/data/contact-section/v2';
 import { Container } from '@/src/components/container';
+import { CustomLink } from '@/src/components/custom-link';
 import { SectionHeading } from '@/src/components/section-heading';
 import { SectionHeadingWithoutStylingProps } from '@/src/components/section-heading/interface';
+import { SelectOption } from '@/src/components/inputs/select-input';
 import { Form } from './form';
 import { cn } from '@/src/utils/shadcn';
 import { FaEnvelope, FaPhone } from 'react-icons/fa6';
@@ -14,23 +17,17 @@ export interface ContactSectionProps {
     mail: string;
     phone: string;
   };
+  bookingLink: {
+    text: string;
+    linkLabel: string;
+    href: string;
+  };
+  formOptions: {
+    projectTypes: SelectOption[];
+    budgetRanges: SelectOption[];
+    timelines: SelectOption[];
+  };
 }
-
-export const contactSectionData: ContactSectionProps = {
-  sectionHeading: {
-    title: 'Feel free to message',
-  },
-  contactInfo: {
-    sectionHeading: {
-      title: 'Get in touch',
-      description:
-        'Ready to build your Shopify store or app? Let\'s discuss your project and how we can help bring your e-commerce vision to life.',
-    },
-    location: `Bogota, Colombia`,
-    mail: 'hello@cancod.io',
-    phone: '+1 (205) 900-3885',
-  },
-};
 
 const addressIconParentClasses = cn(
   'w-[50px] h-[50px] relative top-1 text-md/[1] rounded-full inline-grid place-items-center text-white bg-primary flex-none'
@@ -41,7 +38,10 @@ const addressTitleClasses = cn(
 );
 
 export function ContactSection() {
-  const { sectionHeading, contactInfo } = contactSectionData;
+  const { sectionHeading, contactInfo, bookingLink, formOptions } =
+    contactSectionData;
+  const isCalendlyLink = bookingLink.href.includes('calendly.com');
+
   return (
     <section className="section-padding-primary">
       <Container>
@@ -50,7 +50,18 @@ export function ContactSection() {
             <div className="mb-30px">
               <SectionHeading {...sectionHeading} />
             </div>
-            <Form />
+            <Form formOptions={formOptions} />
+            <p className="mt-6 text-accent-700 dark:text-body">
+              {bookingLink.text}{' '}
+              <CustomLink
+                href={bookingLink.href}
+                openNewTab={isCalendlyLink}
+                className="font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                {bookingLink.linkLabel}
+              </CustomLink>
+              .
+            </p>
           </div>
           <div className="md:w-1/2 lg:w-2/6">
             <div className="mb-30px">

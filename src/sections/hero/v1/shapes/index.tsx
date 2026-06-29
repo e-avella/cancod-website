@@ -91,9 +91,11 @@ export function Shapes() {
       >
         <Image
           src="/assets/images/hero/shape-5.png"
-          alt="hero bottom shape"
+          alt=""
           width={1920}
           height={319}
+          loading="lazy"
+          aria-hidden="true"
         />
       </div>
     </>

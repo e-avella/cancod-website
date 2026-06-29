@@ -97,12 +97,16 @@ export function HeroSection() {
                 </ul>
               )}
               <div className="ml-[17px] text-start text-accent-700 dark:text-white">
-                <h2 className="h3">
-                  <Counter
-                    end={customerCounterInfo.count}
-                    suffix={customerCounterInfo.suffix}
-                  />
-                  <span className="sr-only">Counter</span>
+                <h2
+                  className="h3"
+                  aria-label={`${customerCounterInfo.count}${customerCounterInfo.suffix} ${customerCounterInfo.about}`}
+                >
+                  <span aria-hidden="true">
+                    <Counter
+                      end={customerCounterInfo.count}
+                      suffix={customerCounterInfo.suffix}
+                    />
+                  </span>
                 </h2>
                 <p>{customerCounterInfo.about}</p>
               </div>

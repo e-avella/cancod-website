@@ -55,7 +55,7 @@ interface IOffCanvas {
 const offCanvasProps: IOffCanvas = {
   contactInfo: {
     location: ' 88 broklyn street, New York',
-    phoneNumber: '+1 555-9990-153',
+    phoneNumber: '+1 (585) 282-6555',
     mail: 'info@example.com',
   },
   socialLinks: [

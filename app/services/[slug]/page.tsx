@@ -3,6 +3,9 @@ import {
   getShopifyServiceLinks,
   SHOPIFY_SERVICE_SLUGS,
 } from '@/data/services';
+import { JsonLd } from '@/src/components/seo/json-ld';
+import { createPageMetadata } from '@/src/lib/seo/metadata';
+import { buildServiceSchema } from '@/src/lib/seo/schema';
 import { Footer } from '@/src/layout/footer/v1';
 import { MainHeader } from '@/src/layout/header';
 import { HeroSection } from '@/src/sections/hero/v3';
@@ -24,10 +27,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getShopifyServiceBySlug(slug);
   if (!service) return { title: 'CanCod | Service' };
-  return {
+
+  return createPageMetadata({
     title: `CanCod | ${service.title}`,
     description: service.shortDescription,
-  };
+    path: `/services/${slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: PageProps) {
@@ -37,11 +42,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   if (!service) notFound();
 
+  const currentPath = `/services/${slug}`;
+
   return (
     <>
+      <JsonLd data={buildServiceSchema(service, currentPath)} />
       <MainHeader version="1" />
       <HeroSection
         title={service.title}
+        currentPath={currentPath}
         breadcrumbItems={[
           { label: 'Home', href: '/' },
           { label: 'Services', href: '/services' },

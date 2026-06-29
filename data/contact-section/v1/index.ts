@@ -7,6 +7,6 @@ export const contactSectionData: ContactSectionProps = {
   },
   image: {
     src: '/assets/images/contact/section-half-bg-1.png',
-    alt: 'contact section background image',
+    alt: 'CanCod contact section background',
   },
 };

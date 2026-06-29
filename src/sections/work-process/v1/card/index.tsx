@@ -18,15 +18,15 @@ export function WorkprocessCard({
   link,
 }: WorkprocessCardProps) {
   return (
-    <article className="group/process relative h-full whitespace-normal rounded-5 bg-white p-6 shadow-3 transition-transform duration-350 hover:[transform:translateY(-.5rem)] dark:bg-accent-700 dark:shadow-none lg:p-10">
-      <div className="flex items-center gap-5">
+    <article className="group/process relative flex h-full w-full flex-col whitespace-normal rounded-5 bg-white p-6 shadow-3 transition-transform duration-350 hover:[transform:translateY(-.5rem)] dark:bg-accent-700 dark:shadow-none lg:p-10">
+      <div className="flex min-h-[5.5rem] items-start gap-5 md:min-h-[6.5rem]">
         <span className="flex-none text-[2.5rem] transition-all duration-300 group-hover/process:scale-90 group-hover/process:text-primary md:text-[4rem]">
           {icon}
         </span>
         <h3 className="h3 text-accent-900 dark:text-white">{title}</h3>
       </div>
-      <p className="mt-6 text-accent-800 dark:text-body">{description}</p>
-      <div className="mt-7">
+      <p className="mt-6 flex-1 text-accent-800 dark:text-body">{description}</p>
+      <div className="mt-7 shrink-0">
         <Button
           asChild
           className={cn(

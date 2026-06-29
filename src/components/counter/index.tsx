@@ -1,47 +1,51 @@
 'use client';
 
-import React, { useState, FunctionComponent } from 'react';
-import CountUp from 'react-countup';
-import VisibilitySensor from 'react-visibility-sensor';
+import { useEffect, useRef, useState } from 'react';
 
 interface CounterProps {
   end: number;
   suffix?: string;
   duration?: number;
-  delay?: number;
 }
 
-export const Counter: FunctionComponent<CounterProps> = ({
-  end,
-  suffix,
-  delay,
-  duration,
-}) => {
-  const [viewPortEntered, setViewPortEntered] = useState(false);
+export function Counter({ end, suffix, duration = 1200 }: CounterProps) {
+  const [value, setValue] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const startedRef = useRef(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || startedRef.current) return;
+
+        startedRef.current = true;
+        const start = performance.now();
+
+        const step = (now: number) => {
+          const progress = Math.min((now - start) / duration, 1);
+          setValue(Math.round(progress * end));
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        };
+
+        requestAnimationFrame(step);
+      },
+      { threshold: 0.25, rootMargin: '0px 0px -5% 0px' }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [duration, end]);
 
   return (
-    <CountUp
-      suffix={suffix}
-      end={end}
-      delay={delay}
-      duration={duration}
-      start={viewPortEntered ? undefined : 0}
-    >
-      {({ countUpRef }) => {
-        return (
-          <VisibilitySensor
-            active={!viewPortEntered}
-            onChange={(isVisible: boolean) => {
-              if (isVisible) {
-                setViewPortEntered(true);
-              }
-            }}
-            delayedCall
-          >
-            <span ref={countUpRef} />
-          </VisibilitySensor>
-        );
-      }}
-    </CountUp>
+    <span ref={ref}>
+      {value}
+      {suffix}
+    </span>
   );
-};
+}

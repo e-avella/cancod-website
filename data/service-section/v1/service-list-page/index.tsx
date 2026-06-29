@@ -95,42 +95,42 @@ export const serviceSectionData: ServiceSectionProps = {
       icon: <Icon1 />,
       title: 'Shopify Theme Development',
       description:
-        'Custom Liquid themes and Dawn-based storefronts. Responsive, fast, and tailored to your brand and conversion goals.',
+        'Custom Liquid and Dawn-based themes built for speed, mobile UX, SEO, and conversion.',
       slug: '/services/theme-development',
     },
     {
       icon: <Icon2 />,
       title: 'Shopify App Development',
       description:
-        'Private and public apps: checkout extensions, admin apps, and API integrations. Built for Shopify’s ecosystem.',
+        'Private apps, admin tools, checkout extensions, webhooks, and API integrations built around your business workflow.',
       slug: '/services/app-development',
     },
     {
       icon: <Icon3 />,
       title: 'Store Setup & Migration',
       description:
-        'New store build-out, platform migration to Shopify, and launch support. We handle the technical heavy lifting.',
+        'Complete Shopify setup, product/catalog migration, redirects, launch QA, and post-launch support.',
       slug: '/services/store-setup-migration',
     },
     {
       icon: <Icon4 />,
       title: 'Custom Integrations',
       description:
-        'Connect your Shopify store to ERPs, CRMs, fulfillment, and marketing tools. Reliable sync and automation.',
+        'Connect Shopify with ERP, CRM, fulfillment, inventory, analytics, and marketing platforms.',
       slug: '/services/custom-integrations',
     },
     {
       icon: <Icon5 />,
-      title: 'Shopify Plus',
+      title: 'Shopify Plus Development',
       description:
-        'Enterprise storefronts, headless builds, and custom checkout. Scale and flexibility on Plus.',
+        'Checkout extensibility, Shopify Functions, B2B, international commerce, and scalable storefront architecture.',
       slug: '/services/shopify-plus',
     },
     {
       icon: <Icon6 />,
-      title: 'Ongoing Support & Maintenance',
+      title: 'Ongoing Support',
       description:
-        'Theme and app updates, bug fixes, and small feature work. A steady partner for your Shopify stack.',
+        'Theme updates, bug fixes, CRO improvements, app maintenance, and monthly technical support.',
       slug: '/services/ongoing-support',
     },
   ],

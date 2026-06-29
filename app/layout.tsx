@@ -1,5 +1,10 @@
 import './globals.css';
-import { Metadata } from 'next';
+import { JsonLd } from '@/src/components/seo/json-ld';
+import { rootMetadata } from '@/src/lib/seo/metadata';
+import {
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+} from '@/src/lib/seo/schema';
 import { primary, secondary } from '@/fonts';
 import { AOSInit } from '@/src/utils/aos';
 import { ScrollToTopButton } from '@/src/components/scroll-to-top';
@@ -12,11 +17,7 @@ interface Props {
   children: React.ReactNode;
 }
 
-export const metadata: Metadata = {
-  title: 'CanCod | Shopify Full-Stack Development',
-  description:
-    'CanCod – Shopify store development, custom themes, apps & integrations. Your full-stack Shopify development partner.',
-};
+export const metadata = rootMetadata;
 
 export default async function RootLayout({ children }: Props) {
   return (
@@ -32,6 +33,7 @@ export default async function RootLayout({ children }: Props) {
     >
       <AOSInit />
       <body>
+        <JsonLd data={[buildOrganizationSchema(), buildWebSiteSchema()]} />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

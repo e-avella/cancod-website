@@ -71,6 +71,7 @@ export function AboutSection() {
                         alt={images.image1.alt}
                         width={images.image1.width}
                         height={images.image1.height}
+                        loading="lazy"
                         className="rounded-tl-[60px] object-cover object-top"
                       />
                     </div>
@@ -81,9 +82,10 @@ export function AboutSection() {
                     src={patternOne.src}
                     width={383}
                     height={246}
-                    alt="pattern-1"
+                    alt="Decorative background pattern"
                     placeholder="blur"
                     blurDataURL={patternOne.blurDataURL}
+                    loading="lazy"
                     className="absolute bottom-[-55%] left-[42px] z-1  block object-cover"
                     data-aos="zoom-in"
                     data-aos-delay="250"
@@ -97,6 +99,7 @@ export function AboutSection() {
                     alt={images.image2.alt}
                     width={images.image2.width}
                     height={images.image2.height}
+                    loading="lazy"
                     className="rounded-[80px_10px] object-cover"
                     data-aos="fade-right"
                     data-aos-delay="300"
@@ -110,6 +113,7 @@ export function AboutSection() {
                     alt={images.image3.alt}
                     width={images.image3.width}
                     height={images.image3.height}
+                    loading="lazy"
                     className="rounded-[50px_10px] object-cover"
                     data-aos="fade-left"
                     data-aos-delay="350"
@@ -123,6 +127,7 @@ export function AboutSection() {
                     alt={images.image4.alt}
                     width={images.image4.width}
                     height={images.image4.height}
+                    loading="lazy"
                     className="rounded-10 rounded-br-[80px] object-cover"
                     data-aos="fade-right"
                     data-aos-delay="400"

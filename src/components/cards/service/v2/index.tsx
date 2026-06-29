@@ -49,6 +49,7 @@ export function ServiceCard({
           width={640}
           height={500}
           sizes="(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          loading="lazy"
           className="object-cover"
           blurDataURL={blurDataUrl}
         />

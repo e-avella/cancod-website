@@ -16,9 +16,13 @@ export function StatCard({ icon, title, value, counterSuffix }: StatCardProps) {
         </span>
       </span>
       <div className="-ml-5 flex min-h-[120px] flex-1 flex-col justify-center  rounded-5 bg-accent-100 p-30px py-2.5 pl-10  dark:bg-accent-700">
-        <h3 className="font-secondary text-xl font-bold leading-[1.25] text-accent-900 dark:text-white md:text-2xl">
-          <Counter end={value} suffix={counterSuffix} />
-          <span className="sr-only">Counter</span>
+        <h3
+          className="font-secondary text-xl font-bold leading-[1.25] text-accent-900 dark:text-white md:text-2xl"
+          aria-label={`${value}${counterSuffix} ${title}`}
+        >
+          <span aria-hidden="true">
+            <Counter end={value} suffix={counterSuffix} />
+          </span>
         </h3>
         <p className="-mt-2.5">{title}</p>
       </div>

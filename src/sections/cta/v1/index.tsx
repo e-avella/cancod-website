@@ -42,11 +42,12 @@ export function CtaSection({ className }: SectionProps) {
           </div>
           <Image
             src="/assets/images/cta/pattern-1.png"
-            alt="cta section bg pattern"
+            alt="CanCod CTA decorative pattern"
             width={520}
             height={316}
+            loading="lazy"
             className="pointer-events-none absolute -right-30px bottom-0 z-1 h-full animate-float-bob-x object-cover opacity-60"
-            sizes="100vw"
+            sizes="520px"
           />
         </div>
       </Container>

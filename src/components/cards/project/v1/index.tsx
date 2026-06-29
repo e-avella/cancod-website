@@ -40,6 +40,7 @@ export function ProjectCard({
           (min-width:${BREAKPOINTS.xl}) 25vw,
           100vw
           `}
+        loading="lazy"
         className="pointer-events-none [transform:scale(1.05)] [transition:.9s_ease] group-hover/portfolio:[transform:scale(1)]"
       />
 

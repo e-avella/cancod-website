@@ -2,45 +2,43 @@ import { WorkprocessSectionProps } from '@/src/sections/work-process/v1';
 
 export const workprocessSectionData: WorkprocessSectionProps = {
   texts: [
-    'Our Process',
-    'Shopify Development',
-    'Our Process',
-    'E-commerce Solutions',
-    'Our Process',
-    'Shopify Experts',
+    'Discovery & Technical Audit',
+    'Roadmap & Scope Definition',
+    'Design & Development',
+    'QA, Launch & Support',
   ],
   cards: [
     {
       icon: <Icon1 />,
-      title: 'Discovery & Planning',
+      title: 'Discovery & Technical Audit',
       description:
-        'We start by understanding your business goals, target audience, and technical requirements. We create a detailed project plan and timeline.',
+        'We review your current store, business goals, apps, integrations, performance, and pain points.',
       count: '01',
-      link: '#',
+      link: '/contact',
     },
     {
       icon: <Icon2 />,
-      title: 'Design & Development',
+      title: 'Roadmap & Scope Definition',
       description:
-        'Our team builds your Shopify store, theme, or app using best practices. We focus on performance, accessibility, and conversion optimization.',
+        'We define the technical approach, required features, timeline, risks, and implementation plan.',
       count: '02',
-      link: '#',
+      link: '/contact',
     },
     {
       icon: <Icon3 />,
-      title: 'Testing & Quality Assurance',
+      title: 'Design & Development',
       description:
-        'We thoroughly test across devices and browsers, check functionality, and ensure everything meets Shopify standards before launch.',
+        'We build the theme, app, integration, or migration using clean, maintainable code.',
       count: '03',
-      link: '#',
+      link: '/contact',
     },
     {
       icon: <Icon4 />,
-      title: 'Launch & Support',
+      title: 'QA, Launch & Support',
       description:
-        'We handle deployment, provide training, and offer ongoing support. Your store is ready to scale with monitoring and optimization.',
+        'We test across devices, browsers, checkout flows, performance, accessibility, and analytics before launch.',
       count: '04',
-      link: '#',
+      link: '/contact',
     },
   ],
 };

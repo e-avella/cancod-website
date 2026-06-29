@@ -3,6 +3,7 @@ import {
   getProjectBySlug,
   PROJECT_SLUGS,
 } from '@/data/projects';
+import { createPageMetadata } from '@/src/lib/seo/metadata';
 import { Footer } from '@/src/layout/footer/v2';
 import { MainHeader } from '@/src/layout/header';
 import { HeroSection } from '@/src/sections/hero/v3';
@@ -16,10 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return { title: 'CanCod | Project' };
-  return {
+
+  return createPageMetadata({
     title: `CanCod | ${project.title}`,
-    description: project.shortDescription,
-  };
+    description: project.cardResult,
+    path: `/project/${slug}`,
+  });
 }
 
 export async function generateStaticParams() {
@@ -32,15 +35,17 @@ export default async function ProjectSlugPage({ params }: Props) {
   if (!project) notFound();
 
   const { prev, next } = getAdjacentProjects(slug);
+  const currentPath = `/project/${slug}`;
 
   return (
     <>
       <MainHeader version="1" />
       <HeroSection
         title={project.title}
+        currentPath={currentPath}
         breadcrumbItems={[
           { label: 'Home', href: '/' },
-          { label: 'Project', href: '/project' },
+          { label: 'Projects', href: '/project' },
           { label: project.title },
         ]}
       />
