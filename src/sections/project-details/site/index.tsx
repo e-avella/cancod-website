@@ -1,5 +1,8 @@
 import type { Project } from '@/data/projects';
+import { formatLiveSiteHostname, getPrimaryLiveLink } from '@/data/projects';
+import { ClientQuote } from '@/src/components/site/client-quote';
 import { FinalCta } from '@/src/components/site/final-cta';
+import { LiveStoreLink } from '@/src/components/site/live-store-link';
 import { PageSection } from '@/src/components/site/page-section';
 import { Prose } from '@/src/components/site/prose';
 import { SideCard } from '@/src/components/site/side-card';
@@ -16,8 +19,9 @@ interface Props {
 export function ProjectDetailSection({ project, next }: Props) {
   const { caseStudy, cardImage } = project;
   const { overview } = caseStudy;
+  const liveSite = getPrimaryLiveLink(project.links);
 
-  const metaItems = [
+  const metaItems: Array<{ label: string; value: string; href?: string }> = [
     { label: 'Client', value: overview.client },
     {
       label: 'Services',
@@ -32,13 +36,22 @@ export function ProjectDetailSection({ project, next }: Props) {
         : 'Shopify',
     },
     { label: 'Year', value: overview.year },
+    ...(liveSite
+      ? [
+          {
+            label: 'Live store',
+            value: formatLiveSiteHostname(liveSite.href),
+            href: liveSite.href,
+          },
+        ]
+      : []),
   ];
 
   return (
     <>
-      <PageSection className="pb-10">
+      <PageSection className="py-12 md:py-16">
         <Reveal>
-          <div className="relative mb-10 h-[340px] overflow-hidden rounded-[14px] border border-rule bg-gradient-to-br from-paper-2 to-[#D7DACE]">
+          <div className="relative mb-10 h-[280px] overflow-hidden rounded-[14px] border border-rule bg-gradient-to-br from-paper-2 to-[#D7DACE] md:mb-12 md:h-[340px]">
             <Image
               src={cardImage.src}
               alt={cardImage.alt}
@@ -60,34 +73,41 @@ export function ProjectDetailSection({ project, next }: Props) {
         </Reveal>
 
         <Reveal>
-          <div className="grid overflow-hidden rounded-[14px] border border-rule sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mb-14 grid overflow-hidden rounded-[14px] border border-rule md:mb-16 lg:mb-20 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {metaItems.map((item, index) => (
               <div
                 key={item.label}
-                className={`border-rule bg-paper p-6 ${
+                className={`border-rule bg-paper px-6 py-7 md:px-7 md:py-8 ${
                   index < metaItems.length - 1
                     ? 'border-b sm:border-b-0 sm:border-r'
                     : ''
-                } ${index === 1 ? 'sm:border-r-0 xl:border-r' : ''} ${
-                  index < 2 ? 'sm:border-b xl:border-b-0' : ''
+                } ${index === 1 ? 'sm:border-r-0 lg:border-r' : ''} ${
+                  index < 2 ? 'sm:border-b lg:border-b-0' : ''
+                } ${index === 3 ? 'lg:border-r-0 xl:border-r' : ''} ${
+                  index < 4 ? 'xl:border-b-0' : ''
                 }`}
               >
                 <div className="font-home-mono text-[11.5px] uppercase tracking-[0.08em] text-graphite">
                   {item.label}
                 </div>
-                <div className="mt-2 font-home-heading text-lg font-bold text-ink">
-                  {item.value}
-                </div>
+                {item.href ? (
+                  <LiveStoreLink
+                    href={item.href}
+                    className="mt-3 text-[15px] font-bold leading-snug"
+                  />
+                ) : (
+                  <div className="mt-3 font-home-heading text-base font-bold leading-snug text-ink md:text-[17px]">
+                    {item.value}
+                  </div>
+                )}
               </div>
             ))}
           </div>
         </Reveal>
-      </PageSection>
 
-      <PageSection className="pt-10">
-        <div className="grid items-start gap-12 lg:grid-cols-[1fr_320px]">
+        <div className="grid items-start gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
           <Reveal>
-            <Prose>
+            <Prose className="[&_h3:first-child]:mt-0 [&_h3]:mt-12">
               <h3>The challenge</h3>
               {caseStudy.challenge.map((p) => (
                 <p key={p.slice(0, 40)}>{p}</p>
@@ -113,13 +133,13 @@ export function ProjectDetailSection({ project, next }: Props) {
                 {caseStudy.results.slice(0, 3).map((result, index) => (
                   <div
                     key={index}
-                    className="rounded-[14px] border border-rule bg-paper px-5 py-[18px]"
+                    className="rounded-[14px] border border-rule bg-paper-2 px-5 py-[18px]"
                   >
-                    <div className="font-home-heading text-[30px] font-extrabold tracking-[-0.03em] text-brand-green">
-                      —
+                    <div className="font-home-mono text-xs text-brand-green">
+                      {String(index + 1).padStart(2, '0')}
                     </div>
-                    <div className="mt-2 font-home-mono text-[13px] text-graphite">
-                      {result.slice(0, 60)}
+                    <div className="mt-2 text-sm leading-relaxed text-graphite">
+                      {result}
                     </div>
                   </div>
                 ))}
@@ -129,8 +149,16 @@ export function ProjectDetailSection({ project, next }: Props) {
         </div>
       </PageSection>
 
+      {project.testimonial && (
+        <PageSection className="border-t border-rule py-16 md:py-20">
+          <Reveal>
+            <ClientQuote testimonial={project.testimonial} className="max-w-[68ch] rounded-[14px] border border-l-[3px] border-rule border-l-brand-green bg-paper px-8 py-9 md:px-11 md:py-10" />
+          </Reveal>
+        </PageSection>
+      )}
+
       {next && (
-        <PageSection className="pt-0">
+        <PageSection className="py-12 md:py-16">
           <Reveal>
             <CustomLink
               href={next.slug}

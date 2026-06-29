@@ -1,4 +1,4 @@
-import { getProjectBySlug } from '@/data/projects';
+import { getPrimaryLiveLink, getProjectBySlug } from '@/data/projects';
 import type { ShopifyService } from '@/data/services';
 import { Eyebrow } from '@/src/components/eyebrow';
 import { FinalCta } from '@/src/components/site/final-cta';
@@ -116,6 +116,7 @@ export function ServiceDetailSection({ service, serviceList }: Props) {
                     src: '',
                     alt: p.title,
                   },
+                  liveSite: project ? getPrimaryLiveLink(project.links) : undefined,
                 };
               })}
             />

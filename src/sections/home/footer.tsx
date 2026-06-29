@@ -1,10 +1,13 @@
 import { CustomLink } from '@/src/components/custom-link';
+import { companyContact } from '@/src/lib/company';
 
 const pageLinks = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Projects', href: '/project' },
+  { label: 'Reviews', href: '/reviews' },
+  { label: 'Careers', href: '/careers' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -76,21 +79,21 @@ export function HomeFooter() {
               Contact
             </h4>
             <div className="space-y-2.5 text-sm text-graphite">
-              <p>Bogotá, Colombia</p>
+              <p>{companyContact.fullAddress}</p>
               <p>
                 <a
-                  href="mailto:eduard.avella@cancod.io"
+                  href={`mailto:${companyContact.email}`}
                   className="text-ink transition hover:text-brand-green"
                 >
-                  eduard.avella@cancod.io
+                  {companyContact.email}
                 </a>
               </p>
               <p>
                 <a
-                  href="tel:+15852826555"
+                  href={`tel:${companyContact.phoneTel}`}
                   className="text-ink transition hover:text-brand-green"
                 >
-                  +1 (585) 282-6555
+                  {companyContact.phone}
                 </a>
               </p>
             </div>

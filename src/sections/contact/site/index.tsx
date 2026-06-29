@@ -1,11 +1,12 @@
 import { contactSectionData } from '@/data/contact-section/v2';
+import { companyContact } from '@/src/lib/company';
 import { PageSection } from '@/src/components/site/page-section';
 import { CustomLink } from '@/src/components/custom-link';
 import { Reveal } from '@/src/sections/home/reveal';
 import { ContactForm } from './form';
 
 export function ContactPageSection() {
-  const { bookingLink } = contactSectionData;
+  const { bookingLink, contactInfo } = contactSectionData;
   const isCalendlyLink = bookingLink.href.includes('calendly.com');
 
   return (
@@ -39,10 +40,10 @@ export function ContactPageSection() {
               </div>
               <div className="mt-1.5 text-base text-ink">
                 <a
-                  href="mailto:eduard.avella@cancod.io"
+                  href={`mailto:${contactInfo.mail}`}
                   className="transition hover:text-brand-green"
                 >
-                  eduard.avella@cancod.io
+                  {contactInfo.mail}
                 </a>
               </div>
             </div>
@@ -52,10 +53,10 @@ export function ContactPageSection() {
               </div>
               <div className="mt-1.5 text-base text-ink">
                 <a
-                  href="tel:+15852826555"
+                  href={`tel:${companyContact.phoneTel}`}
                   className="transition hover:text-brand-green"
                 >
-                  +1 (585) 282-6555
+                  {contactInfo.phone}
                 </a>
               </div>
             </div>
@@ -64,7 +65,7 @@ export function ContactPageSection() {
                 Location
               </div>
               <div className="mt-1.5 text-base text-ink">
-                Bogotá, Colombia · remote-first
+                {contactInfo.location}
               </div>
             </div>
           </div>

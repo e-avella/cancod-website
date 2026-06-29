@@ -1,4 +1,5 @@
 import type { SelectOption } from '@/src/components/inputs/select-input';
+import { companyContact } from '@/src/lib/company';
 
 export interface ContactSectionData {
   sectionHeading: {
@@ -40,9 +41,9 @@ export const contactSectionData: ContactSectionData = {
       description:
         'Share your project details and we’ll respond with a technical recommendation and next steps—usually within one business day.',
     },
-    location: 'Bogota, Colombia',
-    mail: 'eduard.avella@cancod.io',
-    phone: '+1 (585) 282-6555',
+    location: companyContact.fullAddress,
+    mail: companyContact.email,
+    phone: companyContact.phone,
   },
   bookingLink: {
     text: 'Prefer to schedule directly?',

@@ -1,4 +1,5 @@
 import { Eyebrow } from '@/src/components/eyebrow';
+import { companyFoundedYear } from '@/src/lib/company';
 import { PageSection } from '@/src/components/site/page-section';
 import { Prose } from '@/src/components/site/prose';
 import { sectionHeadingContentGap } from '@/src/components/site/section-intro';
@@ -75,7 +76,7 @@ export function AboutIntro() {
                   Founded
                 </div>
                 <div className="mt-2 font-home-heading text-lg font-bold text-ink">
-                  2019
+                  {companyFoundedYear}
                 </div>
               </div>
               <div className="py-3.5">

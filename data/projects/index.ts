@@ -2,6 +2,8 @@
  * Central projects/portfolio data – used for cards (home, project list) and detail pages.
  */
 
+import { humanCentricTestimonial, roquebrunTestimonial, safishingTestimonial, shamelessSnacksTestimonial } from '@/data/testimonials';
+
 export interface ProjectImage {
   src: string;
   alt: string;
@@ -29,6 +31,14 @@ export interface ProjectCaseStudy {
   techStack: string[];
 }
 
+export interface ProjectTestimonial {
+  quote: string;
+  author: string;
+  role: string;
+  image: ProjectImage;
+  linkedIn?: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -40,6 +50,7 @@ export interface Project {
   caseStudy: ProjectCaseStudy;
   images: ProjectImage[];
   links: ProjectLink[];
+  testimonial?: ProjectTestimonial;
 }
 
 const PROJECTS: Project[] = [
@@ -115,85 +126,7 @@ const PROJECTS: Project[] = [
         openNewTab: true,
       },
     ],
-  },
-  {
-    slug: 'kremmester',
-    title: 'Krem Mester',
-    shortDescription: 'Shopify theme for kremmester store',
-    projectType: 'Shopify Plus & B2B Storefront Development',
-    cardResult:
-      'B2B catalog, headless storefront components, and ERP sync for wholesale and DTC operations.',
-    technologies: [
-      'Shopify Plus',
-      'Storefront API',
-      'B2B on Shopify',
-      'ERP Integration',
-    ],
-    cardImage: {
-      src: '/assets/images/project/3.webp',
-      alt: 'Krem Mester Shopify storefront',
-    },
-    caseStudy: {
-      overview: {
-        client: 'Krem Mester',
-        industry: 'Skincare & body care e-commerce (Hungary)',
-        year: '2024',
-        serviceCategory: 'Shopify Plus, B2B, Integrations, Theme Development',
-      },
-      challenge: [
-        'Krem Mester operates a large skincare and body care catalog with functional creams, sun care, hair care, and gift sets. They needed a Shopify Plus storefront that could serve both direct consumers and B2B buyers with different pricing and catalog rules.',
-        'Product and inventory data had to stay synchronized with their back-office ERP, and the storefront needed to handle a high SKU count with clear category navigation in Hungarian.',
-      ],
-      solution: [
-        'CanCod delivered a Shopify Plus storefront with B2B catalog capabilities, custom Liquid theme work, and ERP integration for products, inventory, and orders.',
-        'Where needed, Storefront API components were used to support flexible merchandising and performance-sensitive catalog browsing.',
-      ],
-      technicalWork: [
-        'Custom Liquid theme with category-driven navigation for creams, sun care, hair care, and bundles',
-        'Shopify Plus B2B setup with company accounts, price lists, and catalog visibility rules',
-        'Bidirectional ERP sync for products, inventory levels, and order export',
-        'Storefront API integration for selected high-traffic catalog views',
-        'Performance tuning for image-heavy product grids and mobile browsing',
-        'Webhook handlers with retry logic for order and inventory events',
-      ],
-      results: [
-        'Single Shopify storefront serves both DTC shoppers and B2B buyers with separate catalog rules',
-        'Inventory and product data stay aligned between Shopify and the ERP back office',
-        'Reduced manual order re-entry through automated order sync',
-        'Improved category discovery for a large SKU catalog on mobile and desktop',
-        'Scalable architecture ready for new product lines and seasonal campaigns',
-      ],
-      techStack: [
-        'Shopify Plus',
-        'Liquid',
-        'Storefront API',
-        'B2B on Shopify',
-        'Admin API',
-        'Webhooks',
-        'Node.js',
-      ],
-    },
-    images: [
-      {
-        src: '/assets/images/project-details/3/image-1.webp',
-        alt: 'Krem Mester homepage on Shopify',
-      },
-      {
-        src: '/assets/images/project-details/3/image-2.webp',
-        alt: 'Krem Mester product category page',
-      },
-      {
-        src: '/assets/images/project-details/3/image-3.webp',
-        alt: 'Krem Mester product detail page',
-      },
-    ],
-    links: [
-      {
-        label: 'View live site',
-        href: 'https://kremmester.hu/',
-        openNewTab: true,
-      },
-    ],
+    testimonial: humanCentricTestimonial,
   },
   {
     slug: 'safishing',
@@ -271,227 +204,7 @@ const PROJECTS: Project[] = [
         openNewTab: true,
       },
     ],
-  },
-  {
-    slug: 'indeecollection',
-    title: 'Indee Collection',
-    shortDescription: 'Platform move to Shopify',
-    projectType: 'Platform Migration & Theme Development',
-    cardResult:
-      'Complete platform migration to Shopify with SEO-preserving redirects and a new conversion-ready theme.',
-    technologies: ['Shopify', 'Liquid', 'Data Migration', '301 Redirects'],
-    cardImage: {
-      src: '/assets/images/project/4.webp',
-      alt: 'Indee Collection Shopify storefront',
-    },
-    caseStudy: {
-      overview: {
-        client: 'Indee Collection',
-        industry: 'Women’s & girls’ ready-to-wear fashion',
-        year: '2025',
-        serviceCategory: 'Platform Migration, Theme Development, SEO',
-      },
-      challenge: [
-        'Indee Collection needed to move from their previous e-commerce platform to Shopify without losing organic search visibility or disrupting seasonal collection launches.',
-        'The brand required a new theme that reflected their ready-to-wear positioning—knitwear, denim, tops, and outlet collections—with strong mobile merchandising for lookbook-style campaigns.',
-      ],
-      solution: [
-        'CanCod managed the full migration: product and catalog mapping, customer data transfer where applicable, 301 redirect planning, and a custom Shopify theme built for Indee’s collection structure.',
-        'Launch was coordinated to minimize downtime during a high-traffic collection period.',
-      ],
-      technicalWork: [
-        'Product, variant, collection, and media migration with validation scripts',
-        '301 redirect map from legacy URLs to Shopify routes',
-        'Custom Liquid theme with collection templates for seasonal and outlet merchandising',
-        'Markets and currency configuration for Benelux and international shipping',
-        'Pre-launch QA across checkout, payments, and mobile collection pages',
-        'Post-launch monitoring for broken links and catalog sync issues',
-      ],
-      results: [
-        'Store relaunched on Shopify with preserved URL structure for core collection and product pages',
-        'Organic traffic protected through redirect mapping and SEO-safe migration practices',
-        'New theme supports seasonal campaigns, outlet collections, and mobile-first browsing',
-        'Reduced platform maintenance overhead by consolidating on Shopify admin workflows',
-        'Faster collection page updates for marketing launches without developer bottlenecks',
-      ],
-      techStack: [
-        'Shopify',
-        'Liquid',
-        'Matrixify / CSV import',
-        '301 Redirects',
-        'Shopify Markets',
-        'JavaScript',
-      ],
-    },
-    images: [
-      {
-        src: '/assets/images/project-details/4/image-1.webp',
-        alt: 'Indee Collection homepage on Shopify',
-      },
-      {
-        src: '/assets/images/project-details/4/image-2.webp',
-        alt: 'Indee Collection product collection page',
-      },
-    ],
-    links: [
-      {
-        label: 'View live site',
-        href: 'https://indeecollection.com/',
-        openNewTab: true,
-      },
-    ],
-  },
-  {
-    slug: 'shopsante',
-    title: 'Shopsante',
-    shortDescription: 'Real-time stock and reporting',
-    projectType: 'Shopify App Development & Inventory Integration',
-    cardResult:
-      'Private inventory management app with reporting and real-time stock workflows for purchasing teams.',
-    technologies: ['Admin API', 'Node.js', 'Webhooks', 'Polaris'],
-    cardImage: {
-      src: '/assets/images/project/5.webp',
-      alt: 'Shopsante Shopify admin app',
-    },
-    caseStudy: {
-      overview: {
-        client: 'Shopsante',
-        industry: 'Health & wellness retail (Canada)',
-        year: '2025',
-        serviceCategory: 'Shopify App Development, Inventory Integration',
-      },
-      challenge: [
-        'Shopsante’s purchasing and operations teams needed real-time visibility into inventory levels and custom reporting that Shopify’s default admin views could not provide.',
-        'Stock updates from multiple workflows had to stay accurate without manual spreadsheet reconciliation.',
-      ],
-      solution: [
-        'CanCod built a private Shopify app with an embedded admin interface for inventory management, stock alerts, and exportable purchasing reports.',
-        'Webhooks and Admin API sync keep inventory data current as orders and adjustments occur.',
-      ],
-      technicalWork: [
-        'Private app scaffold with OAuth, hosting, and deployment pipeline',
-        'Embedded admin UI with Polaris for inventory views and filters',
-        'Admin API integration for products, variants, and inventory levels',
-        'Webhook listeners for order create, fulfillment, and inventory adjustment events',
-        'Custom reporting exports for purchasing and forecasting workflows',
-        'Error logging and retry queues for failed sync operations',
-      ],
-      results: [
-        'Operations team views live inventory from a single admin dashboard inside Shopify',
-        'Custom reports replace manual spreadsheet exports for purchasing decisions',
-        'Webhook-driven updates reduce lag between sales and stock visibility',
-        'Fewer out-of-stock surprises through alert thresholds on key SKUs',
-        'Maintainable app architecture for future reporting and workflow extensions',
-      ],
-      techStack: [
-        'Shopify Admin API',
-        'GraphQL',
-        'Webhooks',
-        'Node.js',
-        'React',
-        'Polaris',
-        'PostgreSQL',
-      ],
-    },
-    images: [
-      {
-        src: '/assets/images/project-details/5/image-1.webp',
-        alt: 'Shopsante inventory dashboard in Shopify admin',
-      },
-      {
-        src: '/assets/images/project-details/5/image-2.webp',
-        alt: 'Shopsante inventory reporting view',
-      },
-      {
-        src: '/assets/images/project-details/5/image-3.webp',
-        alt: 'Shopsante stock management interface',
-      },
-    ],
-    links: [
-      {
-        label: 'View live site',
-        href: 'https://shopsante.ca/',
-        openNewTab: true,
-      },
-    ],
-  },
-  {
-    slug: 'bio-barat',
-    title: 'Bio-Barát',
-    shortDescription: 'Custom theme development for Bio-Barát',
-    projectType: 'Shopify Theme Development & Discount Logic',
-    cardResult:
-      'Custom theme build and advanced discount rules for a growing specialty food retail brand.',
-    technologies: [
-      'Liquid',
-      'Shopify Functions',
-      'Theme Customization',
-      'Online Store 2.0',
-    ],
-    cardImage: {
-      src: '/assets/images/project/6.webp',
-      alt: 'Bio-Barát Shopify storefront',
-    },
-    caseStudy: {
-      overview: {
-        client: 'Bio-Barát',
-        industry: 'Organic & specialty food retail (Hungary)',
-        year: '2025',
-        serviceCategory: 'Theme Development, Discount Logic, Shopify Functions',
-      },
-      challenge: [
-        'Bio-Barát grew from a local health food shop into a nationwide online retailer with a large catalog spanning foods, supplements, beauty, and aromatherapy. Their theme needed to support complex category navigation and frequent promotional campaigns.',
-        'Standard Shopify discount settings could not handle the combination of automatic rules, product-specific offers, and customer eligibility logic the merchant required.',
-      ],
-      solution: [
-        'CanCod delivered a custom Shopify theme aligned with Bio-Barát’s catalog structure and implemented advanced discount logic using Shopify Functions and theme-level offer display.',
-        'Product, cart, and collection pages now surface applicable promotions clearly so customers understand savings before checkout.',
-      ],
-      technicalWork: [
-        'Custom Liquid theme with category templates for foods, supplements, beauty, and recipes',
-        'Shopify Functions for cart and checkout discount logic with custom eligibility rules',
-        'Theme updates to display active promotions on product, collection, and cart pages',
-        'Online Store 2.0 sections for featured products, campaigns, and seasonal collections',
-        'Performance optimization for image-heavy catalog pages',
-        'Documentation for the merchant team on managing promotions and theme sections',
-      ],
-      results: [
-        'Storefront supports a large multi-category catalog without cluttered navigation',
-        'Automatic and code-based discounts apply correctly at cart and checkout',
-        'Customers see relevant offers on product pages before reaching checkout',
-        'Marketing team can launch seasonal campaigns using reusable theme sections',
-        'Discount logic is maintainable through Shopify Functions instead of fragile scripts',
-      ],
-      techStack: [
-        'Shopify',
-        'Liquid',
-        'Shopify Functions',
-        'JavaScript',
-        'Online Store 2.0',
-        'Admin API',
-      ],
-    },
-    images: [
-      {
-        src: '/assets/images/project-details/6/image-2.webp',
-        alt: 'Bio-Barát homepage on Shopify',
-      },
-      {
-        src: '/assets/images/project-details/6/image-1.webp',
-        alt: 'Bio-Barát product category page',
-      },
-      {
-        src: '/assets/images/project-details/6/image-3.webp',
-        alt: 'Bio-Barát product detail with promotion display',
-      },
-    ],
-    links: [
-      {
-        label: 'View live site',
-        href: 'https://bio-barat.hu/',
-        openNewTab: true,
-      },
-    ],
+    testimonial: safishingTestimonial,
   },
   {
     slug: 'roquebrun',
@@ -570,79 +283,95 @@ const PROJECTS: Project[] = [
         openNewTab: true,
       },
     ],
+    testimonial: roquebrunTestimonial,
   },
   {
-    slug: 'snuzone',
-    title: 'SNUZONE',
-    shortDescription: 'Speed improvements and conversion rate optimization',
-    projectType: 'Performance Optimization & CRO',
+    slug: 'shameless-snacks',
+    title: 'Shameless Snacks',
+    shortDescription: 'Subscribe & Save subscription integration',
+    projectType: 'Shopify Subscription Integration & Subscribe & Save',
     cardResult:
-      'Core Web Vitals improvements and conversion-focused updates across product and collection pages.',
-    technologies: ['Liquid', 'Theme Optimization', 'Analytics', 'CRO'],
+      'Subscribe & Save flow integrated across product pages, cart, checkout, and customer portal for a playful snack brand.',
+    technologies: [
+      'Shopify',
+      'Liquid',
+      'JavaScript',
+      'Subscription Integration',
+      'Customer Portal',
+    ],
     cardImage: {
-      src: '/assets/images/project/8.webp',
-      alt: 'SNUZONE Shopify storefront',
+      src: '/assets/images/project/shameless-snacks.webp',
+      alt: 'Shameless Snacks Shopify storefront',
     },
     caseStudy: {
       overview: {
-        client: 'SNUZONE',
-        industry: 'Tanning products e-commerce',
+        client: 'Shameless Snacks',
+        industry: 'Better-for-you snacks & low-sugar candy (CPG e-commerce)',
         year: '2025',
-        serviceCategory: 'Performance Optimization, CRO, Theme Updates',
+        serviceCategory:
+          'Subscription Integration, Subscribe & Save UX, Custom Integrations',
       },
       challenge: [
-        'SNUZONE’s Shopify theme was loading slowly on mobile, with heavy images and render-blocking assets hurting Core Web Vitals scores and product page engagement.',
-        'Product and collection layouts were not optimized for add-to-cart flow, and analytics tracking did not give the team clear insight into where shoppers dropped off.',
+        'Shameless Snacks sells low-sugar gummies and better-for-you candy alternatives, with multiple flavors, bundle options, and repeat-purchase potential across its product catalog. Their Shopify experience needed to make one-time purchases, bundles, and subscription buying feel simple for customers while supporting a fast-moving snack brand with frequent promotions and product launches.',
+        'The main challenge was to integrate a smooth “Subscribe & Save” flow without making the product page, cart, or checkout experience feel complicated. Customers needed to clearly understand the subscription discount, delivery frequency, product quantity, and savings before adding items to cart. At the same time, the backend needed reliable subscription data handling so orders, customer subscriptions, and recurring billing could stay aligned with Shopify.',
       ],
       solution: [
-        'CanCod audited the theme for performance bottlenecks, implemented lazy loading and asset optimization, and refined product and collection templates for conversion.',
-        'Analytics event tracking was improved so the team could measure add-to-cart and checkout start rates after each change.',
+        'CanCod implemented a Shopify subscription and “Subscribe & Save” integration tailored to Shameless Snacks’ product catalog and customer buying behavior.',
+        'We connected the subscription experience into the Shopify storefront, product pages, cart flow, and customer account journey so shoppers could easily choose between one-time purchase and recurring delivery. The integration supported subscription-selling logic, product-level subscription options, discount messaging, and customer portal access for managing recurring orders.',
+        'We also improved the subscription UI to match the playful Shameless Snacks brand, making the buying flow feel native to the storefront instead of like a third-party add-on. The implementation was structured to support future campaigns, bundle offers, flavor launches, and repeat-purchase promotions without requiring heavy developer involvement each time.',
       ],
       technicalWork: [
-        'Core Web Vitals audit: LCP, CLS, and INP analysis across key templates',
-        'Image lazy-loading, responsive srcsets, and compression for product galleries',
-        'JavaScript deferral and removal of unused theme scripts',
-        'Product and collection page layout updates to improve add-to-cart visibility',
-        'Cart drawer and mobile UX refinements',
-        'Enhanced analytics tracking for product views, add-to-cart, and checkout starts',
+        'Subscribe & Save integration across product pages, cart, and checkout journey',
+        'Product-level subscription options with one-time vs recurring purchase paths',
+        'Subscription discount and savings messaging before add-to-cart and checkout',
+        'Customer portal connection for managing recurring orders and subscriptions',
+        'Subscription-selling logic aligned with Shopify order and billing data',
+        'Custom Liquid and JavaScript UI matching Shameless Snacks brand styling',
+        'Architecture supporting bundles, flavor-based products, and promotional campaigns',
       ],
       results: [
-        'Measurable improvement in Largest Contentful Paint on mobile product pages after asset optimization',
-        'Reduced layout shift on collection grids through reserved image dimensions',
-        'Clearer add-to-cart paths on mobile product templates',
-        'Analytics events give the team visibility into funnel drop-off points',
-        'Theme codebase is leaner and easier to maintain for future CRO iterations',
+        'Subscribe & Save flow added directly into the Shopify shopping experience',
+        'Customers can choose one-time purchase or recurring delivery from the product journey',
+        'Subscription discount messaging is clearer before add-to-cart and checkout',
+        'Customer subscription management is connected through a dedicated account/customer portal',
+        'Improved repeat-purchase path for a snack brand with strong reorder potential',
+        'Subscription logic supports bundles, flavor-based products, and promotional campaigns',
+        'Storefront experience stays aligned with Shameless Snacks’ colorful, playful brand identity',
       ],
       techStack: [
         'Shopify',
         'Liquid',
         'JavaScript',
-        'Google Analytics / GTM',
-        'Theme Check',
-        'Core Web Vitals',
+        'Shopify Cart API',
+        'Subscription Integration',
+        'Customer Portal',
+        'Product Subscription Logic',
+        'Subscribe & Save UX',
+        'Custom Integrations',
       ],
     },
     images: [
       {
-        src: '/assets/images/project-details/8/image-1.webp',
-        alt: 'SNUZONE homepage after performance optimization',
+        src: '/assets/images/project-details/shameless-snacks/image-1.webp',
+        alt: 'Shameless Snacks product collection',
       },
       {
-        src: '/assets/images/project-details/8/image-2.webp',
-        alt: 'SNUZONE mobile product page',
+        src: '/assets/images/project-details/shameless-snacks/image-2.webp',
+        alt: 'Shameless Snacks gummy product detail',
       },
       {
-        src: '/assets/images/project-details/8/image-3.webp',
-        alt: 'SNUZONE collection page layout',
+        src: '/assets/images/project-details/shameless-snacks/image-3.webp',
+        alt: 'Shameless Snacks flavor lineup',
       },
     ],
     links: [
       {
         label: 'View live site',
-        href: 'https://snuzone.com/',
+        href: 'https://eatshameless.com/',
         openNewTab: true,
       },
     ],
+    testimonial: shamelessSnacksTestimonial,
   },
 ];
 
@@ -654,6 +383,23 @@ export function getProjects(): Project[] {
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((p) => p.slug === slug);
+}
+
+export function getPrimaryLiveLink(
+  links: ProjectLink[]
+): ProjectLink | undefined {
+  return (
+    links.find((link) => link.label.toLowerCase().includes('live')) ??
+    links[0]
+  );
+}
+
+export function formatLiveSiteHostname(href: string): string {
+  try {
+    return new URL(href).hostname.replace(/^www\./, '');
+  } catch {
+    return href;
+  }
 }
 
 /** For homepage overlay project cards */
@@ -679,6 +425,7 @@ export function getProjectsForListCards(): Array<{
   projectType: string;
   result: string;
   technologies: string[];
+  liveSite?: ProjectLink;
 }> {
   return PROJECTS.map((p) => ({
     slug: `/project/${p.slug}`,
@@ -687,6 +434,7 @@ export function getProjectsForListCards(): Array<{
     projectType: p.projectType,
     result: p.cardResult,
     technologies: p.technologies,
+    liveSite: getPrimaryLiveLink(p.links),
   }));
 }
 

@@ -76,16 +76,16 @@ const SHOPIFY_SERVICES: ShopifyService[] = [
           'Custom Shopify Plus theme with checkout UX improvements and performance optimization.',
       },
       {
-        slug: 'kremmester',
-        title: 'Krem Mester',
+        slug: 'safishing',
+        title: 'Safishing',
         description:
-          'Branded storefront theme built for speed, accessibility, and merchandising flexibility.',
+          'Theme integration for PDP bundles, subscription checkout, and mobile product pages.',
       },
       {
-        slug: 'snuzone',
-        title: 'SNUZONE',
+        slug: 'roquebrun',
+        title: 'ROQUEBRUN TAN',
         description:
-          'Theme performance and CRO improvements to increase add-to-cart and checkout starts.',
+          'Storefront updates alongside marketplace and vendor integration work.',
       },
     ],
     cta: DEFAULT_CTA,
@@ -139,16 +139,16 @@ const SHOPIFY_SERVICES: ShopifyService[] = [
           'Subscription checkout integration, recurring order logic, and admin dashboard tooling.',
       },
       {
-        slug: 'shopsante',
-        title: 'Shopsante',
+        slug: 'roquebrun',
+        title: 'ROQUEBRUN TAN',
         description:
-          'Custom inventory management app with reporting and Admin API integrations.',
+          'Marketplace and vendor order routing with multi-channel inventory synchronization.',
       },
       {
-        slug: 'bio-barat',
-        title: 'Bio-Barát',
+        slug: 'humancentric',
+        title: 'HUMANCENTRIC',
         description:
-          'Custom discount logic and theme app extensions for a growing food retail brand.',
+          'Checkout UI extensions and custom storefront logic on Shopify Plus.',
       },
     ],
     cta: DEFAULT_CTA,
@@ -194,16 +194,22 @@ const SHOPIFY_SERVICES: ShopifyService[] = [
       'New store setup without migration typically takes 3–6 weeks. Platform migrations range from 6–12 weeks depending on catalog size, data quality, custom integrations, and the number of markets or languages involved.',
     relatedProjects: [
       {
-        slug: 'indeecollection',
-        title: 'Indee Collection',
+        slug: 'humancentric',
+        title: 'HUMANCENTRIC',
         description:
-          'Full platform migration with product data transfer, SEO redirects, and a new theme launch.',
+          'Shopify Plus storefront build with markets, theme sections, and launch QA.',
       },
       {
-        slug: 'bio-barat',
-        title: 'Bio-Barát',
+        slug: 'safishing',
+        title: 'Safishing',
         description:
-          'Store build and theme development for a specialty food brand scaling nationwide.',
+          'Checkout and PDP rollout with subscription flows and pre-launch testing.',
+      },
+      {
+        slug: 'roquebrun',
+        title: 'ROQUEBRUN TAN',
+        description:
+          'Shopify store setup integrated with marketplace and vendor sync workflows.',
       },
     ],
     cta: DEFAULT_CTA,
@@ -248,22 +254,22 @@ const SHOPIFY_SERVICES: ShopifyService[] = [
       'A single-system integration (e.g., Shopify ↔ ERP for orders and inventory) typically takes 6–10 weeks including discovery, staging tests, and production rollout. Multi-system integrations with custom middleware may take 10–16 weeks.',
     relatedProjects: [
       {
-        slug: 'kremmester',
-        title: 'Krem Mester',
-        description:
-          'ERP sync for products, inventory, and orders alongside a B2B-ready storefront.',
-      },
-      {
         slug: 'roquebrun',
         title: 'ROQUEBRUN TAN',
         description:
           'Marketplace and vendor order routing with multi-channel inventory synchronization.',
       },
       {
-        slug: 'shopsante',
-        title: 'Shopsante',
+        slug: 'safishing',
+        title: 'Safishing',
         description:
-          'Custom inventory and reporting integrations for purchasing and forecasting workflows.',
+          'Webhook processing and Admin API workflows for subscription and bundle logic.',
+      },
+      {
+        slug: 'humancentric',
+        title: 'HUMANCENTRIC',
+        description:
+          'Shopify Markets and checkout integrations for a multi-region storefront.',
       },
     ],
     cta: DEFAULT_CTA,
@@ -317,16 +323,16 @@ const SHOPIFY_SERVICES: ShopifyService[] = [
           'Shopify Plus launch with custom theme, checkout extensions, and conversion-focused UX.',
       },
       {
-        slug: 'kremmester',
-        title: 'Krem Mester',
-        description:
-          'Plus storefront with B2B catalog logic, headless components, and ERP integration.',
-      },
-      {
         slug: 'safishing',
         title: 'Safishing',
         description:
           'Plus checkout customization for subscriptions and recurring order workflows.',
+      },
+      {
+        slug: 'roquebrun',
+        title: 'ROQUEBRUN TAN',
+        description:
+          'Multi-channel commerce architecture with Shopify as the central order hub.',
       },
     ],
     cta: DEFAULT_CTA,
@@ -370,16 +376,22 @@ const SHOPIFY_SERVICES: ShopifyService[] = [
       'Support retainers start with a 1–2 week onboarding period to audit your stack and document known issues. Ongoing engagements run month-to-month or on an annual plan with a defined monthly hour allocation and response SLA.',
     relatedProjects: [
       {
-        slug: 'snuzone',
-        title: 'SNUZONE',
-        description:
-          'Ongoing performance and CRO work to improve conversion rates after initial launch.',
-      },
-      {
         slug: 'humancentric',
         title: 'HUMANCENTRIC',
         description:
           'Continued theme, app, and checkout support after the Plus store launch.',
+      },
+      {
+        slug: 'safishing',
+        title: 'Safishing',
+        description:
+          'Ongoing subscription, bundle, and checkout maintenance after launch.',
+      },
+      {
+        slug: 'roquebrun',
+        title: 'ROQUEBRUN TAN',
+        description:
+          'Integration monitoring and sync health support across sales channels.',
       },
     ],
     cta: DEFAULT_CTA,

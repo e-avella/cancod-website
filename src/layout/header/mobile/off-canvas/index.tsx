@@ -14,6 +14,7 @@ import { HeaderProps } from '../../desktop/v1';
 import { Navigation } from '../navigation';
 import { BrandLogo } from '@/src/layout/brand-logo';
 import { headerData } from '@/data/layout/header/v1';
+import { companyContact } from '@/src/lib/company';
 
 const mainTitleClasses = cn(
   'relative mb-6 font-home-mono text-xs font-medium uppercase tracking-[0.1em] text-graphite'
@@ -63,7 +64,7 @@ export function OffCanvas({ menuItems }: Pick<HeaderProps, 'menuItems'>) {
                     <FaPhone />
                   </span>
                   <a
-                    href={`tel:${contactInfo.phone.split(' ').join('')}`}
+                    href={`tel:${companyContact.phoneTel}`}
                     className={textColor}
                   >
                     {contactInfo.phone}
@@ -87,7 +88,7 @@ export function OffCanvas({ menuItems }: Pick<HeaderProps, 'menuItems'>) {
                     <FaMapMarkerAlt />
                   </span>
                   <address className={cn(textColor, 'not-italic')}>
-                    Bogotá, Colombia
+                    {companyContact.fullAddress}
                   </address>
                 </li>
               </ul>

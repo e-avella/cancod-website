@@ -18,7 +18,9 @@ export function buildOrganizationSchema() {
     telephone: siteConfig.phone,
     address: {
       '@type': 'PostalAddress',
+      streetAddress: siteConfig.address.streetAddress,
       addressLocality: siteConfig.address.locality,
+      postalCode: siteConfig.address.postalCode,
       addressCountry: siteConfig.address.country,
     },
     ...(siteConfig.sameAs.length > 0 ? { sameAs: siteConfig.sameAs } : {}),

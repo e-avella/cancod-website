@@ -1,7 +1,7 @@
+import { MainHeader } from '@/src/layout/header';
 import { HomeCapabilityStrip } from './capability-strip';
 import { HomeFinalCta } from './final-cta';
 import { HomeFooter } from './footer';
-import { HomeHeader } from './header';
 import { HomeHero } from './hero';
 import { HomeProcess } from './process';
 import { HomeQuote } from './quote';
@@ -13,7 +13,7 @@ import { HomeWork } from './work';
 export function HomePage() {
   return (
     <>
-      <HomeHeader />
+      <MainHeader />
       <HomeHero />
       <HomeCapabilityStrip />
       <HomeStats />
