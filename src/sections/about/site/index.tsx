@@ -36,9 +36,9 @@ export function AboutIntro() {
             <h3>Who we are</h3>
             <p>
               CanCod is a full-stack Shopify development agency. We started as
-              developers who were tired of handoffs that fell apart after launch,
-              so we built a team that stays through scope, build, QA, launch, and
-              support.
+              developers who were tired of handoffs that fell apart after
+              launch, so we built a team that stays through scope, build, QA,
+              launch, and support.
             </p>
             <p>
               Most of our work is custom theme and app development for growing
@@ -60,7 +60,9 @@ export function AboutIntro() {
               <li>
                 Documentation and a handoff session, not a zip file and silence.
               </li>
-              <li>Remote-first across time zones, anchored in Bogotá, Colombia.</li>
+              <li>
+                Remote-first across time zones, anchored in Bogotá, Colombia.
+              </li>
             </ul>
           </Prose>
         </Reveal>
@@ -118,7 +120,9 @@ export function AboutPrinciples() {
         </div>
       </Reveal>
 
-      <div className={`${sectionHeadingContentGap} grid gap-[18px] md:grid-cols-2 xl:grid-cols-3`}>
+      <div
+        className={`${sectionHeadingContentGap} grid gap-[18px] md:grid-cols-2 xl:grid-cols-3`}
+      >
         {principles.map((item) => (
           <Reveal key={item.title}>
             <div className="rounded-[14px] border border-rule bg-paper p-6">
@@ -128,7 +132,9 @@ export function AboutPrinciples() {
               <h3 className="font-home-heading text-[19px] font-bold text-ink">
                 {item.title}
               </h3>
-              <p className="mt-2 text-[15px] text-graphite">{item.description}</p>
+              <p className="mt-2 text-[15px] text-graphite">
+                {item.description}
+              </p>
             </div>
           </Reveal>
         ))}

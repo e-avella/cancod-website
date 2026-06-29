@@ -1,8 +1,4 @@
-import {
-  Bricolage_Grotesque,
-  Inter,
-  JetBrains_Mono,
-} from 'next/font/google';
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google';
 
 export const homeHeading = Bricolage_Grotesque({
   subsets: ['latin'],

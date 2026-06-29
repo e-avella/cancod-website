@@ -33,8 +33,7 @@ const serviceTitles: Record<string, string> = {
 
 export const homeServices = serviceSectionData.services.map((service) => ({
   filename:
-    serviceFilenames[service.slug] ??
-    `${service.slug.split('/').pop()}.liquid`,
+    serviceFilenames[service.slug] ?? `${service.slug.split('/').pop()}.liquid`,
   title: serviceTitles[service.slug] ?? service.title,
   description: service.description,
   href: service.slug,
@@ -58,8 +57,7 @@ export const homeProcessSteps = [
   {
     number: '02 / build',
     title: 'Development',
-    description:
-      'Production-ready code in reusable sections, reviewed on Git.',
+    description: 'Production-ready code in reusable sections, reviewed on Git.',
   },
   {
     number: '03 / test',
@@ -76,8 +74,7 @@ export const homeProcessSteps = [
   {
     number: '05 / keep',
     title: 'Support',
-    description:
-      'Documentation, handoff, and an optional monthly retainer.',
+    description: 'Documentation, handoff, and an optional monthly retainer.',
   },
 ];
 

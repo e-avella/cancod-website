@@ -392,7 +392,9 @@ export function getShopifyServices(): ShopifyService[] {
   return SHOPIFY_SERVICES;
 }
 
-export function getShopifyServiceBySlug(slug: string): ShopifyService | undefined {
+export function getShopifyServiceBySlug(
+  slug: string
+): ShopifyService | undefined {
   return SHOPIFY_SERVICES.find((s) => s.slug === slug);
 }
 

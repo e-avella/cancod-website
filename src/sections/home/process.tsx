@@ -23,7 +23,12 @@ export function HomeProcess({ className }: { className?: string }) {
           </div>
         </Reveal>
 
-        <div className={cn(sectionHeadingContentGap, 'grid border-t border-code-rule sm:grid-cols-2 xl:grid-cols-5')}>
+        <div
+          className={cn(
+            sectionHeadingContentGap,
+            'grid border-t border-code-rule sm:grid-cols-2 xl:grid-cols-5'
+          )}
+        >
           {homeProcessSteps.map((step, index) => (
             <Reveal key={step.title}>
               <div
@@ -39,7 +44,9 @@ export function HomeProcess({ className }: { className?: string }) {
                 <h3 className="font-home-heading text-lg font-bold text-[#F2F4EA]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm text-[#A7AC99]">{step.description}</p>
+                <p className="mt-2 text-sm text-[#A7AC99]">
+                  {step.description}
+                </p>
               </div>
             </Reveal>
           ))}

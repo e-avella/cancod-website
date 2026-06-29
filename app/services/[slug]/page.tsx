@@ -47,7 +47,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   return (
     <>
       <JsonLd data={buildServiceSchema(service, currentPath)} />
-      <MainHeader version="1" />
+      <MainHeader />
       <HeroSection
         title={service.title}
         lede={service.shortDescription}

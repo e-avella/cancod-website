@@ -18,15 +18,12 @@ export const metadata = createPageMetadata({
 export default function Page() {
   return (
     <>
-      <MainHeader version="1" />
+      <MainHeader />
       <HeroSection
         title="Shopify services, end to end."
         lede="Design, build, migrate, integrate, and maintain. Choose a single engagement or combine them into a roadmap — every deliverable ships production-ready and documented."
         currentPath="/services"
-        breadcrumbItems={[
-          { label: 'Home', href: '/' },
-          { label: 'Services' },
-        ]}
+        breadcrumbItems={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
       />
       <PageSection className="pb-0 pt-[92px]">
         <ServiceCards showHeader={false} />

@@ -16,7 +16,9 @@ export function HomeTeam() {
           </div>
         </Reveal>
 
-        <div className={`${sectionHeadingContentGap} grid gap-[18px] sm:grid-cols-2 xl:grid-cols-4`}>
+        <div
+          className={`${sectionHeadingContentGap} grid gap-[18px] sm:grid-cols-2 xl:grid-cols-4`}
+        >
           {homeTeam.map((member) => (
             <Reveal key={member.name}>
               <div className="rounded-[14px] border border-rule bg-paper p-5">
@@ -29,7 +31,9 @@ export function HomeTeam() {
                 <div className="mt-1.5 font-home-mono text-xs text-brand-green">
                   {member.role}
                 </div>
-                <p className="mt-2.5 text-sm text-graphite">{member.description}</p>
+                <p className="mt-2.5 text-sm text-graphite">
+                  {member.description}
+                </p>
               </div>
             </Reveal>
           ))}

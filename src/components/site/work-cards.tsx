@@ -102,7 +102,8 @@ export function WorkCards({
                 Your project here
               </h3>
               <p className="mt-2 text-[15px] text-graphite">
-                Tell us what you&apos;re building and become the next case study.
+                Tell us what you&apos;re building and become the next case
+                study.
               </p>
               <div className="mt-4 border-t border-rule pt-4 font-home-mono text-[13px] text-ink">
                 Result →{' '}

@@ -59,7 +59,9 @@ export function EngagementModels() {
         </div>
       </Reveal>
 
-      <div className={`${sectionHeadingContentGap} grid gap-[18px] md:grid-cols-2 xl:grid-cols-3`}>
+      <div
+        className={`${sectionHeadingContentGap} grid gap-[18px] md:grid-cols-2 xl:grid-cols-3`}
+      >
         {models.map((model) => (
           <Reveal key={model.title}>
             <div

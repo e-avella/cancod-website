@@ -22,7 +22,9 @@ export function HomeWork() {
           </div>
         </Reveal>
 
-        <div className={`${sectionHeadingContentGap} grid gap-5 md:grid-cols-2`}>
+        <div
+          className={`${sectionHeadingContentGap} grid gap-5 md:grid-cols-2`}
+        >
           {homeProjects.map((project) => (
             <Reveal key={project.slug}>
               <CustomLink
@@ -65,7 +67,8 @@ export function HomeWork() {
                     {project.projectType}
                   </p>
                   <div className="mt-4 border-t border-rule pt-4 font-home-mono text-[13px] text-ink">
-                    Result → <span className="text-brand-green">{project.result}</span>
+                    Result →{' '}
+                    <span className="text-brand-green">{project.result}</span>
                   </div>
                 </div>
               </CustomLink>

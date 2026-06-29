@@ -21,10 +21,16 @@ export function Navigation({ menuItems }: Pick<HeaderProps, 'menuItems'>) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="primary navigation" className="hidden self-stretch lg:block">
+    <nav
+      aria-label="primary navigation"
+      className="hidden self-stretch lg:block"
+    >
       <ul className="flex h-full items-stretch gap-[30px]">
         {menuItems.map((menuItem, index) => (
-          <li key={index} className="group/menu-item relative flex h-full items-center">
+          <li
+            key={index}
+            className="group/menu-item relative flex h-full items-center"
+          >
             {'title' in menuItem ? (
               <>
                 <span className={linkClasses}>
@@ -60,7 +66,9 @@ export function Navigation({ menuItems }: Pick<HeaderProps, 'menuItems'>) {
               <CustomLink
                 href={menuItem.href}
                 openNewTab={menuItem.openNewTab}
-                aria-current={isActive(menuItem.href, pathname) ? 'page' : undefined}
+                aria-current={
+                  isActive(menuItem.href, pathname) ? 'page' : undefined
+                }
                 className={cn(
                   linkClasses,
                   isActive(menuItem.href, pathname) && activeLinkClasses

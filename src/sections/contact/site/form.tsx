@@ -9,7 +9,7 @@ import { Formik } from 'formik';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import * as Yup from 'yup';
-import { contactUsFormSubmit } from '../v2/form/server/contact-us-form-submit';
+import { contactUsFormSubmit } from './server/contact-us-form-submit';
 
 const schema = Yup.object({
   name: Yup.string().min(2).required('Please enter your name.'),
@@ -19,7 +19,9 @@ const schema = Yup.object({
   projectType: Yup.string(),
   budgetRange: Yup.string(),
   timeline: Yup.string(),
-  message: Yup.string().min(1, 'Please tell us a bit about your project.').required(),
+  message: Yup.string()
+    .min(1, 'Please tell us a bit about your project.')
+    .required(),
 });
 
 const fieldClass =
@@ -57,7 +59,7 @@ export function ContactForm() {
   if (submitted) {
     return (
       <div
-        className="rounded-[14px] border border-brand-green border-l-[3px] bg-[color-mix(in_srgb,#0E7A4F_8%,#F1F2EE)] p-6"
+        className="rounded-[14px] border border-l-[3px] border-brand-green bg-[color-mix(in_srgb,#0E7A4F_8%,#F1F2EE)] p-6"
         role="status"
       >
         <div className="font-home-heading text-lg font-bold text-brand-green-deep">

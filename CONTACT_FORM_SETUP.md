@@ -18,11 +18,13 @@ CONTACT_RECIPIENT_EMAIL="recipient@example.com"
 ## Gmail Setup (Recommended)
 
 ### Step 1: Enable 2-Step Verification
+
 1. Go to your Google Account settings
 2. Navigate to Security
 3. Enable 2-Step Verification
 
 ### Step 2: Generate App Password
+
 1. Go to [Google App Passwords](https://myaccount.google.com/apppasswords)
 2. Select "Mail" and "Other (Custom name)"
 3. Enter "Shopify Contact Form" as the name
@@ -30,6 +32,7 @@ CONTACT_RECIPIENT_EMAIL="recipient@example.com"
 5. Copy the 16-character password (no spaces)
 
 ### Step 3: Configure Environment Variables
+
 ```env
 CONTACT_MAIL_ADDRESS="your-email@gmail.com"
 CONTACT_MAIL_PASSWORD="xxxx xxxx xxxx xxxx"  # Use the app password here
@@ -39,6 +42,7 @@ CONTACT_RECIPIENT_EMAIL="contact@yourdomain.com"  # Where you want to receive em
 ## Other Email Providers
 
 ### Outlook/Hotmail
+
 ```env
 CONTACT_MAIL_ADDRESS="your-email@outlook.com"
 CONTACT_MAIL_PASSWORD="your-password"
@@ -60,6 +64,7 @@ const transporter = nodemailer.createTransport({
 ```
 
 ### Custom SMTP Server
+
 ```typescript
 const transporter = nodemailer.createTransport({
   host: 'smtp.yourdomain.com',
@@ -86,6 +91,7 @@ const transporter = nodemailer.createTransport({
 ## Troubleshooting
 
 ### Emails not sending
+
 - Verify all environment variables are set correctly
 - Check that `.env.local` is in the root directory
 - Restart your development server after adding/changing environment variables
@@ -93,12 +99,14 @@ const transporter = nodemailer.createTransport({
 - Check server logs for error messages
 
 ### "Email service is not configured" error
+
 - Ensure all three environment variables are set:
   - `CONTACT_MAIL_ADDRESS`
   - `CONTACT_MAIL_PASSWORD`
   - `CONTACT_RECIPIENT_EMAIL`
 
 ### Gmail authentication errors
+
 - Make sure 2-Step Verification is enabled
 - Use an App Password, not your regular Gmail password
 - Verify the email address is correct

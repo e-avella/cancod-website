@@ -19,9 +19,7 @@ const mainTitleClasses = cn(
   'relative mb-6 font-home-mono text-xs font-medium uppercase tracking-[0.1em] text-graphite'
 );
 
-const addressIconParentClasses = cn(
-  'flex-none self-start text-brand-green'
-);
+const addressIconParentClasses = cn('flex-none self-start text-brand-green');
 const addressItemClasses = cn('flex gap-4');
 const textColor = cn(
   'text-ink transition-colors duration-300 hover:text-brand-green'
@@ -76,7 +74,10 @@ export function OffCanvas({ menuItems }: Pick<HeaderProps, 'menuItems'>) {
                     <span className={addressIconParentClasses}>
                       <FaEnvelope />
                     </span>
-                    <a href={`mailto:${contactInfo.mail}`} className={textColor}>
+                    <a
+                      href={`mailto:${contactInfo.mail}`}
+                      className={textColor}
+                    >
                       {contactInfo.mail}
                     </a>
                   </li>

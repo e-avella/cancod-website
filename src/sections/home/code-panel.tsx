@@ -27,7 +27,9 @@ export function CodePanel() {
           </div>
           <pre className="overflow-x-auto whitespace-pre py-4 pl-1 pr-5">
             <span className="text-code-com">
-              {'{% comment %} merchandising, your team controls {% endcomment %}'}
+              {
+                '{% comment %} merchandising, your team controls {% endcomment %}'
+              }
             </span>
             <span className="text-code-tag">{'{% '}</span>
             <span className="text-code-key">schema</span>
@@ -36,8 +38,10 @@ export function CodePanel() {
             {'{\n'}
             {'  '}
             <span className="text-code-attr">&quot;name&quot;</span>:{' '}
-            <span className="text-code-str">&quot;Featured collection&quot;</span>,
-            {'\n'}
+            <span className="text-code-str">
+              &quot;Featured collection&quot;
+            </span>
+            ,{'\n'}
             {'  '}
             <span className="text-code-attr">&quot;settings&quot;</span>: [
             {'\n'}

@@ -1,6 +1,33 @@
-import { ContactSectionProps } from '@/src/sections/contact/v2';
+import type { SelectOption } from '@/src/components/inputs/select-input';
 
-export const contactSectionData: ContactSectionProps = {
+export interface ContactSectionData {
+  sectionHeading: {
+    subtitle: string;
+    title: string;
+    description: string;
+  };
+  contactInfo: {
+    sectionHeading: {
+      title: string;
+      description: string;
+    };
+    location: string;
+    mail: string;
+    phone: string;
+  };
+  bookingLink: {
+    text: string;
+    linkLabel: string;
+    href: string;
+  };
+  formOptions: {
+    projectTypes: SelectOption[];
+    budgetRanges: SelectOption[];
+    timelines: SelectOption[];
+  };
+}
+
+export const contactSectionData: ContactSectionData = {
   sectionHeading: {
     subtitle: 'Get started',
     title: 'Share your project details',

@@ -41,7 +41,9 @@ export function Navigation({ menuItems }: Pick<HeaderProps, 'menuItems'>) {
               <CustomLink
                 href={menuItem.href}
                 openNewTab={menuItem.openNewTab}
-                aria-current={isActive(menuItem.href, pathname) ? 'page' : undefined}
+                aria-current={
+                  isActive(menuItem.href, pathname) ? 'page' : undefined
+                }
                 className={cn(
                   menuItemClasses,
                   isActive(menuItem.href, pathname) && 'bg-paper-2 text-ink'

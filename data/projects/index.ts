@@ -123,7 +123,12 @@ const PROJECTS: Project[] = [
     projectType: 'Shopify Plus & B2B Storefront Development',
     cardResult:
       'B2B catalog, headless storefront components, and ERP sync for wholesale and DTC operations.',
-    technologies: ['Shopify Plus', 'Storefront API', 'B2B on Shopify', 'ERP Integration'],
+    technologies: [
+      'Shopify Plus',
+      'Storefront API',
+      'B2B on Shopify',
+      'ERP Integration',
+    ],
     cardImage: {
       src: '/assets/images/project/3.webp',
       alt: 'Krem Mester Shopify storefront',
@@ -197,7 +202,12 @@ const PROJECTS: Project[] = [
     projectType: 'Shopify App Development & PDP Bundles',
     cardResult:
       'Product bundle functionality on product pages, subscription checkout flow, and merchant admin dashboard.',
-    technologies: ['Shopify Plus', 'Liquid', 'Checkout Extensions', 'Admin API'],
+    technologies: [
+      'Shopify Plus',
+      'Liquid',
+      'Checkout Extensions',
+      'Admin API',
+    ],
     cardImage: {
       src: '/assets/images/project/2.webp',
       alt: 'Safishing Shopify storefront',
@@ -207,7 +217,8 @@ const PROJECTS: Project[] = [
         client: 'Safishing',
         industry: 'Outdoor & fishing gear e-commerce',
         year: '2024',
-        serviceCategory: 'Shopify App Development, Theme Development, Checkout UX',
+        serviceCategory:
+          'Shopify App Development, Theme Development, Checkout UX',
       },
       challenge: [
         'Safishing needed bundle functionality directly on product detail pages so customers could purchase related items together without a clunky cart workflow.',
@@ -338,7 +349,10 @@ const PROJECTS: Project[] = [
     cardResult:
       'Private inventory management app with reporting and real-time stock workflows for purchasing teams.',
     technologies: ['Admin API', 'Node.js', 'Webhooks', 'Polaris'],
-    cardImage: { src: '/assets/images/project/5.webp', alt: 'Shopsante Shopify admin app' },
+    cardImage: {
+      src: '/assets/images/project/5.webp',
+      alt: 'Shopsante Shopify admin app',
+    },
     caseStudy: {
       overview: {
         client: 'Shopsante',
@@ -408,8 +422,16 @@ const PROJECTS: Project[] = [
     projectType: 'Shopify Theme Development & Discount Logic',
     cardResult:
       'Custom theme build and advanced discount rules for a growing specialty food retail brand.',
-    technologies: ['Liquid', 'Shopify Functions', 'Theme Customization', 'Online Store 2.0'],
-    cardImage: { src: '/assets/images/project/6.webp', alt: 'Bio-Barát Shopify storefront' },
+    technologies: [
+      'Liquid',
+      'Shopify Functions',
+      'Theme Customization',
+      'Online Store 2.0',
+    ],
+    cardImage: {
+      src: '/assets/images/project/6.webp',
+      alt: 'Bio-Barát Shopify storefront',
+    },
     caseStudy: {
       overview: {
         client: 'Bio-Barát',
@@ -478,7 +500,12 @@ const PROJECTS: Project[] = [
     projectType: 'Custom Integrations & Multi-vendor Sync',
     cardResult:
       'Marketplace and vendor integrations with bidirectional inventory and order routing.',
-    technologies: ['Admin API', 'Webhooks', 'Marketplace Integration', 'Order Routing'],
+    technologies: [
+      'Admin API',
+      'Webhooks',
+      'Marketplace Integration',
+      'Order Routing',
+    ],
     cardImage: {
       src: '/assets/images/project/7.webp',
       alt: 'ROQUEBRUN TAN Shopify storefront',
@@ -672,11 +699,17 @@ export function getAdjacentProjects(slug: string): {
   if (index < 0) return { prev: null, next: null };
   const prev =
     index > 0
-      ? { slug: `/project/${PROJECTS[index - 1].slug}`, title: PROJECTS[index - 1].title }
+      ? {
+          slug: `/project/${PROJECTS[index - 1].slug}`,
+          title: PROJECTS[index - 1].title,
+        }
       : null;
   const next =
     index < PROJECTS.length - 1 && index >= 0
-      ? { slug: `/project/${PROJECTS[index + 1].slug}`, title: PROJECTS[index + 1].title }
+      ? {
+          slug: `/project/${PROJECTS[index + 1].slug}`,
+          title: PROJECTS[index + 1].title,
+        }
       : null;
   return { prev, next };
 }

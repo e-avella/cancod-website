@@ -21,9 +21,16 @@ export function ProjectDetailSection({ project, next }: Props) {
     { label: 'Client', value: overview.client },
     {
       label: 'Services',
-      value: overview.serviceCategory.split(',')[0]?.trim() ?? overview.serviceCategory,
+      value:
+        overview.serviceCategory.split(',')[0]?.trim() ??
+        overview.serviceCategory,
     },
-    { label: 'Platform', value: project.technologies.includes('Shopify Plus') ? 'Shopify Plus' : 'Shopify' },
+    {
+      label: 'Platform',
+      value: project.technologies.includes('Shopify Plus')
+        ? 'Shopify Plus'
+        : 'Shopify',
+    },
     { label: 'Year', value: overview.year },
   ];
 
@@ -126,7 +133,7 @@ export function ProjectDetailSection({ project, next }: Props) {
         <PageSection className="pt-0">
           <Reveal>
             <CustomLink
-              href={`/project/${next.slug}`}
+              href={next.slug}
               className="flex items-center justify-between rounded-[14px] border border-rule bg-paper px-8 py-7 transition hover:border-ink"
             >
               <div>

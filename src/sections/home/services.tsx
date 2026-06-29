@@ -21,7 +21,9 @@ export function HomeServices() {
           </div>
         </Reveal>
 
-        <div className={`${sectionHeadingContentGap} grid gap-[18px] md:grid-cols-2 xl:grid-cols-3`}>
+        <div
+          className={`${sectionHeadingContentGap} grid gap-[18px] md:grid-cols-2 xl:grid-cols-3`}
+        >
           {homeServices.map((service) => (
             <Reveal key={service.href}>
               <CustomLink
@@ -39,7 +41,7 @@ export function HomeServices() {
                 </p>
                 <span className="mt-[18px] inline-flex items-center gap-1.5 font-home-mono text-[13px] text-ink">
                   Read more
-                  <span className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <span className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                     ↗
                   </span>
                 </span>

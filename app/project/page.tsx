@@ -16,15 +16,12 @@ export const metadata = createPageMetadata({
 export default function Page() {
   return (
     <>
-      <MainHeader version="1" />
+      <MainHeader />
       <HeroSection
         title="Shopify stores & apps we've shipped."
         lede="A selection of recent work. Each case study covers the problem, what we built, and the result."
         currentPath="/project"
-        breadcrumbItems={[
-          { label: 'Home', href: '/' },
-          { label: 'Projects' },
-        ]}
+        breadcrumbItems={[{ label: 'Home', href: '/' }, { label: 'Projects' }]}
       />
       <PageSection className="pt-[92px]">
         <WorkCards showCta />

@@ -17,7 +17,7 @@ export const metadata = createPageMetadata({
 export default function Page() {
   return (
     <>
-      <MainHeader version="1" />
+      <MainHeader />
       <HeroSection
         title={
           <>
@@ -27,10 +27,7 @@ export default function Page() {
         }
         lede="We build, migrate, and optimize Shopify stores and apps. From custom themes to headless and Plus projects, we focus on commerce that converts and scales — and on being a partner you can reach."
         currentPath="/about"
-        breadcrumbItems={[
-          { label: 'Home', href: '/' },
-          { label: 'About' },
-        ]}
+        breadcrumbItems={[{ label: 'Home', href: '/' }, { label: 'About' }]}
       />
       <AboutIntro />
       <AboutPrinciples />

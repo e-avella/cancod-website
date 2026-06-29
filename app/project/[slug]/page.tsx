@@ -39,7 +39,7 @@ export default async function ProjectSlugPage({ params }: Props) {
 
   return (
     <>
-      <MainHeader version="1" />
+      <MainHeader />
       <HeroSection
         title={project.title}
         lede={project.cardResult}
