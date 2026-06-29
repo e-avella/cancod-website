@@ -38,7 +38,9 @@ export function CareersHiringProcess() {
                 <h3 className="font-home-heading text-lg font-bold text-[#F2F4EA]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-sm text-[#A7AC99]">{step.description}</p>
+                <p className="mt-2 text-sm text-[#A7AC99]">
+                  {step.description}
+                </p>
               </div>
             </Reveal>
           ))}

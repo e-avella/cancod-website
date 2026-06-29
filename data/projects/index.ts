@@ -2,7 +2,12 @@
  * Central projects/portfolio data – used for cards (home, project list) and detail pages.
  */
 
-import { humanCentricTestimonial, roquebrunTestimonial, safishingTestimonial, shamelessSnacksTestimonial } from '@/data/testimonials';
+import {
+  humanCentricTestimonial,
+  roquebrunTestimonial,
+  safishingTestimonial,
+  shamelessSnacksTestimonial,
+} from '@/data/testimonials';
 
 export interface ProjectImage {
   src: string;
@@ -389,8 +394,7 @@ export function getPrimaryLiveLink(
   links: ProjectLink[]
 ): ProjectLink | undefined {
   return (
-    links.find((link) => link.label.toLowerCase().includes('live')) ??
-    links[0]
+    links.find((link) => link.label.toLowerCase().includes('live')) ?? links[0]
   );
 }
 

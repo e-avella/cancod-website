@@ -43,7 +43,9 @@ function CodeShell({
       </div>
       <div className="flex min-h-[260px] font-home-mono text-[12.5px] leading-[1.85] text-code-text md:min-h-[300px]">
         <LineNumbers count={lineCount} />
-        <pre className="overflow-x-auto whitespace-pre py-4 pl-1 pr-5">{children}</pre>
+        <pre className="overflow-x-auto whitespace-pre py-4 pl-1 pr-5">
+          {children}
+        </pre>
       </div>
     </div>
   );
@@ -63,7 +65,8 @@ function ThemeCode() {
       {'{\n'}
       {'  '}
       <span className="text-code-attr">&quot;name&quot;</span>:{' '}
-      <span className="text-code-str">&quot;Featured collection&quot;</span>,{'\n'}
+      <span className="text-code-str">&quot;Featured collection&quot;</span>,
+      {'\n'}
       {'  '}
       <span className="text-code-attr">&quot;settings&quot;</span>: [{'\n'}
       {'    { '}
@@ -95,9 +98,12 @@ function ThemeCode() {
 function CheckoutCode() {
   return (
     <CodeShell filename="extensions/free-gift/Checkout.jsx" lineCount={13}>
-      <span className="text-code-com">{'// adds a free-gift banner at checkout'}</span>
+      <span className="text-code-com">
+        {'// adds a free-gift banner at checkout'}
+      </span>
       {'\n'}
-      <span className="text-code-key">import</span> {'{ reactExtension, Banner }'}
+      <span className="text-code-key">import</span>{' '}
+      {'{ reactExtension, Banner }'}
       {'\n'}
       {'  '}
       <span className="text-code-key">from</span>{' '}
@@ -180,9 +186,11 @@ function TerminalCode() {
       <span className="text-code-str">✓</span> Built theme assets{' '}
       <span className="text-code-dim">(412 files)</span>
       {'\n'}
-      <span className="text-code-str">✓</span> Uploaded to humancentric.myshopify.com
+      <span className="text-code-str">✓</span> Uploaded to
+      humancentric.myshopify.com
       {'\n'}
-      <span className="text-code-str">✓</span> Imported 1,204 URL redirects{'\n'}
+      <span className="text-code-str">✓</span> Imported 1,204 URL redirects
+      {'\n'}
       <span className="text-code-str">✓</span> Lighthouse mobile:{' '}
       <span className="text-code-str">96 / 100</span>
       {'\n'}
@@ -201,7 +209,11 @@ const codePanels: Record<HeroSlide['codeVariant'], () => JSX.Element> = {
   terminal: TerminalCode,
 };
 
-export function HeroCodePanel({ variant }: { variant: HeroSlide['codeVariant'] }) {
+export function HeroCodePanel({
+  variant,
+}: {
+  variant: HeroSlide['codeVariant'];
+}) {
   const Panel = codePanels[variant];
   return <Panel />;
 }

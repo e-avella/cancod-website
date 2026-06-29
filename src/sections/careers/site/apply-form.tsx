@@ -1,9 +1,6 @@
 'use client';
 
-import {
-  experienceOptions,
-  roleOptions,
-} from '@/data/careers';
+import { experienceOptions, roleOptions } from '@/data/careers';
 import { SelectInput } from '@/src/components/inputs/select-input';
 import { TextAreaInput } from '@/src/components/inputs/textarea-input';
 import { TextInput } from '@/src/components/inputs/text-input';
@@ -54,9 +51,7 @@ const schema = Yup.object({
       if (!(value instanceof File)) return false;
       return value.size <= MAX_CV_BYTES;
     }),
-  message: Yup.string()
-    .trim()
-    .required('Please add a short cover note.'),
+  message: Yup.string().trim().required('Please add a short cover note.'),
   consent: Yup.boolean()
     .oneOf([true], 'Please accept to continue.')
     .required('Please accept to continue.'),
@@ -79,7 +74,8 @@ function Field({
     <div
       className={cn(
         'flex flex-col gap-2',
-        error && '[&_input]:border-brand-amber [&_select]:border-brand-amber [&_textarea]:border-brand-amber',
+        error &&
+          '[&_input]:border-brand-amber [&_select]:border-brand-amber [&_textarea]:border-brand-amber',
         className
       )}
     >
@@ -148,7 +144,8 @@ export function ApplyForm() {
         if (values.phone) formData.append('phone', values.phone.trim());
         formData.append('role', values.role);
         if (values.experience) formData.append('experience', values.experience);
-        if (values.portfolio) formData.append('portfolio', values.portfolio.trim());
+        if (values.portfolio)
+          formData.append('portfolio', values.portfolio.trim());
         if (values.cv) formData.append('cv', values.cv);
         formData.append('message', values.message.trim());
         formData.append('consent', values.consent ? 'true' : 'false');

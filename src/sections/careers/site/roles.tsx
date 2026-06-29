@@ -1,8 +1,4 @@
-import {
-  careersPrinciples,
-  getRoleApplyHref,
-  openRoles,
-} from '@/data/careers';
+import { careersPrinciples, getRoleApplyHref, openRoles } from '@/data/careers';
 import { CustomLink } from '@/src/components/custom-link';
 import { SiteWrap } from '@/src/components/site/site-wrap';
 import { Eyebrow } from '@/src/sections/home/eyebrow';

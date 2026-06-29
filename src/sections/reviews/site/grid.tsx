@@ -29,7 +29,9 @@ export function ReviewsGrid() {
 
           <Reveal>
             <p className="mt-7 font-home-mono text-[11px] text-brand-green">
-              {'// all reviews are from verified clients we\u2019ve worked with directly'}
+              {
+                '// all reviews are from verified clients we\u2019ve worked with directly'
+              }
             </p>
           </Reveal>
         </div>

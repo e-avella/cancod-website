@@ -35,7 +35,7 @@ export const homeHeroSlides: HeroSlide[] = [
     id: 'checkout',
     ariaLabel: '2 of 5: Apps and checkout',
     eyebrow: 'Custom app development',
-    titleBefore: "Custom apps and checkout, built on ",
+    titleBefore: 'Custom apps and checkout, built on ',
     titleHighlight: "Shopify's own tools",
     titleAfter: '.',
     lede: 'Private apps, admin tools, and checkout UI extensions that extend your store with native components — no third-party bloat.',

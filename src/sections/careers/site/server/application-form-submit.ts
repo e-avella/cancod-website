@@ -97,10 +97,7 @@ export async function applicationFormSubmit(
     };
   }
 
-  if (
-    portfolio &&
-    !/^https?:\/\/.+/i.test(portfolio)
-  ) {
+  if (portfolio && !/^https?:\/\/.+/i.test(portfolio)) {
     return {
       isSuccess: false,
       data: null,

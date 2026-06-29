@@ -116,8 +116,7 @@ export const careerPerks: CareerPerk[] = [
   {
     number: '// 04',
     title: 'Top hardware',
-    description:
-      'The machine and tools you need to do your best work, on us.',
+    description: 'The machine and tools you need to do your best work, on us.',
   },
   {
     number: '// 05',

@@ -27,9 +27,12 @@ export function HomeHero() {
     if (max > 0) setCarouselHeight(max);
   }, []);
 
-  const goTo = useCallback((index: number) => {
-    setActiveIndex((index + slideCount) % slideCount);
-  }, [slideCount]);
+  const goTo = useCallback(
+    (index: number) => {
+      setActiveIndex((index + slideCount) % slideCount);
+    },
+    [slideCount]
+  );
 
   const next = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
   const prev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
@@ -142,7 +145,7 @@ export function HomeHero() {
                   'absolute inset-x-0 top-0 flex items-center transition-[opacity,transform,visibility] duration-500 ease-in-out motion-reduce:transition-none',
                   isActive
                     ? 'visible translate-y-0 opacity-100'
-                    : 'invisible translate-y-2.5 opacity-0 pointer-events-none'
+                    : 'pointer-events-none invisible translate-y-2.5 opacity-0'
                 )}
               >
                 <div className="grid w-full items-center gap-[34px] lg:grid-cols-[1.05fr_1fr] lg:gap-[54px]">
@@ -150,7 +153,9 @@ export function HomeHero() {
                     <Eyebrow>{slide.eyebrow}</Eyebrow>
                     <h1 className="mt-[22px] font-home-heading text-[clamp(36px,4.6vw,58px)] font-bold leading-[1.04] tracking-[-0.02em] text-ink">
                       {slide.titleBefore}
-                      <span className="text-brand-green">{slide.titleHighlight}</span>
+                      <span className="text-brand-green">
+                        {slide.titleHighlight}
+                      </span>
                       {slide.titleAfter}
                     </h1>
                     <p className="mt-[22px] max-w-[31em] text-[19px] text-graphite md:text-[19px]">
@@ -162,7 +167,10 @@ export function HomeHero() {
                         className="inline-flex items-center gap-2 rounded-[10px] border border-brand-green bg-brand-green px-[22px] py-3.5 font-home-mono text-sm font-medium text-[#F4FAF6] transition hover:-translate-y-0.5 hover:bg-brand-green-deep"
                       >
                         Book a consultation
-                        <span className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
+                        <span
+                          className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        >
                           ↗
                         </span>
                       </CustomLink>
@@ -204,7 +212,14 @@ export function HomeHero() {
               startTimer();
             }}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="h-4 w-4"
+              aria-hidden="true"
+            >
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
@@ -217,12 +232,23 @@ export function HomeHero() {
               startTimer();
             }}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="h-4 w-4"
+              aria-hidden="true"
+            >
               <path d="M9 18l6-6-6-6" />
             </svg>
           </button>
 
-          <div className="flex items-center gap-2.5" role="tablist" aria-label="Choose slide">
+          <div
+            className="flex items-center gap-2.5"
+            role="tablist"
+            aria-label="Choose slide"
+          >
             {homeHeroSlides.map((slide, index) => (
               <button
                 key={slide.id}
@@ -232,7 +258,9 @@ export function HomeHero() {
                 aria-selected={index === activeIndex}
                 className={cn(
                   'h-[9px] rounded-full border-none bg-rule p-0 transition-[width,background-color] duration-300 ease-in-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green',
-                  index === activeIndex ? 'w-[30px] rounded-[5px] bg-brand-green' : 'w-[9px]'
+                  index === activeIndex
+                    ? 'w-[30px] rounded-[5px] bg-brand-green'
+                    : 'w-[9px]'
                 )}
                 onClick={() => handleManualNav(index)}
               />

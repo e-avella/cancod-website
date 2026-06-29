@@ -73,7 +73,7 @@ export function ProjectDetailSection({ project, next }: Props) {
         </Reveal>
 
         <Reveal>
-          <div className="mb-14 grid overflow-hidden rounded-[14px] border border-rule md:mb-16 lg:mb-20 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="mb-14 grid overflow-hidden rounded-[14px] border border-rule sm:grid-cols-2 md:mb-16 lg:mb-20 lg:grid-cols-3 xl:grid-cols-5">
             {metaItems.map((item, index) => (
               <div
                 key={item.label}
@@ -152,7 +152,10 @@ export function ProjectDetailSection({ project, next }: Props) {
       {project.testimonial && (
         <PageSection className="border-t border-rule py-16 md:py-20">
           <Reveal>
-            <ClientQuote testimonial={project.testimonial} className="max-w-[68ch] rounded-[14px] border border-l-[3px] border-rule border-l-brand-green bg-paper px-8 py-9 md:px-11 md:py-10" />
+            <ClientQuote
+              testimonial={project.testimonial}
+              className="max-w-[68ch] rounded-[14px] border border-l-[3px] border-rule border-l-brand-green bg-paper px-8 py-9 md:px-11 md:py-10"
+            />
           </Reveal>
         </PageSection>
       )}

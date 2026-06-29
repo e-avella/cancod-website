@@ -116,7 +116,9 @@ export function ServiceDetailSection({ service, serviceList }: Props) {
                     src: '',
                     alt: p.title,
                   },
-                  liveSite: project ? getPrimaryLiveLink(project.links) : undefined,
+                  liveSite: project
+                    ? getPrimaryLiveLink(project.links)
+                    : undefined,
                 };
               })}
             />
