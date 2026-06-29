@@ -1,6 +1,6 @@
 # CanCod | IT Solutions And Services Nextjs Template
 
-#### Commit Prefixes
+#### _Commit Prefixes_
 
 - `feat` – a new feature is introduced with the changes
 - `fix` – a bug fix has occurred
